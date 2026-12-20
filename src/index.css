@@ -1,0 +1,450 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas-mist: #F4F7FC;
+  --color-canvas-cloud: #E6EDF6;
+  --color-canvas-periwinkle: #B4C4DC;
+  --color-canvas-slate: #758AA9;
+  --color-brand-azure: #4B89F5;
+  --color-brand-sky: #6FA4FC;
+  --color-brand-cobalt: #2D6BE0;
+  --color-brand-sapphire: #0B2A6B;
+  --color-brand-mint: #16A34A;
+  --color-brand-coral: #EF4444;
+  --color-ink-primary: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+}
+
+:root {
+  --canvas-top: #F5F7FC;
+  --canvas-mid: #E5ECF6;
+  --canvas-lower: #95AAC9;
+  --canvas-bottom: #7085A6;
+  --accent-azure: #4B89F5;
+  --accent-azure-light: #74A8FD;
+  --accent-azure-deep: #2B6CE4;
+  --accent-sapphire: #0A255E;
+  --accent-mint: #16A34A;
+  --accent-coral: #EF4444;
+  --ink-primary: #0F172A;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+}
+
+/* Misty Arctic-Sky Atmospheric Canvas (Inspired by Attached Reference) */
+body {
+  background-color: #EBF0F7;
+  background-image:
+    radial-gradient(ellipse 85% 50% at 50% -10%, #FFFFFF 0%, rgba(244, 247, 252, 0.92) 42%, transparent 74%),
+    radial-gradient(circle at 88% 18%, rgba(164, 194, 242, 0.34) 0%, transparent 46%),
+    radial-gradient(circle at 12% 30%, rgba(188, 210, 245, 0.30) 0%, transparent 48%),
+    linear-gradient(180deg, #F5F7FC 0%, #EDF1F8 32%, #CFD9EA 62%, #8FA3C3 86%, #6E83A5 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: #0F172A;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+/* Ambient Floating Sky-Mist Aura Layer (compositor-only, GPU-accelerated) */
+.ambient-aura-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-aura {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(78px);
+  opacity: 0.55;
+  will-change: transform, opacity;
+  animation: aura-drift 18s ease-in-out infinite alternate;
+}
+
+.ambient-aura-1 {
+  width: 380px;
+  height: 380px;
+  top: -120px;
+  right: -90px;
+  background: radial-gradient(circle, rgba(116, 168, 253, 0.38) 0%, rgba(186, 208, 245, 0.16) 55%, transparent 76%);
+}
+
+.ambient-aura-2 {
+  width: 340px;
+  height: 340px;
+  bottom: 4%;
+  left: -100px;
+  background: radial-gradient(circle, rgba(75, 137, 245, 0.30) 0%, rgba(124, 152, 198, 0.14) 60%, transparent 80%);
+  animation-delay: -6s;
+  animation-duration: 22s;
+}
+
+.ambient-aura-3 {
+  width: 280px;
+  height: 280px;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(190, 212, 245, 0.22) 56%, transparent 78%);
+  animation-delay: -10s;
+  animation-duration: 24s;
+}
+
+/* Crisp Frosted White Card (Inspired by Reference Main Panels) */
+.glass-ui {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 32px -8px rgba(30, 58, 108, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.glass-ui-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 251, 255, 0.91) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 14px 36px -12px rgba(28, 52, 98, 0.14),
+    0 2px 6px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-ui-card:hover {
+  border-color: rgba(75, 137, 245, 0.30);
+  box-shadow:
+    0 18px 42px -12px rgba(37, 78, 148, 0.20),
+    0 2px 10px rgba(75, 137, 245, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Signature Featured Frost-Pearl Card (Inspired by Analytics / Payments Top Cards) */
+.card-obsidian-featured {
+  background: linear-gradient(155deg, #FFFFFF 0%, #F4F7FD 55%, #E7EFFB 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 18px 44px -12px rgba(29, 60, 118, 0.18),
+    0 4px 12px rgba(75, 137, 245, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Secondary Muted Soft-Cloud Card */
+.card-obsidian-muted {
+  background: linear-gradient(160deg, rgba(244, 247, 252, 0.92) 0%, rgba(232, 238, 247, 0.90) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 24px -8px rgba(30, 58, 108, 0.10);
+}
+
+/* Translucent Atmospheric Floating Dock (Inspired by Reference Bottom Pill Nav) */
+.floating-nav-dock {
+  background: rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  box-shadow:
+    0 14px 36px -6px rgba(18, 38, 76, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.floating-nav-fab {
+  background: radial-gradient(circle at 30% 25%, #82B3FF 0%, #4B89F5 52%, #2B6AE0 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 10px 28px -4px rgba(43, 106, 224, 0.55),
+    0 0 0 4px rgba(255, 255, 255, 0.24),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.floating-nav-fab:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 14px 34px -4px rgba(43, 106, 224, 0.66),
+    0 0 0 6px rgba(255, 255, 255, 0.32),
+    inset 0 1px 3px rgba(255, 255, 255, 0.85);
+}
+
+.floating-nav-fab:active {
+  transform: scale(0.95);
+}
+
+/* Soft Translucent Slate-Cloud Surface Pill */
+.glass-ui-pill {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow: 0 4px 14px -4px rgba(30, 58, 108, 0.10), inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-ui-pill:hover {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(75, 137, 245, 0.35);
+}
+
+/* Circular Mist Icon Button (Inspired by Reference Header Back / More / Close Circles) */
+.btn-rim-circle {
+  background: rgba(235, 240, 248, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 4px 14px -4px rgba(30, 58, 108, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  color: #1E293B;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-rim-circle:hover {
+  background: #FFFFFF;
+  box-shadow:
+    0 6px 18px -4px rgba(30, 58, 108, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.btn-rim-circle:active {
+  transform: scale(0.94);
+}
+
+/* Primary Luminous Azure Blue CTA Button (Inspired by Reference Blue Action Buttons) */
+.btn-primary-blue {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6EA4FC 0%, #4683F2 55%, #2D6BE0 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 8px 22px -6px rgba(45, 107, 224, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary-blue::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.28) 50%, transparent 78%);
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-primary-blue:hover {
+  filter: brightness(1.04);
+  box-shadow:
+    0 12px 28px -6px rgba(45, 107, 224, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transform: translateY(-1px);
+}
+
+.btn-primary-blue:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-primary-blue:active {
+  transform: scale(0.97);
+}
+
+/* Concentric Glowing Azure Orb FAB */
+.orb-fab-core {
+  position: relative;
+  background: radial-gradient(circle at 32% 28%, #8DC0FF 0%, #4B89F5 50%, #245ED4 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 0 0 5px rgba(75, 137, 245, 0.18),
+    0 10px 26px rgba(43, 106, 224, 0.46),
+    inset 0 1px 2px rgba(255, 255, 255, 0.78);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.orb-fab-core::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  animation: orb-ring-pulse 3.2s ease-in-out infinite;
+}
+
+.orb-fab-core:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 7px rgba(75, 137, 245, 0.24),
+    0 14px 32px rgba(43, 106, 224, 0.56),
+    inset 0 1px 3px rgba(255, 255, 255, 0.85);
+}
+
+.orb-fab-core:active {
+  transform: scale(0.95);
+}
+
+/* Deep Glossy Sapphire Orb Accent (Inspired by Center Screen Orb in Attached Reference) */
+.crystal-orb {
+  position: relative;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(210, 232, 255, 0.92) 0%, rgba(74, 137, 255, 0.45) 20%, rgba(11, 46, 128, 0.88) 54%, rgba(3, 11, 32, 0.99) 82%),
+    conic-gradient(from 135deg, #061840, #2563EB, #7CB4FF, #04102E, #1D4ED8, #061840);
+  box-shadow:
+    0 14px 38px rgba(13, 47, 118, 0.42),
+    0 0 28px rgba(75, 137, 245, 0.30),
+    inset 0 0 22px rgba(130, 184, 255, 0.55),
+    inset -8px -10px 24px rgba(3, 11, 32, 0.85);
+  animation: orb-float 6s ease-in-out infinite;
+}
+
+.crystal-orb::after {
+  content: '';
+  position: absolute;
+  inset: 10%;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(219, 236, 255, 0.65);
+  border-bottom-color: rgba(59, 130, 246, 0.45);
+  border-right-color: transparent;
+  transform: rotate(-30deg) scaleY(0.76);
+  filter: blur(0.4px);
+}
+
+/* Frosted UI Inputs */
+.ui-input {
+  background: #F4F7FC;
+  border: 1.5px solid #E2E8F2;
+  color: #0F172A;
+  transition: all 0.2s ease;
+}
+
+.ui-input::placeholder {
+  color: #94A3B8;
+}
+
+.ui-input:focus {
+  background: #FFFFFF;
+  border-color: #4B89F5;
+  box-shadow: 0 0 0 4px rgba(75, 137, 245, 0.14);
+  outline: none;
+}
+
+/* Segmented Control (Clean Arctic Mist Switcher) */
+.segmented-obsidian {
+  background: #EEF2F8;
+  border: 1px solid #E2E8F2;
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+/* Subtle Soft Shadows (backwards-compatible utility names) */
+.glow-blue {
+  box-shadow: 0 8px 24px rgba(75, 137, 245, 0.32);
+}
+
+.glow-sky {
+  box-shadow: 0 8px 20px rgba(111, 164, 252, 0.30);
+}
+
+.text-glow-sky,
+.text-glow-violet {
+  text-shadow: none;
+}
+
+/* Soft Fade-In Reveal for Expanded Accordions */
+.animate-fadeIn {
+  animation: soft-fade-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Motion Keyframes (Compositor-Only) */
+@keyframes soft-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes aura-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.50;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-14px, 16px, 0) scale(0.96);
+    opacity: 0.45;
+  }
+}
+
+@keyframes orb-ring-pulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.14;
+  }
+}
+
+@keyframes orb-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-aura,
+  .orb-fab-core::before,
+  .crystal-orb,
+  .animate-fadeIn {
+    animation: none !important;
+  }
+  .btn-primary-blue::after {
+    display: none;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal pill carousels */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 124, 164, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4B89F5;
+}

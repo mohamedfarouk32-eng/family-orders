@@ -1,0 +1,786 @@
+import React, { useState, useMemo } from 'react';
+import {
+  PieChart as PieChartIcon,
+  BarChart3,
+  Share2,
+  TrendingUp,
+  Receipt,
+  ShoppingBag,
+  DollarSign,
+  Users,
+  ChevronDown,
+  CheckCircle2,
+  Calendar,
+  PiggyBank,
+} from 'lucide-react';
+import { SavingsIcon } from './SavingsIcon';
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+} from 'recharts';
+import { GroceryRequest, UserProfile, FixedExpenseItem, SavingsGoal } from '../types';
+import {
+  getSalaryCycle,
+  getRecentSalaryCycles,
+  getSalaryCycleFromKey,
+  isDateInSalaryCycle,
+  getSavingsCycleBreakdown,
+  parseContributionDate,
+  SalaryCycleInfo,
+} from '../utils/salaryCycle';
+import { copyToClipboard } from '../utils/shareAndClipboard';
+import { useI18n } from '../i18n/LanguageContext';
+
+const CATEGORY_COLORS: Record<string, string> = {
+  'بقالة ومواد غذائية': '#4B89F5',
+  'خضار وفواكه': '#22C55E',
+  'لحوم ودواجن': '#EF4444',
+  'منظفات ومستلزمات': '#0EA5E9',
+  'مخبوزات وحلويات': '#F59E0B',
+  'صيدلية وعناية': '#6366F1',
+  'سكن': '#2D6BE0',
+  'الإيجار': '#2D6BE0',
+  'فواتير': '#06B6D4',
+  'الكهرباء والمياه': '#06B6D4',
+  'رسوم والتزامات': '#64748B',
+  'رسوم التابعين': '#64748B',
+  'أقساط': '#1D4ED8',
+  'قسط سيارة': '#1D4ED8',
+  'مصروفات ثابتة': '#3B82F6',
+  'ادخار': '#10B981',
+  'استثمار': '#0284C7',
+  'أخرى': '#94A3B8',
+};
+
+const PIE_PALETTE = [
+  '#4B89F5',
+  '#22C55E',
+  '#0EA5E9',
+  '#2563EB',
+  '#F59E0B',
+  '#EF4444',
+  '#6366F1',
+  '#14B8A6',
+  '#64748B',
+  '#8B5CF6',
+];
+
+interface ReportsViewProps {
+  requests: GroceryRequest[];
+  currentUser: UserProfile;
+  currency: string;
+  monthlySalary?: number;
+  salaryCycleStartDay?: number;
+  shareSalaryWithHousehold?: boolean;
+  fixedExpenses?: FixedExpenseItem[];
+  savingsGoals?: SavingsGoal[];
+  shareSavingsWithWife?: boolean;
+}
+
+export const ReportsView: React.FC<ReportsViewProps> = ({
+  requests,
+  currentUser,
+  currency,
+  monthlySalary = 12000,
+  salaryCycleStartDay = 25,
+  shareSalaryWithHousehold = false,
+  fixedExpenses = [],
+  savingsGoals = [],
+  shareSavingsWithWife = false,
+}) => {
+  const { dir, locale, t, roleLabel, categoryLabel } = useI18n();
+  const isHusband = currentUser?.role === 'husband';
+  const canSeeSalary = isHusband || Boolean(shareSalaryWithHousehold);
+  const canSeeSavings = isHusband || (currentUser?.role === 'wife' && Boolean(shareSavingsWithWife));
+
+  const [selectedMonth, setSelectedMonth] = useState<string>('current');
+  const [chartView, setChartView] = useState<'pie' | 'bar'>('pie');
+  const [copiedSummary, setCopiedSummary] = useState(false);
+
+  const activeFixedExpenses = Array.isArray(fixedExpenses) ? fixedExpenses : [];
+
+  const purchasedRequests = useMemo(() => {
+    return requests.filter((r) => r.status === 'purchased');
+  }, [requests]);
+
+  const currentSalaryCycle = useMemo(() => getSalaryCycle(new Date(), salaryCycleStartDay), [salaryCycleStartDay]);
+
+  const availableMonths = useMemo(() => {
+    const cycleMap = new Map<string, SalaryCycleInfo>();
+    const current = getSalaryCycle(new Date(), salaryCycleStartDay);
+    cycleMap.set(current.key, current);
+
+    const recent = getRecentSalaryCycles(6, salaryCycleStartDay);
+    recent.forEach((c) => cycleMap.set(c.key, c));
+
+    purchasedRequests.forEach((req) => {
+      const d = req.purchasedAt ? new Date(req.purchasedAt) : new Date(req.createdAt);
+      if (!isNaN(d.getTime())) {
+        const c = getSalaryCycle(d, salaryCycleStartDay);
+        cycleMap.set(c.key, c);
+      }
+    });
+
+    if (canSeeSavings && Array.isArray(savingsGoals)) {
+      savingsGoals.forEach((goal) => {
+        (goal.contributions || []).forEach((c) => {
+          const d = parseContributionDate(c.date);
+          if (d) {
+            const cInfo = getSalaryCycle(d, salaryCycleStartDay);
+            cycleMap.set(cInfo.key, cInfo);
+          }
+        });
+      });
+    }
+
+    return Array.from(cycleMap.values())
+      .sort((a, b) => b.startDate.getTime() - a.startDate.getTime())
+      .map((c) => ({
+        key: c.key,
+        label: c.label,
+        shortLabel: c.shortLabel,
+        dateRangeText: c.dateRangeText,
+        monthName: c.monthName,
+        nextMonthName: c.nextMonthName,
+      }));
+  }, [purchasedRequests, salaryCycleStartDay, canSeeSavings, savingsGoals]);
+
+  const activeCycle = useMemo(() => {
+    if (selectedMonth === 'current' || selectedMonth === 'all') {
+      return currentSalaryCycle;
+    }
+    return getSalaryCycleFromKey(selectedMonth, salaryCycleStartDay);
+  }, [selectedMonth, currentSalaryCycle, salaryCycleStartDay]);
+
+  const monthFilteredRequests = useMemo(() => {
+    if (selectedMonth === 'all') return purchasedRequests;
+    const targetKey = selectedMonth === 'current' ? currentSalaryCycle.key : selectedMonth;
+    return purchasedRequests.filter((r) => {
+      const d = r.purchasedAt ? new Date(r.purchasedAt) : new Date(r.createdAt);
+      if (isNaN(d.getTime())) return false;
+      return isDateInSalaryCycle(d, targetKey, salaryCycleStartDay);
+    });
+  }, [purchasedRequests, selectedMonth, currentSalaryCycle.key, salaryCycleStartDay]);
+
+  const totalPurchasesMonth = useMemo(() => {
+    return monthFilteredRequests.reduce((sum, r) => sum + (r.price || 0), 0);
+  }, [monthFilteredRequests]);
+
+  const paidFixedExpenses = useMemo(() => {
+    return activeFixedExpenses.filter((item) => Boolean(item.isPaid));
+  }, [activeFixedExpenses]);
+
+  const totalPaidFixedExpensesMonth = useMemo(() => {
+    return paidFixedExpenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+  }, [paidFixedExpenses]);
+
+  const targetCycleKey = selectedMonth === 'all'
+    ? 'all'
+    : selectedMonth === 'current'
+    ? currentSalaryCycle.key
+    : selectedMonth;
+
+  const savingsBreakdown = useMemo(() => {
+    if (!canSeeSavings) {
+      return { savingsTotal: 0, investmentTotal: 0, total: 0, entries: [] };
+    }
+    return getSavingsCycleBreakdown(savingsGoals, targetCycleKey, salaryCycleStartDay);
+  }, [canSeeSavings, savingsGoals, targetCycleKey, salaryCycleStartDay]);
+
+  const totalCashExpensesMonth = totalPurchasesMonth + totalPaidFixedExpensesMonth;
+  const totalExpensesMonth = totalCashExpensesMonth + savingsBreakdown.total;
+  const budgetSpentRatio = monthlySalary > 0 ? (totalExpensesMonth / monthlySalary) * 100 : 0;
+
+  const husbandSpent = useMemo(() => {
+    return monthFilteredRequests
+      .filter((r) => r.purchasedBy?.role === 'husband')
+      .reduce((sum, r) => sum + (r.price || 0), 0);
+  }, [monthFilteredRequests]);
+
+  const wifeSpent = useMemo(() => {
+    return monthFilteredRequests
+      .filter((r) => r.purchasedBy?.role === 'wife')
+      .reduce((sum, r) => sum + (r.price || 0), 0);
+  }, [monthFilteredRequests]);
+
+  const childrenSpent = useMemo(() => {
+    return monthFilteredRequests
+      .filter((r) => r.purchasedBy?.role === 'son' || r.purchasedBy?.role === 'daughter')
+      .reduce((sum, r) => sum + (r.price || 0), 0);
+  }, [monthFilteredRequests]);
+
+  const pieChartData = useMemo(() => {
+    const catMap = new Map<string, number>();
+
+    monthFilteredRequests.forEach((req) => {
+      const cat = req.category || 'أخرى';
+      catMap.set(cat, (catMap.get(cat) || 0) + (req.price || 0));
+    });
+
+    paidFixedExpenses.forEach((fix) => {
+      const cat = fix.title || fix.category || 'مصروفات ثابتة';
+      catMap.set(cat, (catMap.get(cat) || 0) + (Number(fix.amount) || 0));
+    });
+
+    if (canSeeSavings && savingsBreakdown.savingsTotal > 0) {
+      catMap.set('ادخار', (catMap.get('ادخار') || 0) + savingsBreakdown.savingsTotal);
+    }
+
+    if (canSeeSavings && savingsBreakdown.investmentTotal > 0) {
+      catMap.set('استثمار', (catMap.get('استثمار') || 0) + savingsBreakdown.investmentTotal);
+    }
+
+    return Array.from(catMap.entries())
+      .filter(([_, val]) => val > 0)
+      .map(([name, value], idx) => ({
+        name,
+        value: Number(value.toFixed(2)),
+        color: CATEGORY_COLORS[name] || PIE_PALETTE[idx % PIE_PALETTE.length],
+      }))
+      .sort((a, b) => b.value - a.value);
+  }, [monthFilteredRequests, paidFixedExpenses, canSeeSavings, savingsBreakdown.savingsTotal, savingsBreakdown.investmentTotal]);
+
+  const monthlyBarData = useMemo(() => {
+    const recentCycles = getRecentSalaryCycles(6, salaryCycleStartDay).reverse();
+    const cycleDataMap = new Map<
+      string,
+      { month: string; purchases: number; fixed: number; savings: number; investment: number; total: number }
+    >();
+
+    recentCycles.forEach((c) => {
+      cycleDataMap.set(c.key, {
+        month: c.chartLabel,
+        purchases: 0,
+        fixed: totalPaidFixedExpensesMonth,
+        savings: 0,
+        investment: 0,
+        total: totalPaidFixedExpensesMonth,
+      });
+    });
+
+    purchasedRequests.forEach((req) => {
+      const d = req.purchasedAt ? new Date(req.purchasedAt) : new Date(req.createdAt);
+      if (!isNaN(d.getTime())) {
+        const cycle = getSalaryCycle(d, salaryCycleStartDay);
+        const entry = cycleDataMap.get(cycle.key);
+        if (entry) {
+          entry.purchases += req.price || 0;
+          entry.total += req.price || 0;
+        }
+      }
+    });
+
+    if (canSeeSavings && Array.isArray(savingsGoals)) {
+      savingsGoals.forEach((goal) => {
+        (goal.contributions || []).forEach((c) => {
+          const amount = Number(c.amount) || 0;
+          if (amount <= 0) return;
+          const d = parseContributionDate(c.date);
+          if (!d) return;
+          const cycle = getSalaryCycle(d, salaryCycleStartDay);
+          const entry = cycleDataMap.get(cycle.key);
+          if (entry) {
+            if (goal.type === 'investment') {
+              entry.investment += amount;
+            } else {
+              entry.savings += amount;
+            }
+            entry.total += amount;
+          }
+        });
+      });
+    }
+
+    return Array.from(cycleDataMap.values()).map((m) => ({
+      ...m,
+      purchases: Number(m.purchases.toFixed(0)),
+      fixed: Number(m.fixed.toFixed(0)),
+      savings: Number(m.savings.toFixed(0)),
+      investment: Number(m.investment.toFixed(0)),
+      total: Number(m.total.toFixed(0)),
+      salary: monthlySalary,
+    }));
+  }, [purchasedRequests, totalPaidFixedExpensesMonth, monthlySalary, salaryCycleStartDay, canSeeSavings, savingsGoals]);
+
+  const copySummaryText = async () => {
+    let text = `📊 تقرير مصروفات البيت وتحليل الميزانية:\n`;
+    text += `🗓️ الفترة: ${selectedMonth === 'all' ? 'كل الفترات' : canSeeSalary ? activeCycle.label : `شهر ${activeCycle.monthName}`}\n`;
+    if (canSeeSalary) {
+      text += `- الراتب الشهري: ${monthlySalary.toLocaleString('ar-SA')} ${currency}\n`;
+    }
+    text += `- مشتريات البيت: ${totalPurchasesMonth.toFixed(2)} ${currency}\n`;
+    text += `- المصروفات الثابتة المسددة: ${totalPaidFixedExpensesMonth.toLocaleString('ar-SA')} ${currency}\n`;
+    if (canSeeSavings && savingsBreakdown.savingsTotal > 0) {
+      text += `- ادخار: ${savingsBreakdown.savingsTotal.toFixed(2)} ${currency}\n`;
+    }
+    if (canSeeSavings && savingsBreakdown.investmentTotal > 0) {
+      text += `- استثمار: ${savingsBreakdown.investmentTotal.toFixed(2)} ${currency}\n`;
+    }
+    text += `- إجمالي المستقطع من الراتب: ${totalExpensesMonth.toFixed(2)} ${currency}\n`;
+    if (canSeeSalary) {
+      text += `- المتبقي الصافي من الراتب: ${(monthlySalary - totalExpensesMonth).toFixed(2)} ${currency}\n`;
+      text += `- نسبة الاستهلاك: ${budgetSpentRatio.toFixed(1)}%\n`;
+    }
+    text += `- إنفاق الزوج: ${husbandSpent.toFixed(2)} ${currency}\n`;
+    text += `- إنفاق الزوجة: ${wifeSpent.toFixed(2)} ${currency}\n`;
+    const ok = await copyToClipboard(text);
+    if (ok) {
+      setCopiedSummary(true);
+      setTimeout(() => setCopiedSummary(false), 2500);
+    }
+  };
+
+  const CustomPieTooltip = ({ active, payload }: any) => {
+    if (active && payload && payload.length) {
+      const data = payload[0];
+      const percent = totalExpensesMonth > 0 ? ((data.value / totalExpensesMonth) * 100).toFixed(1) : 0;
+      return (
+        <div className="bg-white/95 backdrop-blur-xl border border-slate-200/80 p-3 rounded-2xl shadow-lg text-right text-xs">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: data.payload.color }} />
+            <span className="font-black text-[#0F172A]">{data.name}</span>
+          </div>
+          <p className="font-mono text-sm font-black text-[#2D6BE0] tabular-nums">
+            {Number(data.value).toLocaleString('ar-SA')} {currency}
+          </p>
+          <p className="text-[10px] text-[#64748B] mt-0.5 tabular-nums">
+            يمثل {percent}% من إجمالي مصروفات هذه الدورة
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  const CustomBarTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      const data = payload[0]?.payload;
+      return (
+        <div className="bg-white/95 backdrop-blur-xl border border-slate-200/80 p-3 rounded-2xl shadow-lg text-right text-xs space-y-1">
+          <span className="font-black text-[#0F172A] block pb-1 border-b border-slate-100">{label}</span>
+          <div className="flex justify-between gap-3 text-[#2D6BE0]">
+            <span>مشتريات البيت:</span>
+            <span className="font-mono font-bold tabular-nums">{data.purchases} {currency}</span>
+          </div>
+          <div className="flex justify-between gap-3 text-[#0EA5E9]">
+            <span>المصروفات الثابتة:</span>
+            <span className="font-mono font-bold tabular-nums">{data.fixed} {currency}</span>
+          </div>
+          {canSeeSavings && data.savings > 0 && (
+            <div className="flex justify-between gap-3 text-emerald-600">
+              <span>ادخار:</span>
+              <span className="font-mono font-bold tabular-nums">{data.savings} {currency}</span>
+            </div>
+          )}
+          {canSeeSavings && data.investment > 0 && (
+            <div className="flex justify-between gap-3 text-sky-600">
+              <span>استثمار:</span>
+              <span className="font-mono font-bold tabular-nums">{data.investment} {currency}</span>
+            </div>
+          )}
+          <div className="flex justify-between gap-3 text-[#0F172A] font-bold pt-1 border-t border-slate-100">
+            <span>إجمالي المستقطع:</span>
+            <span className="font-mono tabular-nums">{data.total} {currency}</span>
+          </div>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  return (
+    <div className="space-y-4 sm:space-y-5" dir={dir}>
+      {/* 1. Analytics Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight">
+            {t('reports.title')}
+          </h2>
+          <p className="text-xs sm:text-sm text-[#64748B] mt-0.5">
+            {t('reports.subtitle')}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="relative">
+            <Calendar className="w-3.5 h-3.5 text-[#475569] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <select
+              value={selectedMonth}
+              onChange={(e) => setSelectedMonth(e.target.value)}
+              className="bg-white/95 border border-white text-[#0F172A] text-xs font-bold rounded-full py-2 pr-9 pl-8 appearance-none cursor-pointer outline-none shadow-[0_6px_18px_-6px_rgba(30,58,108,0.16)] max-w-[230px]"
+            >
+              <option value="current">
+                {canSeeSalary
+                  ? `${t('purchased.currentCycle')} (${currentSalaryCycle.shortLabel})`
+                  : currentSalaryCycle.monthName}
+              </option>
+              {availableMonths
+                .filter((m) => m.key !== currentSalaryCycle.key)
+                .map((m) => (
+                  <option key={m.key} value={m.key}>
+                    {canSeeSalary ? m.label : m.monthName}
+                  </option>
+                ))}
+              <option value="all">{t('reports.allPeriods')}</option>
+            </select>
+            <ChevronDown className="w-3.5 h-3.5 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          </div>
+
+          <button
+            type="button"
+            onClick={copySummaryText}
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 hover:bg-white border border-white text-[#334155] hover:text-[#0F172A] transition cursor-pointer text-xs font-bold shadow-[0_6px_18px_-6px_rgba(30,58,108,0.16)]"
+            title={t('reports.copyReport')}
+          >
+            <Share2 className="w-3.5 h-3.5 text-[#4B89F5]" />
+            <span className="hidden sm:inline">{copiedSummary ? t('common.copied') : t('reports.copyReport')}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* 2. Top Metric Highlights */}
+      <div className={`grid grid-cols-2 ${canSeeSavings ? 'sm:grid-cols-3 lg:grid-cols-5' : 'sm:grid-cols-4'} gap-2.5 sm:gap-4`}>
+        <div className="glass-ui-card p-3.5 sm:p-4 rounded-3xl space-y-1">
+          <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
+            <Receipt className="w-3.5 h-3.5 text-rose-500" />
+            <span>{savingsBreakdown.total > 0 ? t('reports.totalDeducted') : t('reports.totalExpenses')}</span>
+          </div>
+          <p className="text-lg sm:text-2xl font-black font-mono text-[#0F172A] tabular-nums">
+            {totalExpensesMonth.toLocaleString(locale, { maximumFractionDigits: 1 })}
+            <span className="text-xs font-sans font-bold text-[#64748B] mx-1">{currency}</span>
+          </p>
+        </div>
+
+        <div className="glass-ui-card p-3.5 sm:p-4 rounded-3xl space-y-1">
+          <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
+            <ShoppingBag className="w-3.5 h-3.5 text-[#4B89F5]" />
+            <span>{t('reports.purchases')}</span>
+          </div>
+          <p className="text-lg sm:text-2xl font-black font-mono text-[#2D6BE0] tabular-nums">
+            {totalPurchasesMonth.toLocaleString(locale, { maximumFractionDigits: 1 })}
+            <span className="text-xs font-sans font-bold text-[#64748B] mx-1">{currency}</span>
+          </p>
+        </div>
+
+        <div className="glass-ui-card p-3.5 sm:p-4 rounded-3xl space-y-1">
+          <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
+            <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
+            <span>{t('reports.fixed')}</span>
+          </div>
+          <p className="text-lg sm:text-2xl font-black font-mono text-emerald-600 tabular-nums">
+            {totalPaidFixedExpensesMonth.toLocaleString(locale)}
+            <span className="text-xs font-sans font-bold text-[#64748B] mx-1">{currency}</span>
+          </p>
+        </div>
+
+        <div className="glass-ui-card p-3.5 sm:p-4 rounded-3xl space-y-1">
+          {canSeeSalary ? (
+            <>
+              <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
+                <TrendingUp className="w-3.5 h-3.5 text-amber-500" />
+                <span>{t('reports.ratio')}</span>
+              </div>
+              <p
+                className={`text-lg sm:text-2xl font-black font-mono tabular-nums ${
+                  budgetSpentRatio > 100
+                    ? 'text-rose-600'
+                    : budgetSpentRatio > 80
+                    ? 'text-amber-600'
+                    : 'text-[#0F172A]'
+                }`}
+              >
+                {budgetSpentRatio.toFixed(1)}%
+              </p>
+            </>
+          ) : (
+            <>
+              <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span>{t('reports.completedOrders')}</span>
+              </div>
+              <p className="text-lg sm:text-2xl font-black font-mono text-emerald-600 tabular-nums">
+                {monthFilteredRequests.length}
+              </p>
+            </>
+          )}
+        </div>
+
+        {canSeeSavings && (
+          <div className="glass-ui-card p-3.5 sm:p-4 rounded-3xl space-y-1 col-span-2 sm:col-span-1">
+            <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
+              <SavingsIcon size="xs" alt={t('reports.savingsAndInv')} />
+              <span>{t('reports.savingsAndInv')}</span>
+            </div>
+            <p className="text-lg sm:text-2xl font-black font-mono text-emerald-700 tabular-nums">
+              {savingsBreakdown.total.toLocaleString(locale, { maximumFractionDigits: 1 })}
+              <span className="text-xs font-sans font-bold text-[#64748B] mx-1">{currency}</span>
+            </p>
+            {(savingsBreakdown.savingsTotal > 0 || savingsBreakdown.investmentTotal > 0) && (
+              <p className="text-[10px] text-[#64748B] font-semibold tabular-nums">
+                {savingsBreakdown.savingsTotal > 0 && `${t('reports.savings')}: ${savingsBreakdown.savingsTotal.toLocaleString(locale)}`}
+                {savingsBreakdown.savingsTotal > 0 && savingsBreakdown.investmentTotal > 0 && ' · '}
+                {savingsBreakdown.investmentTotal > 0 && `${t('reports.investment')}: ${savingsBreakdown.investmentTotal.toLocaleString(locale)}`}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* 3. Main Analytics Chart Card */}
+      <div className="glass-ui-card p-4 sm:p-6 rounded-[28px] sm:rounded-3xl space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <div className="flex items-center gap-2">
+              <PieChartIcon className="w-5 h-5 text-[#4B89F5]" />
+              <h3 className="text-sm sm:text-base font-black text-[#0F172A]">
+                {t('reports.chartTitle')}
+              </h3>
+            </div>
+            <p className="text-xs text-[#64748B] mt-0.5">
+              {t('reports.chartSubtitle')}
+            </p>
+          </div>
+
+          <div className="segmented-obsidian flex items-center gap-1 p-1 rounded-full">
+            <button
+              type="button"
+              onClick={() => setChartView('pie')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black transition cursor-pointer ${
+                chartView === 'pie'
+                  ? 'bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-[0_4px_12px_rgba(59,120,240,0.35)]'
+                  : 'text-[#475569] hover:text-[#0F172A]'
+              }`}
+            >
+              <PieChartIcon className="w-3.5 h-3.5" />
+              <span>{t('reports.pieTab')}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setChartView('bar')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black transition cursor-pointer ${
+                chartView === 'bar'
+                  ? 'bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-[0_4px_12px_rgba(59,120,240,0.35)]'
+                  : 'text-[#475569] hover:text-[#0F172A]'
+              }`}
+            >
+              <BarChart3 className="w-3.5 h-3.5" />
+              <span>{t('reports.barTab')}</span>
+            </button>
+          </div>
+        </div>
+
+        {chartView === 'pie' ? (
+          pieChartData.length === 0 ? (
+            <div className="py-12 text-center text-xs text-[#64748B]">
+              {t('reports.noData')}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div className="lg:col-span-7 h-72 sm:h-80 w-full relative">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={pieChartData}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={62}
+                      outerRadius={105}
+                      paddingAngle={3}
+                      stroke="#FFFFFF"
+                      strokeWidth={3}
+                      isAnimationActive={true}
+                    >
+                      {pieChartData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip content={<CustomPieTooltip />} />
+                  </PieChart>
+                </ResponsiveContainer>
+
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
+                  <span className="text-[10px] text-[#64748B] font-bold block">
+                    {savingsBreakdown.total > 0 ? t('reports.totalDeducted') : t('reports.totalExpenses')}
+                  </span>
+                  <span className="text-base sm:text-lg font-black font-mono text-[#0F172A] block tabular-nums">
+                    {totalExpensesMonth.toLocaleString(locale, { maximumFractionDigits: 0 })}
+                  </span>
+                  <span className="text-[10px] text-[#4B89F5] font-bold block">{currency}</span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 space-y-2 max-h-72 overflow-y-auto pr-1">
+                {pieChartData.map((cat) => {
+                  const percent = totalExpensesMonth > 0 ? ((cat.value / totalExpensesMonth) * 100).toFixed(1) : 0;
+                  return (
+                    <div
+                      key={cat.name}
+                      className="p-3 rounded-2xl bg-[#F4F7FC] flex items-center justify-between text-xs"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
+                        <span className="font-bold text-[#0F172A] truncate">{categoryLabel(cat.name)}</span>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0 tabular-nums">
+                        <span className="font-mono font-bold text-[#0F172A]">
+                          {cat.value.toLocaleString(locale)} {currency}
+                        </span>
+                        <span className="text-[11px] font-bold text-[#64748B]">
+                          · {percent}%
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )
+        ) : (
+          <div className="h-72 sm:h-80 w-full pt-2">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={monthlyBarData} margin={{ top: 10, right: 10, left: 0, bottom: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" vertical={false} />
+                <XAxis dataKey="month" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} />
+                <YAxis stroke="#64748B" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(val) => `${val}`} />
+                <Tooltip content={<CustomBarTooltip />} />
+                <Bar dataKey="purchases" name={t('reports.purchases')} fill="#4B89F5" radius={[4, 4, 0, 0]} stackId="a" />
+                <Bar dataKey="fixed" name={t('reports.fixed')} fill="#93C5FD" radius={[4, 4, 0, 0]} stackId="a" />
+                {canSeeSavings && (
+                  <Bar dataKey="savings" name={t('reports.savings')} fill="#10B981" radius={[4, 4, 0, 0]} stackId="a" />
+                )}
+                {canSeeSavings && (
+                  <Bar dataKey="investment" name={t('reports.investment')} fill="#0284C7" radius={[8, 8, 0, 0]} stackId="a" />
+                )}
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+      </div>
+
+      {/* 4. Family Spending Distribution */}
+      <div className="glass-ui-card p-4 sm:p-5 rounded-[28px] sm:rounded-3xl space-y-3">
+        <div className="flex items-center gap-2 text-[#0F172A] font-black text-sm">
+          <Users className="w-4 h-4 text-[#4B89F5]" />
+          <span>{t('reports.familyDistribution')}</span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#EEF4FF] space-y-1">
+            <span className="text-xs font-bold text-[#2D6BE0] block">{roleLabel('husband')} 👨</span>
+            <div className="flex items-baseline gap-1">
+              <span className="text-base sm:text-xl font-black font-mono text-[#0F172A] tabular-nums">
+                {husbandSpent.toLocaleString(locale, { maximumFractionDigits: 1 })}
+              </span>
+              <span className="text-[10px] text-[#64748B]">{currency}</span>
+            </div>
+            <span className="text-[11px] text-[#64748B] block tabular-nums">
+              {totalPurchasesMonth > 0 ? ((husbandSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
+            </span>
+          </div>
+
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FFF1F5] space-y-1">
+            <span className="text-xs font-bold text-rose-600 block">{roleLabel('wife')} 👩</span>
+            <div className="flex items-baseline gap-1">
+              <span className="text-base sm:text-xl font-black font-mono text-[#0F172A] tabular-nums">
+                {wifeSpent.toLocaleString(locale, { maximumFractionDigits: 1 })}
+              </span>
+              <span className="text-[10px] text-[#64748B]">{currency}</span>
+            </div>
+            <span className="text-[11px] text-[#64748B] block tabular-nums">
+              {totalPurchasesMonth > 0 ? ((wifeSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
+            </span>
+          </div>
+
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#ECFDF5] space-y-1 col-span-2 sm:col-span-1">
+            <span className="text-xs font-bold text-emerald-700 block">{t('reports.children')} 👦👧</span>
+            <div className="flex items-baseline gap-1">
+              <span className="text-base sm:text-xl font-black font-mono text-[#0F172A] tabular-nums">
+                {childrenSpent.toLocaleString(locale, { maximumFractionDigits: 1 })}
+              </span>
+              <span className="text-[10px] text-[#64748B]">{currency}</span>
+            </div>
+            <span className="text-[11px] text-[#64748B] block tabular-nums">
+              {totalPurchasesMonth > 0 ? ((childrenSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* 5. Savings & Investment Deductions Breakdown in Selected Cycle */}
+      {canSeeSavings && savingsBreakdown.entries.length > 0 && (
+        <div className="glass-ui-card p-4 sm:p-5 rounded-[28px] sm:rounded-3xl space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-[#0F172A] font-black text-sm">
+              <SavingsIcon size="sm" alt={t('reports.savingsDeductionsTitle')} className="shadow-sm" />
+              <span>{t('reports.savingsDeductionsTitle')}</span>
+            </div>
+            <div className="flex items-center gap-2 text-[11px] font-bold tabular-nums">
+              {savingsBreakdown.savingsTotal > 0 && (
+                <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">
+                  {t('reports.savings')}: {savingsBreakdown.savingsTotal.toLocaleString(locale)} {currency}
+                </span>
+              )}
+              {savingsBreakdown.investmentTotal > 0 && (
+                <span className="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">
+                  {t('reports.investment')}: {savingsBreakdown.investmentTotal.toLocaleString(locale)} {currency}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="divide-y divide-slate-100">
+            {savingsBreakdown.entries.map((entry) => {
+              const isInv = entry.type === 'investment';
+              return (
+                <div
+                  key={entry.id}
+                  className="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center ${
+                        isInv ? 'bg-sky-50 text-sky-600' : 'bg-emerald-50 text-emerald-600'
+                      }`}
+                    >
+                      {isInv ? <TrendingUp className="w-4 h-4" /> : <PiggyBank className="w-4 h-4" />}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="font-bold text-[#0F172A] truncate">{entry.goalTitle}</span>
+                        <span
+                          className={`text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ${
+                            isInv ? 'bg-sky-100 text-sky-700' : 'bg-emerald-100 text-emerald-700'
+                          }`}
+                        >
+                          {isInv ? t('reports.investment') : t('reports.savings')}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#64748B] truncate">
+                        {entry.monthLabel || entry.date}
+                        {entry.note ? ` · ${entry.note}` : ''}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="font-mono font-black text-[#0F172A] shrink-0 tabular-nums" dir="ltr">
+                    - {entry.amount.toLocaleString(locale, { maximumFractionDigits: 2 })}{' '}
+                    <span className="text-[10px] font-sans font-bold text-[#64748B]">{currency}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

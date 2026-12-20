@@ -1,0 +1,520 @@
+import { useState, useEffect } from 'react';
+import { UserProfile, GroceryRequest } from './types';
+import { useHouseholdRealtime } from './hooks/useHouseholdRealtime';
+import { usePushNotifications } from './hooks/usePushNotifications';
+import { unlockAudioContext, syncAppBadgeWithPending } from './utils/soundAndNotification';
+import { useI18n } from './i18n/LanguageContext';
+import { Header } from './components/Header';
+import { PendingRequestsView } from './components/PendingRequestsView';
+import { PurchasedRequestsView } from './components/PurchasedRequestsView';
+import { ReportsView } from './components/ReportsView';
+import { SavingsView } from './components/SavingsView';
+import { AddRequestModal } from './components/AddRequestModal';
+import { PurchasePriceModal } from './components/PurchasePriceModal';
+import { HouseholdSettingsModal } from './components/HouseholdSettingsModal';
+import { AuthModal } from './components/AuthModal';
+import { AdminDashboard } from './components/AdminDashboard';
+import { ToastNotification } from './components/ToastNotification';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { SavingsIcon } from './components/SavingsIcon';
+import {
+  Home,
+  ShoppingBag,
+  Plus,
+  BarChart3,
+  Bell,
+} from 'lucide-react';
+
+const STORAGE_KEY_CODE = 'couple_household_code';
+const STORAGE_KEY_USER = 'couple_household_user';
+
+export default function App() {
+  const { dir, t, currencyDisplay } = useI18n();
+  const [inviteCode, setInviteCode] = useState<string | null>(() => {
+    return localStorage.getItem(STORAGE_KEY_CODE) || null;
+  });
+
+  const [currentUser, setCurrentUser] = useState<UserProfile | null>(() => {
+    const saved = localStorage.getItem(STORAGE_KEY_USER);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.id && parsed.role) {
+          return {
+            id: parsed.id,
+            name: parsed.name || (parsed.role === 'husband' ? 'الزوج' : 'الزوجة'),
+            email: parsed.email || (parsed.role === 'husband' ? 'ahmed.husband@bayt.app' : 'sara.wife@bayt.app'),
+            role: parsed.role,
+          };
+        }
+      } catch {
+        // fallback
+      }
+    }
+    return null;
+  });
+
+  const [activeTab, setActiveTab] = useState<'pending' | 'purchased' | 'reports' | 'savings'>('pending');
+  const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
+  const [purchasingRequest, setPurchasingRequest] = useState<GroceryRequest | null>(null);
+  const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
+  const [isAuthOpen, setIsAuthOpen] = useState<boolean>(false);
+  const [isAdminView, setIsAdminView] = useState<boolean>(() => {
+    return window.location.hash === '#admin';
+  });
+
+  // Listen for hash change to allow direct #admin navigation
+  useEffect(() => {
+    const handleHashChange = () => {
+      setIsAdminView(window.location.hash === '#admin');
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  // Realtime hook
+  const {
+    household,
+    loading,
+    error,
+    isConnected,
+    toasts,
+    dismissToast,
+    addRequest,
+    markPurchased,
+    unmarkPurchased,
+    deleteRequest,
+    updateHouseholdSettings,
+    updateMonthlySalary,
+    addFixedExpense,
+    updateFixedExpenses,
+    toggleFixedExpensePaid,
+    deleteFixedExpense,
+    toggleShareSavingsWithWife,
+    addSavingsGoal,
+    updateSavingsGoal,
+    deleteSavingsGoal,
+    addSavingsContribution,
+    deleteSavingsContribution,
+  } = useHouseholdRealtime(inviteCode, currentUser);
+
+  // Permanently initialize & sync background push notifications at app root
+  const push = usePushNotifications(inviteCode, currentUser);
+
+  // Unlock AudioContext on first user gesture so instant chimes work on mobile devices
+  useEffect(() => {
+    const unlock = () => {
+      unlockAudioContext();
+    };
+    window.addEventListener('pointerdown', unlock, { once: true, passive: true });
+    window.addEventListener('keydown', unlock, { once: true, passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, []);
+
+  // Clear stale browser session if stored household no longer exists (e.g. after reset)
+  useEffect(() => {
+    if (error && error.includes('لم يتم العثور على بيت')) {
+      setInviteCode(null);
+      setCurrentUser(null);
+      localStorage.removeItem(STORAGE_KEY_CODE);
+      localStorage.removeItem(STORAGE_KEY_USER);
+    }
+  }, [error]);
+
+  // If sharing is disabled by husband while wife is viewing savings, redirect smoothly
+  const canSeeSavings =
+    currentUser?.role === 'husband' ||
+    (currentUser?.role === 'wife' && Boolean(household?.shareSavingsWithWife));
+
+  useEffect(() => {
+    if (activeTab === 'savings' && !canSeeSavings && household) {
+      setActiveTab('pending');
+    }
+  }, [activeTab, canSeeSavings, household]);
+
+  // Keep OS app badge & lingering request notifications synced with actual pending items
+  useEffect(() => {
+    if (!household) return;
+    const pendingIds = household.requests
+      .filter((r) => r.status === 'pending')
+      .map((r) => r.id);
+    void syncAppBadgeWithPending(pendingIds, pendingIds.length);
+  }, [household?.requests]);
+
+  // Save auth to localStorage
+  useEffect(() => {
+    if (inviteCode) {
+      localStorage.setItem(STORAGE_KEY_CODE, inviteCode);
+    } else {
+      localStorage.removeItem(STORAGE_KEY_CODE);
+    }
+  }, [inviteCode]);
+
+  useEffect(() => {
+    if (currentUser) {
+      localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(currentUser));
+    } else {
+      localStorage.removeItem(STORAGE_KEY_USER);
+    }
+  }, [currentUser]);
+
+  // Handler for authentication / joining
+  const handleAuthenticate = (code: string, user: UserProfile) => {
+    setInviteCode(code.toUpperCase());
+    setCurrentUser(user);
+    setIsAuthOpen(false);
+  };
+
+  const handleLeaveHousehold = () => {
+    void syncAppBadgeWithPending([], 0);
+    setInviteCode(null);
+    setCurrentUser(null);
+    localStorage.removeItem(STORAGE_KEY_CODE);
+    localStorage.removeItem(STORAGE_KEY_USER);
+    setIsAuthOpen(true);
+  };
+
+  // Re-request an already purchased item
+  const handleReRequest = async (title: string, category: string, quantity?: string) => {
+    const res = await addRequest({
+      title,
+      category,
+      quantity,
+      urgency: 'normal',
+    });
+    if (res) {
+      setActiveTab('pending');
+    }
+  };
+
+  // 1. If user switched to Admin View, render Admin Dashboard
+  if (isAdminView) {
+    return (
+      <AdminDashboard
+        onBackToApp={() => {
+          setIsAdminView(false);
+          if (window.location.hash === '#admin') {
+            window.location.hash = '';
+          }
+        }}
+      />
+    );
+  }
+
+  // 2. If not logged into a household, show AuthModal with Admin entrance
+  if (!inviteCode || !currentUser || isAuthOpen) {
+    return (
+      <AuthModal
+        onAuthenticate={handleAuthenticate}
+        onOpenAdmin={() => setIsAdminView(true)}
+      />
+    );
+  }
+
+  const pendingCount = household?.requests.filter((r) => r.status === 'pending').length || 0;
+  const purchasedCount = household?.requests.filter((r) => r.status === 'purchased').length || 0;
+  const rawCurrency = household?.currency || 'ر.س';
+  const currency = currencyDisplay(rawCurrency);
+
+  return (
+    <div className="min-h-screen text-[#0F172A] flex flex-col relative selection:bg-[#4B89F5]/20 selection:text-[#1D4ED8]" dir={dir}>
+      {/* Ambient Floating Sky-Mist Aura Layer */}
+      <div className="ambient-aura-layer" aria-hidden="true">
+        <div className="ambient-aura ambient-aura-1" />
+        <div className="ambient-aura ambient-aura-2" />
+        <div className="ambient-aura ambient-aura-3" />
+      </div>
+
+      {/* Real-time floating toast notifications */}
+      <ToastNotification toasts={toasts} onDismiss={dismissToast} />
+
+      {/* Top Application Header */}
+      <Header
+        household={household}
+        currentUser={currentUser}
+        isConnected={isConnected}
+        onLogout={handleLeaveHousehold}
+        onOpenSettings={() => setIsSettingsOpen(true)}
+        onOpenAdmin={() => setIsAdminView(true)}
+        activeTab={activeTab}
+      />
+
+      {/* Main Container */}
+      <main className="relative z-10 flex-1 max-w-2xl sm:max-w-7xl w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-6 space-y-3.5 sm:space-y-6 pb-28 sm:pb-32">
+        {/* One-tap permanent instant notifications activation banner (only shown while permission is 'default') */}
+        {push.isSupported && push.permission === 'default' && (
+          <div className="glass-ui-card rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 border-[#CFE0FB] bg-white/92 animate-fadeIn">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-full bg-[#EEF4FF] border border-[#CFE0FB] text-[#2D6BE0] flex items-center justify-center shrink-0">
+                <Bell className="w-4.5 h-4.5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs sm:text-sm font-black text-[#0F172A] leading-tight">
+                  {t('notif.bannerTitle')}
+                </p>
+                <p className="text-[11px] text-[#64748B] truncate">
+                  {t('notif.bannerSub')}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              disabled={push.subscribing}
+              onClick={() => {
+                unlockAudioContext();
+                push.subscribe();
+              }}
+              className="btn-primary-blue px-4 py-2 rounded-full text-xs font-bold shrink-0 cursor-pointer disabled:opacity-60"
+            >
+              {push.subscribing ? t('notif.enabling') : t('notif.enableNow')}
+            </button>
+          </div>
+        )}
+
+        {/* PWA Mobile App Installation Prompt Banner */}
+        <PWAInstallButton variant="banner" className="sm:hidden" />
+
+        {/* View Content */}
+        {loading && !household ? (
+          <div className="py-20 text-center space-y-3">
+            <div className="w-10 h-10 border-4 border-[#4B89F5] border-t-transparent rounded-full animate-spin mx-auto shadow-[0_6px_18px_rgba(75,137,245,0.28)]" />
+            <p className="text-sm font-black text-[#1E3A5F]">{t('common.syncing')}</p>
+          </div>
+        ) : error ? (
+          <div className="glass-ui-card rounded-3xl p-6 text-center space-y-3 max-w-md mx-auto">
+            <p className="text-rose-600 text-sm font-bold">{error}</p>
+            <button
+              onClick={() => setIsAuthOpen(true)}
+              className="btn-primary-blue px-4 py-2 text-xs rounded-full cursor-pointer"
+            >
+              {t('header.changeCode')}
+            </button>
+          </div>
+        ) : activeTab === 'pending' ? (
+          <PendingRequestsView
+            requests={household?.requests || []}
+            currentUser={currentUser}
+            currency={currency}
+            monthlySalary={household?.monthlySalary}
+            salaryCycleStartDay={household?.salaryCycleStartDay || 25}
+            shareSalaryWithHousehold={household?.shareSalaryWithHousehold}
+            fixedExpenses={household?.fixedExpenses}
+            savingsGoals={household?.savingsGoals}
+            shareSavingsWithWife={Boolean(household?.shareSavingsWithWife)}
+            onOpenAddModal={() => setIsAddModalOpen(true)}
+            onMarkPurchasedClick={(req) => setPurchasingRequest(req)}
+            onDeleteRequest={deleteRequest}
+            onSwitchToPurchased={() => setActiveTab('purchased')}
+          />
+        ) : activeTab === 'purchased' ? (
+          <PurchasedRequestsView
+            requests={household?.requests || []}
+            currentUser={currentUser}
+            currency={currency}
+            monthlySalary={household?.monthlySalary}
+            salaryCycleStartDay={household?.salaryCycleStartDay || 25}
+            shareSalaryWithHousehold={household?.shareSalaryWithHousehold}
+            onToggleShareSalary={(share) => updateHouseholdSettings({ shareSalaryWithHousehold: share })}
+            fixedExpenses={household?.fixedExpenses}
+            savingsGoals={household?.savingsGoals}
+            shareSavingsWithWife={Boolean(household?.shareSavingsWithWife)}
+            onUpdateSalary={updateMonthlySalary}
+            onAddFixedExpense={addFixedExpense}
+            onUpdateFixedExpenses={updateFixedExpenses}
+            onToggleFixedExpensePaid={toggleFixedExpensePaid}
+            onDeleteFixedExpense={deleteFixedExpense}
+            onReRequest={handleReRequest}
+            onUnpurchase={unmarkPurchased}
+            onDeleteRequest={deleteRequest}
+          />
+        ) : activeTab === 'reports' ? (
+          <ReportsView
+            requests={household?.requests || []}
+            currentUser={currentUser}
+            currency={currency}
+            monthlySalary={household?.monthlySalary}
+            salaryCycleStartDay={household?.salaryCycleStartDay || 25}
+            shareSalaryWithHousehold={household?.shareSalaryWithHousehold}
+            fixedExpenses={household?.fixedExpenses}
+            savingsGoals={household?.savingsGoals}
+            shareSavingsWithWife={Boolean(household?.shareSavingsWithWife)}
+          />
+        ) : (
+          <SavingsView
+            goals={household?.savingsGoals || []}
+            shareSavingsWithWife={Boolean(household?.shareSavingsWithWife)}
+            currentUser={currentUser}
+            currency={currency}
+            monthlySalary={household?.monthlySalary}
+            onToggleShare={toggleShareSavingsWithWife}
+            onAddGoal={addSavingsGoal}
+            onUpdateGoal={updateSavingsGoal}
+            onDeleteGoal={deleteSavingsGoal}
+            onAddContribution={addSavingsContribution}
+            onDeleteContribution={deleteSavingsContribution}
+          />
+        )}
+      </main>
+
+      {/* Floating Translucent Pill Dock + Detached Circular Add FAB */}
+      <nav
+        id="bottom-navigation-bar"
+        className="fixed bottom-3 sm:bottom-5 left-0 right-0 z-40 px-2.5 sm:px-6 pb-[env(safe-area-inset-bottom,0px)] pointer-events-none"
+      >
+        <div className="max-w-lg sm:max-w-xl mx-auto flex items-center justify-center gap-2 sm:gap-3 pointer-events-auto">
+          {/* Translucent Glass Pill Dock */}
+          <div className="floating-nav-dock flex-1 flex items-center justify-between gap-0.5 sm:gap-1 rounded-full p-1.5 min-w-0">
+            {/* Tab 1: الرئيسية */}
+            <button
+              id="bottom-nav-home"
+              type="button"
+              onClick={() => setActiveTab('pending')}
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-2 px-1.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+                activeTab === 'pending'
+                  ? 'bg-gradient-to-br from-[#74AAFF] via-[#4B89F5] to-[#2D6BE0] text-white shadow-[0_8px_20px_-4px_rgba(45,107,224,0.58),inset_0_1px_0_rgba(255,255,255,0.52)]'
+                  : 'text-white/90 hover:text-white hover:bg-white/15'
+              }`}
+              title={t('nav.home')}
+              aria-label={t('nav.home')}
+            >
+              <div className="relative flex items-center justify-center">
+                <Home className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${activeTab === 'pending' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
+                {pendingCount > 0 && (
+                  <span
+                    className={`absolute -top-2 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-black flex items-center justify-center tabular-nums ${
+                      activeTab === 'pending'
+                        ? 'bg-white text-[#2D6BE0] shadow-xs'
+                        : 'bg-[#4B89F5] text-white shadow-xs'
+                    }`}
+                  >
+                    {pendingCount}
+                  </span>
+                )}
+              </div>
+              <span className="text-[10px] sm:text-[11px] font-black whitespace-nowrap">{t('nav.home')}</span>
+            </button>
+
+            {/* Tab 2: المصروفات */}
+            <button
+              id="bottom-nav-purchased"
+              type="button"
+              onClick={() => setActiveTab('purchased')}
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-2 px-1.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+                activeTab === 'purchased'
+                  ? 'bg-gradient-to-br from-[#74AAFF] via-[#4B89F5] to-[#2D6BE0] text-white shadow-[0_8px_20px_-4px_rgba(45,107,224,0.58),inset_0_1px_0_rgba(255,255,255,0.52)]'
+                  : 'text-white/90 hover:text-white hover:bg-white/15'
+              }`}
+              title={t('nav.expenses')}
+              aria-label={t('nav.expenses')}
+            >
+              <div className="relative flex items-center justify-center">
+                <ShoppingBag className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${activeTab === 'purchased' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
+                {purchasedCount > 0 && (
+                  <span
+                    className={`absolute -top-2 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-black flex items-center justify-center tabular-nums ${
+                      activeTab === 'purchased'
+                        ? 'bg-white text-[#2D6BE0] shadow-xs'
+                        : 'bg-[#4B89F5] text-white shadow-xs'
+                    }`}
+                  >
+                    {purchasedCount}
+                  </span>
+                )}
+              </div>
+              <span className="text-[10px] sm:text-[11px] font-black whitespace-nowrap">{t('nav.expenses')}</span>
+            </button>
+
+            {/* Tab 3: التقارير */}
+            <button
+              id="bottom-nav-reports"
+              type="button"
+              onClick={() => setActiveTab('reports')}
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-2 px-1.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+                activeTab === 'reports'
+                  ? 'bg-gradient-to-br from-[#74AAFF] via-[#4B89F5] to-[#2D6BE0] text-white shadow-[0_8px_20px_-4px_rgba(45,107,224,0.58),inset_0_1px_0_rgba(255,255,255,0.52)]'
+                  : 'text-white/90 hover:text-white hover:bg-white/15'
+              }`}
+              title={t('nav.reports')}
+              aria-label={t('nav.reports')}
+            >
+              <BarChart3 className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${activeTab === 'reports' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
+              <span className="text-[10px] sm:text-[11px] font-black whitespace-nowrap">{t('nav.reports')}</span>
+            </button>
+
+            {/* Tab 4: الادخار والاستثمار (للزوج فقط، وللزوجة عند التفعيل) */}
+            {canSeeSavings && (
+              <button
+                id="bottom-nav-savings"
+                type="button"
+                onClick={() => setActiveTab('savings')}
+                className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-2 px-1.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+                  activeTab === 'savings'
+                    ? 'bg-gradient-to-br from-[#74AAFF] via-[#4B89F5] to-[#2D6BE0] text-white shadow-[0_8px_20px_-4px_rgba(45,107,224,0.58),inset_0_1px_0_rgba(255,255,255,0.52)]'
+                    : 'text-white/90 hover:text-white hover:bg-white/15'
+                }`}
+                title={t('nav.savingsFull')}
+                aria-label={t('nav.savingsFull')}
+              >
+                <SavingsIcon
+                  size="sm"
+                  variant="lucide"
+                  alt={t('nav.savingsFull')}
+                  className={
+                    activeTab === 'savings' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'
+                  }
+                />
+                <span className="text-[10px] sm:text-[11px] font-black whitespace-nowrap">{t('nav.savings')}</span>
+              </button>
+            )}
+          </div>
+
+          {/* Detached Circular Floating Action Button (+) */}
+          <button
+            id="bottom-nav-add-btn"
+            type="button"
+            onClick={() => setIsAddModalOpen(true)}
+            className="floating-nav-fab w-13 h-13 sm:w-14 sm:h-14 rounded-full text-white flex items-center justify-center shrink-0 cursor-pointer"
+            title={t('nav.addRequest')}
+            aria-label={t('nav.addRequest')}
+          >
+            <Plus className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.6px]" />
+          </button>
+        </div>
+      </nav>
+
+      {/* Detailed Add Request Modal */}
+      <AddRequestModal
+        isOpen={isAddModalOpen}
+        currentUser={currentUser}
+        onAdd={addRequest}
+        onClose={() => setIsAddModalOpen(false)}
+      />
+
+      {/* Purchase Price Modal */}
+      <PurchasePriceModal
+        request={purchasingRequest}
+        currentUser={currentUser}
+        currency={currency}
+        onConfirm={markPurchased}
+        onClose={() => setPurchasingRequest(null)}
+      />
+
+      {/* Household Settings Modal */}
+      <HouseholdSettingsModal
+        isOpen={isSettingsOpen}
+        household={household}
+        currentUser={currentUser}
+        onUpdateSettings={updateHouseholdSettings}
+        onUpdateUser={(updated: UserProfile) => {
+          setCurrentUser(updated);
+          localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(updated));
+        }}
+        onLeaveHousehold={handleLeaveHousehold}
+        onClose={() => setIsSettingsOpen(false)}
+      />
+    </div>
+  );
+}
