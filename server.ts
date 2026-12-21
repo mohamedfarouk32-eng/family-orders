@@ -508,6 +508,24 @@ async function startServer() {
   app.use(express.urlencoded({ limit: '5mb', extended: true }));
   app.use(express.static(path.join(process.cwd(), 'public')));
 
+  // Security: never send passwords or push subscriptions to the client
+  app.use((_req, res, next) => {
+    const originalJson = res.json.bind(res);
+    const stripSecrets = (value: any): any => {
+      if (Array.isArray(value)) return value.map(stripSecrets);
+      if (value && typeof value === 'object') {
+        const clean: any = {};
+        for (const [key, val] of Object.entries(value)) {
+          if (key === 'password' || key === 'pushSubscriptions') continue;
+          clean[key] = stripSecrets(val);
+        }
+        return clean;
+      }
+      return value;
+    };
+    res.json = (body: any) => originalJson(stripSecrets(body));
+    next();
+  });
   app.get('/api/health', (_req, res) => {
     res.json({
       status: 'ok',
