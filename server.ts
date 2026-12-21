@@ -1593,6 +1593,7 @@ async function startServer() {
         existingMember.lastActive = new Date().toISOString();
         persistData();
         return res.json({
+          token: createSessionToken(house.inviteCode, existingMember.id),
           isNew: false,
           household: sanitizeHousehold(house),
           user: {
@@ -1652,6 +1653,7 @@ async function startServer() {
       });
 
       return res.json({
+        token: createSessionToken(cleanCode, newMember.id),
         isNew: true,
         household: sanitizeHousehold(targetHouse),
         user: {
@@ -1695,7 +1697,8 @@ async function startServer() {
     households.set(newCode, newHousehold);
     persistData();
 
-    return res.status(201).json({
+        return res.status(201).json({
+      token: createSessionToken(newCode, newMember.id),
       isNew: true,
       household: sanitizeHousehold(newHousehold),
       user: {
@@ -1772,7 +1775,8 @@ async function startServer() {
         if (m) {
           m.lastActive = new Date().toISOString();
           persistData();
-          authPayload = {
+                    authPayload = {
+            token: createSessionToken(house.inviteCode, m.id),
             household: sanitizeHousehold(house),
             user: { id: m.id, name: m.name, email: m.email, role: m.role },
           };
@@ -1812,7 +1816,7 @@ async function startServer() {
             type: 'MEMBER_JOINED',
             payload: { member: newMem },
           });
-          authPayload = { household: sanitizeHousehold(house), user: newMem };
+                    authPayload = { token: createSessionToken(stateData.inviteCode, newMem.id), household: sanitizeHousehold(house), user: newMem };
         }
 
         if (!authPayload) {
@@ -1836,7 +1840,7 @@ async function startServer() {
           };
           households.set(newCode, newHouse);
           persistData();
-          authPayload = { household: sanitizeHousehold(newHouse), user: newMem };
+                    authPayload = { token: createSessionToken(newCode, newMem.id), household: sanitizeHousehold(newHouse), user: newMem };
         }
       }
     }
