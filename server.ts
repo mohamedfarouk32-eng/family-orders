@@ -1,4 +1,4 @@
- express from 'express';
+import express from 'express';
 import http from 'http';
 import path from 'path';
 import fs from 'fs';
@@ -15,7 +15,7 @@ import {
   getDoc,
   getDocs,
   setDoc,
-  deleteDoc,import
+  deleteDoc,
   Firestore,
 } from 'firebase/firestore';
 import { getSalaryCycle, getRiyadhWallDate } from './src/utils/salaryCycle.js';
