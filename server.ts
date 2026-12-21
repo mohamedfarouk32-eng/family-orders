@@ -57,7 +57,24 @@ const createSessionToken = (code: string, memberId: string): string => {
   const sig = crypto.createHmac('sha256', SESSION_SECRET).update(body).digest('base64url');
   return `${body}.${sig}`;
 };
-
+const verifySessionToken = (token: string): SessionPayload | null => {
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [body, sig] = parts;
+  const expected = crypto.createHmac('sha256', SESSION_SECRET).update(body).digest('base64url');
+  const sigBuf = Buffer.from(sig);
+  const expectedBuf = Buffer.from(expected);
+  if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
+    return null;
+  }
+  try {
+    const payload = JSON.parse(Buffer.from(body, 'base64url').toString()) as SessionPayload;
+    if (!payload.code || !payload.memberId || payload.exp < Date.now()) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+};
 const verifySessionToken = (token: string): SessionPayload | null => {
   const [body, sig] = token.split('.');
   if (!body || !sig) return null;
@@ -780,6 +797,7 @@ async function startServer() {
     persistData();
 
     res.status(201).json({
+       token: createSessionToken(code, newMember.id),
       household: sanitizeHousehold(newHousehold),
       user: {
         id: newMember.id,
