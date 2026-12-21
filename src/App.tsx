@@ -63,6 +63,13 @@ export default function App() {
     return window.location.hash === '#admin';
   });
 
+    const [showSplash, setShowSplash] = useState<boolean>(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowSplash(false), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
   // Listen for hash change to allow direct #admin navigation
   useEffect(() => {
     const handleHashChange = () => {
@@ -201,6 +208,14 @@ export default function App() {
           }
         }}
       />
+    );
+  }
+  if (showSplash) {
+    return (
+      <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-[#F8FAFC] text-[#0F172A] animate-fadeIn" dir="rtl">
+        <p className="text-3xl sm:text-4xl font-black tracking-tight">بيت واحد يجمعنا</p>
+        <div className="h-1 w-16 rounded-full bg-[#4B89F5]" />
+      </div>
     );
   }
 
