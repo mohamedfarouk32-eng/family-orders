@@ -1,7 +1,8 @@
-import express from 'express';
+ express from 'express';
 import http from 'http';
 import path from 'path';
 import fs from 'fs';
+import crypto from 'crypto';
 import { WebSocketServer, WebSocket } from 'ws';
 import { createServer as createViteServer } from 'vite';
 import * as webpush from 'web-push';
@@ -14,7 +15,7 @@ import {
   getDoc,
   getDocs,
   setDoc,
-  deleteDoc,
+  deleteDoc,import
   Firestore,
 } from 'firebase/firestore';
 import { getSalaryCycle, getRiyadhWallDate } from './src/utils/salaryCycle.js';
@@ -36,6 +37,48 @@ const verifyPassword = (plain: string, stored?: string): boolean =>
         ),
       }
     : house;
+    // Session tokens for household members (HMAC-signed, stateless)
+const SESSION_SECRET = process.env.SESSION_SECRET || process.env.ADMIN_PASSWORD || 'dev-only-secret';
+const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+
+interface SessionPayload {
+  code: string;
+  memberId: string;
+  exp: number;
+}
+
+const createSessionToken = (code: string, memberId: string): string => {
+  const payload: SessionPayload = {
+    code: code.toUpperCase(),
+    memberId,
+    exp: Date.now() + SESSION_TTL_MS,
+  };
+  const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(body).digest('base64url');
+  return `${body}.${sig}`;
+};
+
+const verifySessionToken = (token: string): SessionPayload | null => {
+  const [body, sig] = token.split('.');
+  if (!body || !sig) return null;
+  const expected = crypto.createHmac('sha256', SESSION_SECRET).update(body).digest('base64url');
+  const sigBuf = Buffer.from(sig);
+  const expBuf = Buffer.from(expected);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) return null;
+  try {
+    const payload = JSON.parse(Buffer.from(body, 'base64url').toString()) as SessionPayload;
+    if (!payload.code || !payload.memberId || payload.exp < Date.now()) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+};
+
+const getSession = (req: any): SessionPayload | null => {
+  const header = req.headers['authorization'] as string | undefined;
+  if (!header || !header.startsWith('Bearer ')) return null;
+  return verifySessionToken(header.slice(7));
+};
 export type SpouseRole = 'husband' | 'wife' | 'son' | 'daughter';
 
 interface SpouseInfo {
@@ -926,10 +969,10 @@ async function startServer() {
 
     foundMember.lastActive = new Date().toISOString();
     persistData();
-
     res.json({
+      token: createSessionToken(foundHouse.inviteCode, foundMember.id),
       household: sanitizeHousehold(foundHouse),
-      user: {
+          user: {
         id: foundMember.id,
         name: foundMember.name,
         email: foundMember.email,
@@ -1974,8 +2017,10 @@ async function startServer() {
       persistData(code);
     }
 
-    res.json({ household: sanitizeHousehold(data), user: member });
-  });
+       res.json({
+      token: createSessionToken(foundHouse.inviteCode, foundMember.id),
+      household: sanitizeHousehold(foundHouse),
+      user: {
 
   app.post('/api/households/:code/requests', (req, res) => {
     const code = req.params.code.toUpperCase();
