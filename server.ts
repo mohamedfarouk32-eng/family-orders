@@ -5,6 +5,7 @@ import fs from 'fs';
 import { WebSocketServer, WebSocket } from 'ws';
 import { createServer as createViteServer } from 'vite';
 import * as webpush from 'web-push';
+import bcrypt from 'bcryptjs';
 import { initializeApp, getApps } from 'firebase/app';
 import {
   getFirestore,
@@ -18,6 +19,14 @@ import {
 } from 'firebase/firestore';
 import { getSalaryCycle, getRiyadhWallDate } from './src/utils/salaryCycle.js';
 
+// Password hashing helpers
+const hashPassword = (plain: string): string => bcrypt.hashSync(plain, 10);
+const isPasswordHash = (value?: string): boolean =>
+  !!value && /^\$2[aby]\$/.test(value);
+const verifyPassword = (plain: string, stored?: string): boolean =>
+  isPasswordHash(stored)
+    ? bcrypt.compareSync(plain, stored as string)
+    : plain === stored;
 export type SpouseRole = 'husband' | 'wife' | 'son' | 'daughter';
 
 interface SpouseInfo {
@@ -692,7 +701,7 @@ async function startServer() {
       id: 'user-' + Date.now(),
       name: memberName,
       email: email,
-      password: String(password),
+      password: hashPassword(String(password)),
       role: memberRole,
       joinedAt: new Date().toISOString(),
       lastActive: new Date().toISOString(),
@@ -719,7 +728,7 @@ async function startServer() {
     persistData();
 
     res.status(201).json({
-      household: newHousehold,
+      household: sanitizeHousehold(newHousehold),
       user: {
         id: newMember.id,
         name: newMember.name,
@@ -776,17 +785,17 @@ async function startServer() {
     // Check if member with this email already exists in THIS household
     let member = data.members.find(m => m.email && m.email.toLowerCase() === email);
     if (member) {
-      if (member.password && member.password !== String(password)) {
+      if (member.password && !verifyPassword(String(password), member.password)) {
         return res.status(401).json({ error: 'كلمة المرور غير صحيحة لهذا الحساب' });
       }
       if (!member.password) {
-        member.password = String(password);
+        member.password = hashPassword(String(password));
       }
       member.lastActive = new Date().toISOString();
       persistData();
 
       return res.json({
-        household: data,
+        household: sanitizeHousehold(data),
         user: {
           id: member.id,
           name: member.name,
@@ -818,7 +827,7 @@ async function startServer() {
       id: 'user-' + Date.now(),
       name: memberName,
       email: email,
-      password: String(password),
+      password: hashPassword(String(password)),
       role: memberRole,
       joinedAt: new Date().toISOString(),
       lastActive: new Date().toISOString(),
@@ -832,7 +841,7 @@ async function startServer() {
     });
 
     res.json({
-      household: data,
+      household: sanitizeHousehold(data),
       user: {
         id: newMember.id,
         name: newMember.name,
@@ -897,20 +906,20 @@ async function startServer() {
       });
     }
 
-    if (foundMember.password && foundMember.password !== String(password)) {
+    if (foundMember.password && !verifyPassword(String(password), foundMember.password)) {
       return res.status(401).json({ error: 'كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى' });
     }
 
     // If legacy account without password, set it now
     if (!foundMember.password) {
-      foundMember.password = String(password);
+      foundMember.password = hashPassword(String(password));
     }
 
     foundMember.lastActive = new Date().toISOString();
     persistData();
 
     res.json({
-      household: foundHouse,
+      household: sanitizeHousehold(foundHouse),
       user: {
         id: foundMember.id,
         name: foundMember.name,
@@ -972,7 +981,7 @@ async function startServer() {
     const randomDigits = Math.floor(100000 + Math.random() * 900000);
     const newPassword = `Bayt${randomDigits}`;
 
-    foundMember.password = newPassword;
+    foundMember.password = hashPassword(newPassword);
     foundMember.lastActive = new Date().toISOString();
     persistData();
 
@@ -1029,7 +1038,7 @@ async function startServer() {
       // Check if user is registered with this email in any household and matched password
       for (const house of households.values()) {
         const m = house.members.find(mem => mem.email && mem.email.toLowerCase() === email);
-        if (m && m.password === pwd) {
+        if (m && verifyPassword(pwd, m.password)) {
           isAuthenticated = true;
           adminName = `${m.name} (المشرف العام)`;
           break;
@@ -1245,7 +1254,7 @@ async function startServer() {
         ? String(customPassword).trim()
         : `Bayt${Math.floor(100000 + Math.random() * 900000)}`;
 
-    targetMember.password = newPassword;
+    targetMember.password = hashPassword(newPassword);
     targetMember.lastActive = new Date().toISOString();
     persistData();
 
@@ -1329,7 +1338,7 @@ async function startServer() {
           id: 'user-' + Date.now(),
           name: memberName,
           email,
-          password: String(password),
+          password: hashPassword(String(password)),
           role: memberRole,
           joinedAt: new Date().toISOString(),
           lastActive: new Date().toISOString(),
@@ -1341,7 +1350,7 @@ async function startServer() {
         return res.status(201).json({
           success: true,
           message: 'تم إضافة المستخدم إلى البيت المحدد بنجاح',
-          household: existingHouse,
+          household: sanitizeHousehold(existingHouse),
           user: newMember,
         });
       }
@@ -1353,7 +1362,7 @@ async function startServer() {
       id: 'user-' + Date.now(),
       name: memberName,
       email,
-      password: String(password),
+      password: hashPassword(String(password)),
       role: memberRole,
       joinedAt: new Date().toISOString(),
       lastActive: new Date().toISOString(),
@@ -1376,7 +1385,7 @@ async function startServer() {
     res.status(201).json({
       success: true,
       message: 'تم إنشاء الحساب ومساحة البيت بنجاح',
-      household: newHousehold,
+      household: sanitizeHousehold(newHousehold),
       user: newMember,
     });
   });
@@ -1533,7 +1542,7 @@ async function startServer() {
         persistData();
         return res.json({
           isNew: false,
-          household: house,
+          household: sanitizeHousehold(house),
           user: {
             id: existingMember.id,
             name: existingMember.name,
@@ -1592,7 +1601,7 @@ async function startServer() {
 
       return res.json({
         isNew: true,
-        household: targetHouse,
+        household: sanitizeHousehold(targetHouse),
         user: {
           id: newMember.id,
           name: newMember.name,
@@ -1636,7 +1645,7 @@ async function startServer() {
 
     return res.status(201).json({
       isNew: true,
-      household: newHousehold,
+      household: sanitizeHousehold(newHousehold),
       user: {
         id: newMember.id,
         name: newMember.name,
@@ -1712,7 +1721,7 @@ async function startServer() {
           m.lastActive = new Date().toISOString();
           persistData();
           authPayload = {
-            household: house,
+            household: sanitizeHousehold(house),
             user: { id: m.id, name: m.name, email: m.email, role: m.role },
           };
           break;
@@ -1751,7 +1760,7 @@ async function startServer() {
             type: 'MEMBER_JOINED',
             payload: { member: newMem },
           });
-          authPayload = { household: house, user: newMem };
+          authPayload = { household: sanitizeHousehold(house), user: newMem };
         }
 
         if (!authPayload) {
@@ -1775,7 +1784,7 @@ async function startServer() {
           };
           households.set(newCode, newHouse);
           persistData();
-          authPayload = { household: newHouse, user: newMem };
+          authPayload = { household: sanitizeHousehold(newHouse), user: newMem };
         }
       }
     }
@@ -1956,7 +1965,7 @@ async function startServer() {
       persistData(code);
     }
 
-    res.json({ household: data, user: member });
+    res.json({ household: sanitizeHousehold(data), user: member });
   });
 
   app.post('/api/households/:code/requests', (req, res) => {
