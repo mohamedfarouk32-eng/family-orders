@@ -156,7 +156,12 @@ try {
 // Initialize VAPID Keys for Web Push Notifications (Even when closed on mobile)
 let vapidKeys: { publicKey: string; privateKey: string };
 try {
-  if (fs.existsSync(VAPID_FILE)) {
+    if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
+    vapidKeys = {
+      publicKey: process.env.VAPID_PUBLIC_KEY,
+      privateKey: process.env.VAPID_PRIVATE_KEY,
+    };
+  } else if (fs.existsSync(VAPID_FILE)) {
     vapidKeys = JSON.parse(fs.readFileSync(VAPID_FILE, 'utf-8'));
   } else {
     vapidKeys = webpush.generateVAPIDKeys();
