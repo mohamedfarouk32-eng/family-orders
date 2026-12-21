@@ -1040,7 +1040,7 @@ async function startServer() {
     let adminName = 'مدير النظام';
 
     // Primary check: Master Admin password or env credentials
-    if (isDesignatedAdmin && (pwd === ADMIN_PASSWORD || pwd === 'Admin@2026' || pwd === 'Admin123456')) {
+    if (isDesignatedAdmin && (!!ADMIN_PASSWORD && pwd === ADMIN_PASSWORD)) {
       isAuthenticated = true;
       adminName = email === 'mohamedfarouk32@gmail.com' ? 'محمد فاروق (المشرف العام)' : 'مدير المنظومة الرئيسي';
     } else if (isDesignatedAdmin) {
