@@ -1008,7 +1008,7 @@ async function startServer() {
   // 👑 ADMIN DASHBOARD & USER CONTROL APIs
   // ==========================================
   const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@bayt.app').toLowerCase();
-  const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin@2026';
+  const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD \|\| '';
   const ALLOWED_ADMIN_EMAILS = [ADMIN_EMAIL, 'mohamedfarouk32@gmail.com'];
   const activeAdminTokens = new Set<string>();
 
