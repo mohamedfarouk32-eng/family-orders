@@ -2017,10 +2017,17 @@ async function startServer() {
       persistData(code);
     }
 
-       res.json({
-      token: createSessionToken(foundHouse.inviteCode, foundMember.id),
-      household: sanitizeHousehold(foundHouse),
+    res.json({
+      token: createSessionToken(code, member.id),
+      household: sanitizeHousehold(data),
       user: {
+        id: member.id,
+        name: member.name,
+        email: member.email,
+        role: member.role,
+      },
+    });
+  });
 
   app.post('/api/households/:code/requests', (req, res) => {
     const code = req.params.code.toUpperCase();
