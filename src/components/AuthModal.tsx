@@ -139,7 +139,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
       if (!res.ok) {
         throw new Error(data.error || 'تعذر إنشاء مساحة البيت');
       }
-
+      if (data.token) {
+  localStorage.setItem('sessionToken', data.token);
+}
       onAuthenticate(data.household.inviteCode, data.user);
     } catch (err: unknown) {
       setErrorMessage(err instanceof Error ? err.message : 'خطأ في إنشاء الحساب');
@@ -190,6 +192,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
       if (!res.ok) {
         throw new Error(data.error || 'تعذر الانضمام للبيت');
       }
+      if (data.token) {
+  localStorage.setItem('sessionToken', data.token);
+}
 
       onAuthenticate(data.household.inviteCode, data.user);
     } catch (err: unknown) {
@@ -229,6 +234,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
       if (!res.ok) {
         throw new Error(data.error || 'تعذر تسجيل الدخول');
       }
+      if (data.token) {
+  localStorage.setItem('sessionToken', data.token);
+}
 
       onAuthenticate(data.household.inviteCode, data.user);
     } catch (err: unknown) {
