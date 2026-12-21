@@ -16,6 +16,14 @@ import {
   closeRequestNotification,
 } from '../utils/soundAndNotification';
 import confetti from 'canvas-confetti';
+function authFetch(input: RequestInfo | URL, init: RequestInit = {}) {
+  const token = localStorage.getItem('sessionToken');
+  const headers = new Headers(init.headers);
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+  return fetch(input, { ...init, headers });
+}
 
 export interface ToastMessage {
   id: string;
@@ -71,7 +79,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
         setLoading(true);
       }
       setError(null);
-      const res = await fetch(`/api/households/${code}`);
+      const res = await authFetch(`/api/households/${code}`);
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
         throw new Error(errData.error || 'تعذر تحميل بيانات العائلة');
@@ -395,7 +403,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
   }) => {
     if (!inviteCode || !currentUser) return null;
     try {
-      const res = await fetch(`/api/households/${inviteCode}/requests`, {
+      const res = await authFetch(`/api/households/${inviteCode}/requests`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -433,7 +441,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
   const markPurchased = async (requestId: string, price?: number) => {
     if (!inviteCode || !currentUser) return false;
     try {
-      const res = await fetch(`/api/households/${inviteCode}/requests/${requestId}/purchase`, {
+      const res = await authFetch(`/api/households/${inviteCode}/requests/${requestId}/purchase`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -490,7 +498,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
   const unmarkPurchased = async (requestId: string) => {
     if (!inviteCode) return false;
     try {
-      const res = await fetch(`/api/households/${inviteCode}/requests/${requestId}/unpurchase`, {
+      const res = await authFetch(`/api/households/${inviteCode}/requests/${requestId}/unpurchase`, {
         method: 'PATCH',
       });
       if (!res.ok) throw new Error('تعذر إلغاء حالة الشراء');
@@ -513,7 +521,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
   const deleteRequest = async (requestId: string) => {
     if (!inviteCode) return false;
     try {
-      const res = await fetch(`/api/households/${inviteCode}/requests/${requestId}`, {
+      const res = await authFetch(`/api/households/${inviteCode}/requests/${requestId}`, {
         method: 'DELETE',
       });
       if (!res.ok) throw new Error('تعذر حذف الطلب');
@@ -545,7 +553,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
   }) => {
     if (!inviteCode) return false;
     try {
-      const res = await fetch(`/api/households/${inviteCode}/settings`, {
+      const res = await authFetch(`/api/households/${inviteCode}/settings`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(settings),
@@ -564,7 +572,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
   const updateMonthlySalary = async (salary: number) => {
     if (!inviteCode) return false;
     try {
-      const res = await fetch(`/api/households/${inviteCode}/salary`, {
+      const res = await authFetch(`/api/households/${inviteCode}/salary`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ salary }),
@@ -593,7 +601,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
       return false;
     }
     try {
-      const res = await fetch(`/api/households/${inviteCode}/fixed-expenses`, {
+      const res = await authFetch(`/api/households/${inviteCode}/fixed-expenses`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -622,7 +630,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
       return false;
     }
     try {
-      const res = await fetch(`/api/households/${inviteCode}/fixed-expenses`, {
+      const res = await authFetch(`/api/households/${inviteCode}/fixed-expenses`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -650,7 +658,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
       return false;
     }
     try {
-      const res = await fetch(`/api/households/${inviteCode}/fixed-expenses/${id}/toggle-paid`, {
+      const res = await authFetch(`/api/households/${inviteCode}/fixed-expenses/${id}/toggle-paid`, {
         method: 'PATCH',
         headers: {
           'x-user-role': currentUser?.role || '',
@@ -676,7 +684,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
       return false;
     }
     try {
-      const res = await fetch(`/api/households/${inviteCode}/fixed-expenses/${id}`, {
+      const res = await authFetch(`/api/households/${inviteCode}/fixed-expenses/${id}`, {
         method: 'DELETE',
         headers: {
           'x-user-role': currentUser?.role || '',
@@ -703,7 +711,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
       return false;
     }
     try {
-      const res = await fetch(`/api/households/${inviteCode}/savings/share`, {
+      const res = await authFetch(`/api/households/${inviteCode}/savings/share`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -743,7 +751,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
   }) => {
     if (!inviteCode || currentUser?.role !== 'husband') return false;
     try {
-      const res = await fetch(`/api/households/${inviteCode}/savings/goals`, {
+      const res = await authFetch(`/api/households/${inviteCode}/savings/goals`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -774,7 +782,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
   ) => {
     if (!inviteCode || currentUser?.role !== 'husband') return false;
     try {
-      const res = await fetch(`/api/households/${inviteCode}/savings/goals/${id}`, {
+      const res = await authFetch(`/api/households/${inviteCode}/savings/goals/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -802,7 +810,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
   const deleteSavingsGoal = async (id: string) => {
     if (!inviteCode || currentUser?.role !== 'husband') return false;
     try {
-      const res = await fetch(`/api/households/${inviteCode}/savings/goals/${id}`, {
+      const res = await authFetch(`/api/households/${inviteCode}/savings/goals/${id}`, {
         method: 'DELETE',
         headers: { 'x-user-role': currentUser.role },
       });
@@ -826,7 +834,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
   ) => {
     if (!inviteCode || currentUser?.role !== 'husband') return false;
     try {
-      const res = await fetch(`/api/households/${inviteCode}/savings/goals/${goalId}/contribute`, {
+      const res = await authFetch(`/api/households/${inviteCode}/savings/goals/${goalId}/contribute`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -875,7 +883,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
   const deleteSavingsContribution = async (goalId: string, contribId: string) => {
     if (!inviteCode || currentUser?.role !== 'husband') return false;
     try {
-      const res = await fetch(
+      const res = await authFetch(
         `/api/households/${inviteCode}/savings/goals/${goalId}/contributions/${contribId}`,
         {
           method: 'DELETE',

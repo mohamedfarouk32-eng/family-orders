@@ -1,6 +1,13 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { UserProfile } from '../types';
-
+function authFetch(input: RequestInfo | URL, init: RequestInit = {}) {
+  const token = localStorage.getItem('sessionToken');
+  const headers = new Headers(init.headers);
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+  return fetch(input, { ...init, headers });
+}
 function urlBase64ToUint8Array(base64String: string): Uint8Array {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -83,7 +90,7 @@ export function usePushNotifications(inviteCode: string | null, currentUser: Use
 
         // Automatically create push subscription whenever OS/browser permission is already granted
         if (!sub && autoCreateWhenGranted && Notification.permission === 'granted') {
-          const keyRes = await fetch('/api/push/vapid-public-key');
+          const keyRes = await authFetch('/api/push/vapid-public-key');
           if (keyRes.ok) {
             const { publicKey } = await keyRes.json();
             if (publicKey) {
@@ -99,7 +106,7 @@ export function usePushNotifications(inviteCode: string | null, currentUser: Use
         setIsSubscribed(Boolean(sub));
 
         if (Notification.permission === 'granted' && sub) {
-          await fetch('/api/push/subscribe', {
+          await authFetch('/api/push/subscribe', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -195,7 +202,7 @@ export function usePushNotifications(inviteCode: string | null, currentUser: Use
       const readyReg = await navigator.serviceWorker.ready;
 
       // 3. Fetch public VAPID key
-      const keyRes = await fetch('/api/push/vapid-public-key');
+      const keyRes = await authFetch('/api/push/vapid-public-key');
       if (!keyRes.ok) {
         throw new Error('تعذر الحصول على مفتاح الإشعارات من الخادم');
       }
@@ -213,7 +220,7 @@ export function usePushNotifications(inviteCode: string | null, currentUser: Use
       }
 
       // 5. Send subscription to server
-      const saveRes = await fetch('/api/push/subscribe', {
+      const saveRes = await authFetch('/api/push/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -252,7 +259,7 @@ export function usePushNotifications(inviteCode: string | null, currentUser: Use
       const readyReg = await navigator.serviceWorker.ready;
       const sub = await readyReg.pushManager.getSubscription();
       if (sub) {
-        await fetch('/api/push/unsubscribe', {
+        await authFetch('/api/push/unsubscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -283,7 +290,7 @@ export function usePushNotifications(inviteCode: string | null, currentUser: Use
       const readyReg = await navigator.serviceWorker.ready;
       const sub = await readyReg.pushManager.getSubscription();
 
-      const res = await fetch('/api/push/test', {
+      const res = await authFetch('/api/push/test', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
