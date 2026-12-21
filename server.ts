@@ -27,6 +27,15 @@ const verifyPassword = (plain: string, stored?: string): boolean =>
   isPasswordHash(stored)
     ? bcrypt.compareSync(plain, stored as string)
     : plain === stored;
+    const sanitizeHousehold = (house: any): any =>
+  house
+    ? {
+        ...house,
+        members: (house.members || []).map(
+          ({ password, ...rest }: any) => rest
+        ),
+      }
+    : house;
 export type SpouseRole = 'husband' | 'wife' | 'son' | 'daughter';
 
 interface SpouseInfo {
