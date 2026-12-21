@@ -46,7 +46,7 @@ export const AppLogo: React.FC<AppLogoProps> = ({
         <img
           src={currentSrc}
           onError={handleError}
-          alt="شعار Family Order's"
+          alt="شعار Family Orders"
           className={`w-full h-full object-cover scale-[1.04] rounded-[inherit] ${imgClassName}`}
           loading="eager"
           decoding="async"

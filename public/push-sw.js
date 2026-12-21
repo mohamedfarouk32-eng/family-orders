@@ -12,7 +12,7 @@ self.addEventListener('activate', (event) => {
 // Listen for incoming Web Push events from the server
 self.addEventListener('push', (event) => {
   let data = {
-    title: "Family Order's 🛒",
+    title: "Family Orders 🛒",
     body: 'وصلك تحديث جديد من شريكك!',
     icon: '/pwa-192x192.png',
     badge: '/pwa-192x192.png',
@@ -27,7 +27,7 @@ self.addEventListener('push', (event) => {
     }
   }
 
-  const title = data.title || "Family Order's 🛒";
+  const title = data.title || "Family Orders 🛒";
   const options = {
     body: data.body || 'تنبيه جديد لقائمة مشتريات البيت',
     icon: data.icon || '/pwa-192x192.png',

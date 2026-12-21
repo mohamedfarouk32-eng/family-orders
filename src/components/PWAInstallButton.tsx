@@ -61,7 +61,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'c
         <div className="flex items-center gap-3 p-3 rounded-2xl bg-[#F4F7FC] border border-slate-200/70 my-2">
           <AppLogo size="lg" />
           <div>
-            <span className="text-xs font-black text-[#1D4ED8] block">Family Order's</span>
+            <span className="text-xs font-black text-[#1D4ED8] block">Family Orders</span>
             <span className="text-[11px] text-[#64748B]">أيقونة الشاشة الرئيسية لجهازك</span>
           </div>
         </div>

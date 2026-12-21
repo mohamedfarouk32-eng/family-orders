@@ -86,7 +86,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-lg font-black tracking-tight text-[#0F172A] truncate">
-                  {household?.title || "Family Order's"}
+                  {household?.title || "Family Orders"}
                 </h1>
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${

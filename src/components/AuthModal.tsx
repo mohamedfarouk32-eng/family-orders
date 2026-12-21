@@ -356,7 +356,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
             </div>
           </div>
           <h2 className="relative z-10 text-xl sm:text-2xl font-black tracking-tight text-[#0F172A]">
-            Family Order's
+            Family Orders
           </h2>
           <p className="relative z-10 text-[11px] sm:text-xs text-[#475569] font-medium mt-1.5 max-w-xs mx-auto leading-relaxed">
             {t('auth.tagline')}

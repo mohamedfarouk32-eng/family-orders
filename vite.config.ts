@@ -23,8 +23,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: "Family Order's",
-          short_name: "Family Order's",
+          name: "Family Orders",
+          short_name: "Family Orders",
           description:
             'تطبيق ذكي ومتزامن لتسجيل طلبات ومشتريات المنزل بين الزوجين مع إشعارات فورية وتتبع المشتريات والمصروفات.',
           theme_color: '#EBF0F7',

@@ -19,7 +19,7 @@ const ar: TranslationDict = {
   'common.language': 'اللغة',
   'common.currency': 'العملة',
   'common.online': 'متصل',
-  'common.syncing': 'جارٍ مزامنة Family Order\'s...',
+  'common.syncing': 'جارٍ مزامنة Family Order\s...',
   'common.connectedTitle': 'متصل ومتزامن مباشرة',
   'common.connectingTitle': 'جارٍ الاتصال...',
 
@@ -235,7 +235,7 @@ const en: TranslationDict = {
   'common.language': 'Language',
   'common.currency': 'Currency',
   'common.online': 'Online',
-  'common.syncing': "Syncing Family Order's...",
+  'common.syncing': "Syncing Family Orders...",
   'common.connectedTitle': 'Connected & synced live',
   'common.connectingTitle': 'Connecting...',
 
@@ -451,7 +451,7 @@ const fr: TranslationDict = {
   'common.language': 'Langue',
   'common.currency': 'Devise',
   'common.online': 'En ligne',
-  'common.syncing': "Synchronisation de Family Order's...",
+  'common.syncing': "Synchronisation de Family Orders...",
   'common.connectedTitle': 'Connecté et synchronisé',
   'common.connectingTitle': 'Connexion...',
 
@@ -667,7 +667,7 @@ const tr: TranslationDict = {
   'common.language': 'Dil',
   'common.currency': 'Para Birimi',
   'common.online': 'Çevrimiçi',
-  'common.syncing': "Family Order's eşitleniyor...",
+  'common.syncing': "Family Orders eşitleniyor...",
   'common.connectedTitle': 'Canlı bağlantı aktif',
   'common.connectingTitle': 'Bağlanıyor...',
 
