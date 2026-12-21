@@ -7,7 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Family Order's" />
+    <meta name="apple-mobile-web-app-title" content="Family Orders" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
@@ -106,6 +106,13 @@
   <body class="bg-[#EEF2F8] text-[#0F172A] antialiased font-['Tajawal',sans-serif] selection:bg-[#4B89F5]/20 selection:text-[#1D4ED8]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+</script>
   </body>
 </html>
 
