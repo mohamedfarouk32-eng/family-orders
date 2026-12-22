@@ -23,6 +23,7 @@ import {
   Plus,
   BarChart3,
   Bell,
+  User,
 } from 'lucide-react';
 
 const STORAGE_KEY_CODE = 'couple_household_code';
@@ -212,9 +213,9 @@ export default function App() {
   }
   if (showSplash) {
     return (
-      <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-[#F8FAFC] text-[#0F172A] animate-fadeIn" dir="rtl">
-        <p className="text-3xl sm:text-4xl font-black tracking-tight">بيت واحد يجمعنا</p>
-        <div className="h-1 w-16 rounded-full bg-[#4B89F5]" />
+      <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-[#F6F2EB] text-[#232824] animate-fadeIn" dir="rtl">
+        <p className="text-3xl sm:text-4xl font-black tracking-tight text-[#3E5447]">بيت واحد يجمعنا</p>
+        <div className="h-1.5 w-16 rounded-full bg-gradient-to-r from-[#5D7A68] to-[#D1835A]" />
       </div>
     );
   }
@@ -235,8 +236,8 @@ export default function App() {
   const currency = currencyDisplay(rawCurrency);
 
   return (
-    <div className="min-h-screen text-[#0F172A] flex flex-col relative selection:bg-[#4B89F5]/20 selection:text-[#1D4ED8]" dir={dir}>
-      {/* Ambient Floating Sky-Mist Aura Layer */}
+    <div className="min-h-screen text-[#232824] flex flex-col relative selection:bg-[#5D7A68]/20 selection:text-[#3E5447]" dir={dir}>
+      {/* Ambient Floating Sage & Copper Aura Layer */}
       <div className="ambient-aura-layer" aria-hidden="true">
         <div className="ambient-aura ambient-aura-1" />
         <div className="ambient-aura ambient-aura-2" />
@@ -261,16 +262,16 @@ export default function App() {
       <main className="relative z-10 flex-1 max-w-2xl sm:max-w-7xl w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-6 space-y-3.5 sm:space-y-6 pb-28 sm:pb-32">
         {/* One-tap permanent instant notifications activation banner (only shown while permission is 'default') */}
         {push.isSupported && push.permission === 'default' && (
-          <div className="glass-ui-card rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 border-[#CFE0FB] bg-white/92 animate-fadeIn">
+          <div className="glass-ui-card rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 border-[#D8CEBE] bg-white/95 animate-fadeIn">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-[#EEF4FF] border border-[#CFE0FB] text-[#2D6BE0] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[#F7ECE4] border border-[#ECD5C5] text-[#D1835A] flex items-center justify-center shrink-0">
                 <Bell className="w-4.5 h-4.5" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-black text-[#0F172A] leading-tight">
+                <p className="text-xs sm:text-sm font-black text-[#232824] leading-tight">
                   {t('notif.bannerTitle')}
                 </p>
-                <p className="text-[11px] text-[#64748B] truncate">
+                <p className="text-[11px] text-[#767E76] truncate">
                   {t('notif.bannerSub')}
                 </p>
               </div>
@@ -295,8 +296,8 @@ export default function App() {
         {/* View Content */}
         {loading && !household ? (
           <div className="py-20 text-center space-y-3">
-            <div className="w-10 h-10 border-4 border-[#4B89F5] border-t-transparent rounded-full animate-spin mx-auto shadow-[0_6px_18px_rgba(75,137,245,0.28)]" />
-            <p className="text-sm font-black text-[#1E3A5F]">{t('common.syncing')}</p>
+            <div className="w-10 h-10 border-4 border-[#5D7A68] border-t-transparent rounded-full animate-spin mx-auto shadow-[0_6px_18px_rgba(93,122,104,0.24)]" />
+            <p className="text-sm font-black text-[#3E5447]">{t('common.syncing')}</p>
           </div>
         ) : error ? (
           <div className="glass-ui-card rounded-3xl p-6 text-center space-y-3 max-w-md mx-auto">
@@ -374,42 +375,44 @@ export default function App() {
         )}
       </main>
 
-      {/* Floating Translucent Pill Dock + Detached Circular Add FAB */}
+      {/* Warm White Floating Pill Dock + Copper Circular Add FAB */}
       <nav
         id="bottom-navigation-bar"
-        className="fixed bottom-3 sm:bottom-5 left-0 right-0 z-40 px-2.5 sm:px-6 pb-[env(safe-area-inset-bottom,0px)] pointer-events-none"
+        className="fixed bottom-3 sm:bottom-5 left-0 right-0 z-40 px-2 sm:px-6 pb-[env(safe-area-inset-bottom,0px)] pointer-events-none"
       >
-        <div className="max-w-lg sm:max-w-xl mx-auto flex items-center justify-center gap-2 sm:gap-3 pointer-events-auto">
-          {/* Translucent Glass Pill Dock */}
-          <div className="floating-nav-dock flex-1 flex items-center justify-between gap-0.5 sm:gap-1 rounded-full p-1.5 min-w-0">
+        <div className="max-w-lg sm:max-w-2xl mx-auto flex items-center justify-center gap-2 sm:gap-3 pointer-events-auto">
+          {/* Warm White Pill Dock */}
+          <div className="floating-nav-dock flex-1 flex items-center justify-between gap-0.5 sm:gap-1 rounded-full p-1 sm:p-1.5 min-w-0">
             {/* Tab 1: الرئيسية */}
             <button
               id="bottom-nav-home"
               type="button"
               onClick={() => setActiveTab('pending')}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-2 px-1.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
-                activeTab === 'pending'
-                  ? 'bg-gradient-to-br from-[#74AAFF] via-[#4B89F5] to-[#2D6BE0] text-white shadow-[0_8px_20px_-4px_rgba(45,107,224,0.58),inset_0_1px_0_rgba(255,255,255,0.52)]'
-                  : 'text-white/90 hover:text-white hover:bg-white/15'
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+                !isSettingsOpen && activeTab === 'pending'
+                  ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
               }`}
               title={t('nav.home')}
               aria-label={t('nav.home')}
             >
               <div className="relative flex items-center justify-center">
-                <Home className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${activeTab === 'pending' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
+                <Home className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${!isSettingsOpen && activeTab === 'pending' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
                 {pendingCount > 0 && (
                   <span
-                    className={`absolute -top-2 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-black flex items-center justify-center tabular-nums ${
-                      activeTab === 'pending'
-                        ? 'bg-white text-[#2D6BE0] shadow-xs'
-                        : 'bg-[#4B89F5] text-white shadow-xs'
+                    className={`absolute -top-2 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-black flex items-center justify-center tabular-nums shadow-xs ${
+                      !isSettingsOpen && activeTab === 'pending'
+                        ? 'bg-[#D1835A] text-white'
+                        : 'bg-[#D1835A] text-white'
                     }`}
                   >
                     {pendingCount}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] sm:text-[11px] font-black whitespace-nowrap">{t('nav.home')}</span>
+              <span className={`text-[9.5px] sm:text-[11px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'pending' ? 'font-black' : 'font-bold'}`}>
+                {t('nav.home')}
+              </span>
             </button>
 
             {/* Tab 2: المصروفات */}
@@ -417,29 +420,25 @@ export default function App() {
               id="bottom-nav-purchased"
               type="button"
               onClick={() => setActiveTab('purchased')}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-2 px-1.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
-                activeTab === 'purchased'
-                  ? 'bg-gradient-to-br from-[#74AAFF] via-[#4B89F5] to-[#2D6BE0] text-white shadow-[0_8px_20px_-4px_rgba(45,107,224,0.58),inset_0_1px_0_rgba(255,255,255,0.52)]'
-                  : 'text-white/90 hover:text-white hover:bg-white/15'
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+                !isSettingsOpen && activeTab === 'purchased'
+                  ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
               }`}
               title={t('nav.expenses')}
               aria-label={t('nav.expenses')}
             >
               <div className="relative flex items-center justify-center">
-                <ShoppingBag className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${activeTab === 'purchased' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
+                <ShoppingBag className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${!isSettingsOpen && activeTab === 'purchased' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
                 {purchasedCount > 0 && (
-                  <span
-                    className={`absolute -top-2 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-black flex items-center justify-center tabular-nums ${
-                      activeTab === 'purchased'
-                        ? 'bg-white text-[#2D6BE0] shadow-xs'
-                        : 'bg-[#4B89F5] text-white shadow-xs'
-                    }`}
-                  >
+                  <span className="absolute -top-2 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-black flex items-center justify-center tabular-nums bg-[#5D7A68] text-white shadow-xs">
                     {purchasedCount}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] sm:text-[11px] font-black whitespace-nowrap">{t('nav.expenses')}</span>
+              <span className={`text-[9.5px] sm:text-[11px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'purchased' ? 'font-black' : 'font-bold'}`}>
+                {t('nav.expenses')}
+              </span>
             </button>
 
             {/* Tab 3: التقارير */}
@@ -447,16 +446,18 @@ export default function App() {
               id="bottom-nav-reports"
               type="button"
               onClick={() => setActiveTab('reports')}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-2 px-1.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
-                activeTab === 'reports'
-                  ? 'bg-gradient-to-br from-[#74AAFF] via-[#4B89F5] to-[#2D6BE0] text-white shadow-[0_8px_20px_-4px_rgba(45,107,224,0.58),inset_0_1px_0_rgba(255,255,255,0.52)]'
-                  : 'text-white/90 hover:text-white hover:bg-white/15'
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+                !isSettingsOpen && activeTab === 'reports'
+                  ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
               }`}
               title={t('nav.reports')}
               aria-label={t('nav.reports')}
             >
-              <BarChart3 className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${activeTab === 'reports' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
-              <span className="text-[10px] sm:text-[11px] font-black whitespace-nowrap">{t('nav.reports')}</span>
+              <BarChart3 className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${!isSettingsOpen && activeTab === 'reports' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
+              <span className={`text-[9.5px] sm:text-[11px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'reports' ? 'font-black' : 'font-bold'}`}>
+                {t('nav.reports')}
+              </span>
             </button>
 
             {/* Tab 4: الادخار والاستثمار (للزوج فقط، وللزوجة عند التفعيل) */}
@@ -465,10 +466,10 @@ export default function App() {
                 id="bottom-nav-savings"
                 type="button"
                 onClick={() => setActiveTab('savings')}
-                className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-2 px-1.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
-                  activeTab === 'savings'
-                    ? 'bg-gradient-to-br from-[#74AAFF] via-[#4B89F5] to-[#2D6BE0] text-white shadow-[0_8px_20px_-4px_rgba(45,107,224,0.58),inset_0_1px_0_rgba(255,255,255,0.52)]'
-                    : 'text-white/90 hover:text-white hover:bg-white/15'
+                className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+                  !isSettingsOpen && activeTab === 'savings'
+                    ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                    : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
                 }`}
                 title={t('nav.savingsFull')}
                 aria-label={t('nav.savingsFull')}
@@ -478,20 +479,41 @@ export default function App() {
                   variant="lucide"
                   alt={t('nav.savingsFull')}
                   className={
-                    activeTab === 'savings' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'
+                    !isSettingsOpen && activeTab === 'savings' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'
                   }
                 />
-                <span className="text-[10px] sm:text-[11px] font-black whitespace-nowrap">{t('nav.savings')}</span>
+                <span className={`text-[9.5px] sm:text-[11px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'savings' ? 'font-black' : 'font-bold'}`}>
+                  {t('nav.savings')}
+                </span>
               </button>
             )}
+
+            {/* Tab 5: حسابي (يفتح نافذة الحساب والإعدادات) */}
+            <button
+              id="bottom-nav-account"
+              type="button"
+              onClick={() => setIsSettingsOpen(true)}
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+                isSettingsOpen
+                  ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
+              }`}
+              title={t('header.accountSettings')}
+              aria-label={t('nav.account')}
+            >
+              <User className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${isSettingsOpen ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
+              <span className={`text-[9.5px] sm:text-[11px] whitespace-nowrap leading-none ${isSettingsOpen ? 'font-black' : 'font-bold'}`}>
+                {t('nav.account')}
+              </span>
+            </button>
           </div>
 
-          {/* Detached Circular Floating Action Button (+) */}
+          {/* Detached Circular Copper Floating Action Button (+) */}
           <button
             id="bottom-nav-add-btn"
             type="button"
             onClick={() => setIsAddModalOpen(true)}
-            className="floating-nav-fab w-13 h-13 sm:w-14 sm:h-14 rounded-full text-white flex items-center justify-center shrink-0 cursor-pointer"
+            className="floating-nav-fab w-12 h-12 sm:w-14 sm:h-14 rounded-full text-white flex items-center justify-center shrink-0 cursor-pointer"
             title={t('nav.addRequest')}
             aria-label={t('nav.addRequest')}
           >

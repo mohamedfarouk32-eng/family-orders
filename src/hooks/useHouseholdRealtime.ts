@@ -199,7 +199,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
                 particleCount: 70,
                 spread: 60,
                 origin: { y: 0.7 },
-                colors: ['#22C55E', '#4B89F5', '#38BDF8', '#F59E0B'],
+                colors: ['#5D7A68', '#D1835A', '#8CA595', '#E2A27E'],
               });
             } catch {
               // ignore
@@ -478,7 +478,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
           particleCount: 80,
           spread: 70,
           origin: { y: 0.65 },
-          colors: ['#22C55E', '#4B89F5', '#38BDF8', '#F59E0B'],
+          colors: ['#5D7A68', '#D1835A', '#8CA595', '#E2A27E'],
         });
       } catch {
         // ignore
@@ -862,7 +862,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
               particleCount: 110,
               spread: 80,
               origin: { y: 0.6 },
-              colors: ['#22C55E', '#4B89F5', '#38BDF8', '#FBBF24'],
+              colors: ['#5D7A68', '#D1835A', '#8CA595', '#C8A27A'],
             });
           } catch {
             // ignore

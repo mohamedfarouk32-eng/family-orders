@@ -40,37 +40,37 @@ import { copyToClipboard } from '../utils/shareAndClipboard';
 import { useI18n } from '../i18n/LanguageContext';
 
 const CATEGORY_COLORS: Record<string, string> = {
-  'بقالة ومواد غذائية': '#4B89F5',
-  'خضار وفواكه': '#22C55E',
-  'لحوم ودواجن': '#EF4444',
-  'منظفات ومستلزمات': '#0EA5E9',
-  'مخبوزات وحلويات': '#F59E0B',
-  'صيدلية وعناية': '#6366F1',
-  'سكن': '#2D6BE0',
-  'الإيجار': '#2D6BE0',
-  'فواتير': '#06B6D4',
-  'الكهرباء والمياه': '#06B6D4',
-  'رسوم والتزامات': '#64748B',
-  'رسوم التابعين': '#64748B',
-  'أقساط': '#1D4ED8',
-  'قسط سيارة': '#1D4ED8',
-  'مصروفات ثابتة': '#3B82F6',
-  'ادخار': '#10B981',
-  'استثمار': '#0284C7',
-  'أخرى': '#94A3B8',
+  'بقالة ومواد غذائية': '#5D7A68',
+  'خضار وفواكه': '#4B7A58',
+  'لحوم ودواجن': '#C2564A',
+  'منظفات ومستلزمات': '#8CA595',
+  'مخبوزات وحلويات': '#D1835A',
+  'صيدلية وعناية': '#B58A63',
+  'سكن': '#465E4F',
+  'الإيجار': '#465E4F',
+  'فواتير': '#C8925A',
+  'الكهرباء والمياه': '#C8925A',
+  'رسوم والتزامات': '#788078',
+  'رسوم التابعين': '#788078',
+  'أقساط': '#A86246',
+  'قسط سيارة': '#A86246',
+  'مصروفات ثابتة': '#8CA595',
+  'ادخار': '#5D7A68',
+  'استثمار': '#D1835A',
+  'أخرى': '#949C94',
 };
 
 const PIE_PALETTE = [
-  '#4B89F5',
-  '#22C55E',
-  '#0EA5E9',
-  '#2563EB',
-  '#F59E0B',
-  '#EF4444',
-  '#6366F1',
-  '#14B8A6',
-  '#64748B',
-  '#8B5CF6',
+  '#5D7A68',
+  '#D1835A',
+  '#8CA595',
+  '#C89F7A',
+  '#465E4F',
+  '#B56E52',
+  '#7A9684',
+  '#E0A482',
+  '#788078',
+  '#A58769',
 ];
 
 interface ReportsViewProps {
@@ -343,15 +343,15 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
       const data = payload[0];
       const percent = totalExpensesMonth > 0 ? ((data.value / totalExpensesMonth) * 100).toFixed(1) : 0;
       return (
-        <div className="bg-white/95 backdrop-blur-xl border border-slate-200/80 p-3 rounded-2xl shadow-lg text-right text-xs">
+        <div className="bg-white/98 backdrop-blur-xl border border-[#E5DDD0] p-3 rounded-2xl shadow-lg text-right text-xs">
           <div className="flex items-center gap-2 mb-1">
             <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: data.payload.color }} />
-            <span className="font-black text-[#0F172A]">{data.name}</span>
+            <span className="font-black text-[#232824]">{data.name}</span>
           </div>
-          <p className="font-mono text-sm font-black text-[#2D6BE0] tabular-nums">
+          <p className="font-mono text-sm font-black text-[#465E4F] tabular-nums">
             {Number(data.value).toLocaleString('ar-SA')} {currency}
           </p>
-          <p className="text-[10px] text-[#64748B] mt-0.5 tabular-nums">
+          <p className="text-[10px] text-[#767E76] mt-0.5 tabular-nums">
             يمثل {percent}% من إجمالي مصروفات هذه الدورة
           </p>
         </div>
@@ -364,29 +364,29 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
     if (active && payload && payload.length) {
       const data = payload[0]?.payload;
       return (
-        <div className="bg-white/95 backdrop-blur-xl border border-slate-200/80 p-3 rounded-2xl shadow-lg text-right text-xs space-y-1">
-          <span className="font-black text-[#0F172A] block pb-1 border-b border-slate-100">{label}</span>
-          <div className="flex justify-between gap-3 text-[#2D6BE0]">
+        <div className="bg-white/98 backdrop-blur-xl border border-[#E5DDD0] p-3 rounded-2xl shadow-lg text-right text-xs space-y-1">
+          <span className="font-black text-[#232824] block pb-1 border-b border-[#EFE9DF]">{label}</span>
+          <div className="flex justify-between gap-3 text-[#465E4F]">
             <span>مشتريات البيت:</span>
             <span className="font-mono font-bold tabular-nums">{data.purchases} {currency}</span>
           </div>
-          <div className="flex justify-between gap-3 text-[#0EA5E9]">
+          <div className="flex justify-between gap-3 text-[#8CA595]">
             <span>المصروفات الثابتة:</span>
             <span className="font-mono font-bold tabular-nums">{data.fixed} {currency}</span>
           </div>
           {canSeeSavings && data.savings > 0 && (
-            <div className="flex justify-between gap-3 text-emerald-600">
+            <div className="flex justify-between gap-3 text-[#4B7A58]">
               <span>ادخار:</span>
               <span className="font-mono font-bold tabular-nums">{data.savings} {currency}</span>
             </div>
           )}
           {canSeeSavings && data.investment > 0 && (
-            <div className="flex justify-between gap-3 text-sky-600">
+            <div className="flex justify-between gap-3 text-[#D1835A]">
               <span>استثمار:</span>
               <span className="font-mono font-bold tabular-nums">{data.investment} {currency}</span>
             </div>
           )}
-          <div className="flex justify-between gap-3 text-[#0F172A] font-bold pt-1 border-t border-slate-100">
+          <div className="flex justify-between gap-3 text-[#232824] font-bold pt-1 border-t border-[#EFE9DF]">
             <span>إجمالي المستقطع:</span>
             <span className="font-mono tabular-nums">{data.total} {currency}</span>
           </div>
@@ -401,21 +401,21 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
       {/* 1. Analytics Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-black text-[#232824] tracking-tight">
             {t('reports.title')}
           </h2>
-          <p className="text-xs sm:text-sm text-[#64748B] mt-0.5">
+          <p className="text-xs sm:text-sm text-[#767E76] mt-0.5">
             {t('reports.subtitle')}
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <div className="relative">
-            <Calendar className="w-3.5 h-3.5 text-[#475569] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Calendar className="w-3.5 h-3.5 text-[#565E57] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="bg-white/95 border border-white text-[#0F172A] text-xs font-bold rounded-full py-2 pr-9 pl-8 appearance-none cursor-pointer outline-none shadow-[0_6px_18px_-6px_rgba(30,58,108,0.16)] max-w-[230px]"
+              className="bg-white border border-[#E5DDD0] text-[#232824] text-xs font-bold rounded-full py-2 pr-9 pl-8 appearance-none cursor-pointer outline-none shadow-[0_6px_16px_-6px_rgba(45,52,42,0.10)] max-w-[230px]"
             >
               <option value="current">
                 {canSeeSalary
@@ -431,16 +431,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                 ))}
               <option value="all">{t('reports.allPeriods')}</option>
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-3.5 h-3.5 text-[#565E57] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
           <button
             type="button"
             onClick={copySummaryText}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 hover:bg-white border border-white text-[#334155] hover:text-[#0F172A] transition cursor-pointer text-xs font-bold shadow-[0_6px_18px_-6px_rgba(30,58,108,0.16)]"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF7F2] border border-[#E5DDD0] text-[#565E57] hover:text-[#232824] transition cursor-pointer text-xs font-bold shadow-[0_6px_16px_-6px_rgba(45,52,42,0.10)]"
             title={t('reports.copyReport')}
           >
-            <Share2 className="w-3.5 h-3.5 text-[#4B89F5]" />
+            <Share2 className="w-3.5 h-3.5 text-[#5D7A68]" />
             <span className="hidden sm:inline">{copiedSummary ? t('common.copied') : t('reports.copyReport')}</span>
           </button>
         </div>
@@ -449,52 +449,52 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
       {/* 2. Top Metric Highlights */}
       <div className={`grid grid-cols-2 ${canSeeSavings ? 'sm:grid-cols-3 lg:grid-cols-5' : 'sm:grid-cols-4'} gap-2.5 sm:gap-4`}>
         <div className="glass-ui-card p-3.5 sm:p-4 rounded-3xl space-y-1">
-          <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
-            <Receipt className="w-3.5 h-3.5 text-rose-500" />
+          <div className="flex items-center gap-1.5 text-xs text-[#767E76] font-medium">
+            <Receipt className="w-3.5 h-3.5 text-[#C2564A]" />
             <span>{savingsBreakdown.total > 0 ? t('reports.totalDeducted') : t('reports.totalExpenses')}</span>
           </div>
-          <p className="text-lg sm:text-2xl font-black font-mono text-[#0F172A] tabular-nums">
+          <p className="text-lg sm:text-2xl font-black font-mono text-[#232824] tabular-nums">
             {totalExpensesMonth.toLocaleString(locale, { maximumFractionDigits: 1 })}
-            <span className="text-xs font-sans font-bold text-[#64748B] mx-1">{currency}</span>
+            <span className="text-xs font-sans font-bold text-[#767E76] mx-1">{currency}</span>
           </p>
         </div>
 
         <div className="glass-ui-card p-3.5 sm:p-4 rounded-3xl space-y-1">
-          <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
-            <ShoppingBag className="w-3.5 h-3.5 text-[#4B89F5]" />
+          <div className="flex items-center gap-1.5 text-xs text-[#767E76] font-medium">
+            <ShoppingBag className="w-3.5 h-3.5 text-[#5D7A68]" />
             <span>{t('reports.purchases')}</span>
           </div>
-          <p className="text-lg sm:text-2xl font-black font-mono text-[#2D6BE0] tabular-nums">
+          <p className="text-lg sm:text-2xl font-black font-mono text-[#465E4F] tabular-nums">
             {totalPurchasesMonth.toLocaleString(locale, { maximumFractionDigits: 1 })}
-            <span className="text-xs font-sans font-bold text-[#64748B] mx-1">{currency}</span>
+            <span className="text-xs font-sans font-bold text-[#767E76] mx-1">{currency}</span>
           </p>
         </div>
 
         <div className="glass-ui-card p-3.5 sm:p-4 rounded-3xl space-y-1">
-          <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
-            <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="flex items-center gap-1.5 text-xs text-[#767E76] font-medium">
+            <DollarSign className="w-3.5 h-3.5 text-[#D1835A]" />
             <span>{t('reports.fixed')}</span>
           </div>
-          <p className="text-lg sm:text-2xl font-black font-mono text-emerald-600 tabular-nums">
+          <p className="text-lg sm:text-2xl font-black font-mono text-[#B96D46] tabular-nums">
             {totalPaidFixedExpensesMonth.toLocaleString(locale)}
-            <span className="text-xs font-sans font-bold text-[#64748B] mx-1">{currency}</span>
+            <span className="text-xs font-sans font-bold text-[#767E76] mx-1">{currency}</span>
           </p>
         </div>
 
         <div className="glass-ui-card p-3.5 sm:p-4 rounded-3xl space-y-1">
           {canSeeSalary ? (
             <>
-              <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
-                <TrendingUp className="w-3.5 h-3.5 text-amber-500" />
+              <div className="flex items-center gap-1.5 text-xs text-[#767E76] font-medium">
+                <TrendingUp className="w-3.5 h-3.5 text-[#C88A3B]" />
                 <span>{t('reports.ratio')}</span>
               </div>
               <p
                 className={`text-lg sm:text-2xl font-black font-mono tabular-nums ${
                   budgetSpentRatio > 100
-                    ? 'text-rose-600'
+                    ? 'text-[#C2564A]'
                     : budgetSpentRatio > 80
-                    ? 'text-amber-600'
-                    : 'text-[#0F172A]'
+                    ? 'text-[#C88A3B]'
+                    : 'text-[#232824]'
                 }`}
               >
                 {budgetSpentRatio.toFixed(1)}%
@@ -502,11 +502,11 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
             </>
           ) : (
             <>
-              <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+              <div className="flex items-center gap-1.5 text-xs text-[#767E76] font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#4B7A58]" />
                 <span>{t('reports.completedOrders')}</span>
               </div>
-              <p className="text-lg sm:text-2xl font-black font-mono text-emerald-600 tabular-nums">
+              <p className="text-lg sm:text-2xl font-black font-mono text-[#4B7A58] tabular-nums">
                 {monthFilteredRequests.length}
               </p>
             </>
@@ -515,16 +515,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
         {canSeeSavings && (
           <div className="glass-ui-card p-3.5 sm:p-4 rounded-3xl space-y-1 col-span-2 sm:col-span-1">
-            <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium">
+            <div className="flex items-center gap-1.5 text-xs text-[#767E76] font-medium">
               <SavingsIcon size="xs" alt={t('reports.savingsAndInv')} />
               <span>{t('reports.savingsAndInv')}</span>
             </div>
-            <p className="text-lg sm:text-2xl font-black font-mono text-emerald-700 tabular-nums">
+            <p className="text-lg sm:text-2xl font-black font-mono text-[#4B7A58] tabular-nums">
               {savingsBreakdown.total.toLocaleString(locale, { maximumFractionDigits: 1 })}
-              <span className="text-xs font-sans font-bold text-[#64748B] mx-1">{currency}</span>
+              <span className="text-xs font-sans font-bold text-[#767E76] mx-1">{currency}</span>
             </p>
             {(savingsBreakdown.savingsTotal > 0 || savingsBreakdown.investmentTotal > 0) && (
-              <p className="text-[10px] text-[#64748B] font-semibold tabular-nums">
+              <p className="text-[10px] text-[#767E76] font-semibold tabular-nums">
                 {savingsBreakdown.savingsTotal > 0 && `${t('reports.savings')}: ${savingsBreakdown.savingsTotal.toLocaleString(locale)}`}
                 {savingsBreakdown.savingsTotal > 0 && savingsBreakdown.investmentTotal > 0 && ' · '}
                 {savingsBreakdown.investmentTotal > 0 && `${t('reports.investment')}: ${savingsBreakdown.investmentTotal.toLocaleString(locale)}`}
@@ -536,15 +536,15 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
       {/* 3. Main Analytics Chart Card */}
       <div className="glass-ui-card p-4 sm:p-6 rounded-[28px] sm:rounded-3xl space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#EFE9DF]">
           <div>
             <div className="flex items-center gap-2">
-              <PieChartIcon className="w-5 h-5 text-[#4B89F5]" />
-              <h3 className="text-sm sm:text-base font-black text-[#0F172A]">
+              <PieChartIcon className="w-5 h-5 text-[#5D7A68]" />
+              <h3 className="text-sm sm:text-base font-black text-[#232824]">
                 {t('reports.chartTitle')}
               </h3>
             </div>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-[#767E76] mt-0.5">
               {t('reports.chartSubtitle')}
             </p>
           </div>
@@ -555,8 +555,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               onClick={() => setChartView('pie')}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black transition cursor-pointer ${
                 chartView === 'pie'
-                  ? 'bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-[0_4px_12px_rgba(59,120,240,0.35)]'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'bg-[#5D7A68] text-white shadow-[0_4px_12px_rgba(70,94,79,0.28)]'
+                  : 'text-[#565E57] hover:text-[#232824]'
               }`}
             >
               <PieChartIcon className="w-3.5 h-3.5" />
@@ -567,8 +567,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               onClick={() => setChartView('bar')}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black transition cursor-pointer ${
                 chartView === 'bar'
-                  ? 'bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-[0_4px_12px_rgba(59,120,240,0.35)]'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'bg-[#5D7A68] text-white shadow-[0_4px_12px_rgba(70,94,79,0.28)]'
+                  : 'text-[#565E57] hover:text-[#232824]'
               }`}
             >
               <BarChart3 className="w-3.5 h-3.5" />
@@ -579,7 +579,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
         {chartView === 'pie' ? (
           pieChartData.length === 0 ? (
-            <div className="py-12 text-center text-xs text-[#64748B]">
+            <div className="py-12 text-center text-xs text-[#767E76]">
               {t('reports.noData')}
             </div>
           ) : (
@@ -609,13 +609,13 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                 </ResponsiveContainer>
 
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
-                  <span className="text-[10px] text-[#64748B] font-bold block">
+                  <span className="text-[10px] text-[#767E76] font-bold block">
                     {savingsBreakdown.total > 0 ? t('reports.totalDeducted') : t('reports.totalExpenses')}
                   </span>
-                  <span className="text-base sm:text-lg font-black font-mono text-[#0F172A] block tabular-nums">
+                  <span className="text-base sm:text-lg font-black font-mono text-[#232824] block tabular-nums">
                     {totalExpensesMonth.toLocaleString(locale, { maximumFractionDigits: 0 })}
                   </span>
-                  <span className="text-[10px] text-[#4B89F5] font-bold block">{currency}</span>
+                  <span className="text-[10px] text-[#5D7A68] font-bold block">{currency}</span>
                 </div>
               </div>
 
@@ -625,17 +625,17 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                   return (
                     <div
                       key={cat.name}
-                      className="p-3 rounded-2xl bg-[#F4F7FC] flex items-center justify-between text-xs"
+                      className="p-3 rounded-2xl bg-[#FAF7F2] border border-[#EFE9DF] flex items-center justify-between text-xs"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
-                        <span className="font-bold text-[#0F172A] truncate">{categoryLabel(cat.name)}</span>
+                        <span className="font-bold text-[#232824] truncate">{categoryLabel(cat.name)}</span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0 tabular-nums">
-                        <span className="font-mono font-bold text-[#0F172A]">
+                        <span className="font-mono font-bold text-[#232824]">
                           {cat.value.toLocaleString(locale)} {currency}
                         </span>
-                        <span className="text-[11px] font-bold text-[#64748B]">
+                        <span className="text-[11px] font-bold text-[#767E76]">
                           · {percent}%
                         </span>
                       </div>
@@ -649,17 +649,17 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
           <div className="h-72 sm:h-80 w-full pt-2">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthlyBarData} margin={{ top: 10, right: 10, left: 0, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" vertical={false} />
-                <XAxis dataKey="month" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke="#64748B" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(val) => `${val}`} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(93,122,104,0.16)" vertical={false} />
+                <XAxis dataKey="month" stroke="#767E76" fontSize={11} tickLine={false} axisLine={false} />
+                <YAxis stroke="#767E76" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(val) => `${val}`} />
                 <Tooltip content={<CustomBarTooltip />} />
-                <Bar dataKey="purchases" name={t('reports.purchases')} fill="#4B89F5" radius={[4, 4, 0, 0]} stackId="a" />
-                <Bar dataKey="fixed" name={t('reports.fixed')} fill="#93C5FD" radius={[4, 4, 0, 0]} stackId="a" />
+                <Bar dataKey="purchases" name={t('reports.purchases')} fill="#5D7A68" radius={[4, 4, 0, 0]} stackId="a" />
+                <Bar dataKey="fixed" name={t('reports.fixed')} fill="#A3B9AA" radius={[4, 4, 0, 0]} stackId="a" />
                 {canSeeSavings && (
-                  <Bar dataKey="savings" name={t('reports.savings')} fill="#10B981" radius={[4, 4, 0, 0]} stackId="a" />
+                  <Bar dataKey="savings" name={t('reports.savings')} fill="#4B7A58" radius={[4, 4, 0, 0]} stackId="a" />
                 )}
                 {canSeeSavings && (
-                  <Bar dataKey="investment" name={t('reports.investment')} fill="#0284C7" radius={[8, 8, 0, 0]} stackId="a" />
+                  <Bar dataKey="investment" name={t('reports.investment')} fill="#D1835A" radius={[8, 8, 0, 0]} stackId="a" />
                 )}
               </BarChart>
             </ResponsiveContainer>
@@ -669,47 +669,47 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
       {/* 4. Family Spending Distribution */}
       <div className="glass-ui-card p-4 sm:p-5 rounded-[28px] sm:rounded-3xl space-y-3">
-        <div className="flex items-center gap-2 text-[#0F172A] font-black text-sm">
-          <Users className="w-4 h-4 text-[#4B89F5]" />
+        <div className="flex items-center gap-2 text-[#232824] font-black text-sm">
+          <Users className="w-4 h-4 text-[#5D7A68]" />
           <span>{t('reports.familyDistribution')}</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#EEF4FF] space-y-1">
-            <span className="text-xs font-bold text-[#2D6BE0] block">{roleLabel('husband')} 👨</span>
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#E7EFE9] border border-[#D4E2D7] space-y-1">
+            <span className="text-xs font-bold text-[#465E4F] block">{roleLabel('husband')} 👨</span>
             <div className="flex items-baseline gap-1">
-              <span className="text-base sm:text-xl font-black font-mono text-[#0F172A] tabular-nums">
+              <span className="text-base sm:text-xl font-black font-mono text-[#232824] tabular-nums">
                 {husbandSpent.toLocaleString(locale, { maximumFractionDigits: 1 })}
               </span>
-              <span className="text-[10px] text-[#64748B]">{currency}</span>
+              <span className="text-[10px] text-[#565E57]">{currency}</span>
             </div>
-            <span className="text-[11px] text-[#64748B] block tabular-nums">
+            <span className="text-[11px] text-[#565E57] block tabular-nums">
               {totalPurchasesMonth > 0 ? ((husbandSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
             </span>
           </div>
 
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FFF1F5] space-y-1">
-            <span className="text-xs font-bold text-rose-600 block">{roleLabel('wife')} 👩</span>
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F7ECE4] border border-[#ECD5C5] space-y-1">
+            <span className="text-xs font-bold text-[#B96D46] block">{roleLabel('wife')} 👩</span>
             <div className="flex items-baseline gap-1">
-              <span className="text-base sm:text-xl font-black font-mono text-[#0F172A] tabular-nums">
+              <span className="text-base sm:text-xl font-black font-mono text-[#232824] tabular-nums">
                 {wifeSpent.toLocaleString(locale, { maximumFractionDigits: 1 })}
               </span>
-              <span className="text-[10px] text-[#64748B]">{currency}</span>
+              <span className="text-[10px] text-[#565E57]">{currency}</span>
             </div>
-            <span className="text-[11px] text-[#64748B] block tabular-nums">
+            <span className="text-[11px] text-[#565E57] block tabular-nums">
               {totalPurchasesMonth > 0 ? ((wifeSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
             </span>
           </div>
 
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#ECFDF5] space-y-1 col-span-2 sm:col-span-1">
-            <span className="text-xs font-bold text-emerald-700 block">{t('reports.children')} 👦👧</span>
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F3ECE0] border border-[#E6DAC6] space-y-1 col-span-2 sm:col-span-1">
+            <span className="text-xs font-bold text-[#6E5C46] block">{t('reports.children')} 👦👧</span>
             <div className="flex items-baseline gap-1">
-              <span className="text-base sm:text-xl font-black font-mono text-[#0F172A] tabular-nums">
+              <span className="text-base sm:text-xl font-black font-mono text-[#232824] tabular-nums">
                 {childrenSpent.toLocaleString(locale, { maximumFractionDigits: 1 })}
               </span>
-              <span className="text-[10px] text-[#64748B]">{currency}</span>
+              <span className="text-[10px] text-[#565E57]">{currency}</span>
             </div>
-            <span className="text-[11px] text-[#64748B] block tabular-nums">
+            <span className="text-[11px] text-[#565E57] block tabular-nums">
               {totalPurchasesMonth > 0 ? ((childrenSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
             </span>
           </div>
@@ -720,25 +720,25 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
       {canSeeSavings && savingsBreakdown.entries.length > 0 && (
         <div className="glass-ui-card p-4 sm:p-5 rounded-[28px] sm:rounded-3xl space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-[#0F172A] font-black text-sm">
+            <div className="flex items-center gap-2 text-[#232824] font-black text-sm">
               <SavingsIcon size="sm" alt={t('reports.savingsDeductionsTitle')} className="shadow-sm" />
               <span>{t('reports.savingsDeductionsTitle')}</span>
             </div>
             <div className="flex items-center gap-2 text-[11px] font-bold tabular-nums">
               {savingsBreakdown.savingsTotal > 0 && (
-                <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">
+                <span className="px-2.5 py-1 rounded-full bg-[#E7EFE9] text-[#465E4F]">
                   {t('reports.savings')}: {savingsBreakdown.savingsTotal.toLocaleString(locale)} {currency}
                 </span>
               )}
               {savingsBreakdown.investmentTotal > 0 && (
-                <span className="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">
+                <span className="px-2.5 py-1 rounded-full bg-[#F7ECE4] text-[#B96D46]">
                   {t('reports.investment')}: {savingsBreakdown.investmentTotal.toLocaleString(locale)} {currency}
                 </span>
               )}
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#F2ECE2]">
             {savingsBreakdown.entries.map((entry) => {
               const isInv = entry.type === 'investment';
               return (
@@ -749,31 +749,31 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
                       className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center ${
-                        isInv ? 'bg-sky-50 text-sky-600' : 'bg-emerald-50 text-emerald-600'
+                        isInv ? 'bg-[#F7ECE4] text-[#D1835A]' : 'bg-[#E7EFE9] text-[#5D7A68]'
                       }`}
                     >
                       {isInv ? <TrendingUp className="w-4 h-4" /> : <PiggyBank className="w-4 h-4" />}
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-bold text-[#0F172A] truncate">{entry.goalTitle}</span>
+                        <span className="font-bold text-[#232824] truncate">{entry.goalTitle}</span>
                         <span
                           className={`text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ${
-                            isInv ? 'bg-sky-100 text-sky-700' : 'bg-emerald-100 text-emerald-700'
+                            isInv ? 'bg-[#F7ECE4] text-[#B96D46]' : 'bg-[#E7EFE9] text-[#465E4F]'
                           }`}
                         >
                           {isInv ? t('reports.investment') : t('reports.savings')}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#64748B] truncate">
+                      <p className="text-[11px] text-[#767E76] truncate">
                         {entry.monthLabel || entry.date}
                         {entry.note ? ` · ${entry.note}` : ''}
                       </p>
                     </div>
                   </div>
-                  <div className="font-mono font-black text-[#0F172A] shrink-0 tabular-nums" dir="ltr">
+                  <div className="font-mono font-black text-[#232824] shrink-0 tabular-nums" dir="ltr">
                     - {entry.amount.toLocaleString(locale, { maximumFractionDigits: 2 })}{' '}
-                    <span className="text-[10px] font-sans font-bold text-[#64748B]">{currency}</span>
+                    <span className="text-[10px] font-sans font-bold text-[#767E76]">{currency}</span>
                   </div>
                 </div>
               );

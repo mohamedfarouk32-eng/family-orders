@@ -7,8 +7,8 @@ interface AppLogoProps {
   showGlow?: boolean;
 }
 
-const PRIMARY_LOGO_SRC = '/app-logo.png?v=2';
-const FALLBACK_LOGO_SRC = '/assets/aistudio/IMG-20261220-WA6551_52ccd68f.jpg';
+const PRIMARY_LOGO_SRC = '/app-logo.png?v=3';
+const FALLBACK_LOGO_SRC = '/pwa-512x512.png?v=3';
 
 export const AppLogo: React.FC<AppLogoProps> = ({
   className = '',
@@ -38,8 +38,8 @@ export const AppLogo: React.FC<AppLogoProps> = ({
 
   return (
     <div
-      className={`relative shrink-0 flex items-center justify-center bg-[#F7FAFF] border border-white/90 overflow-hidden ${
-        showGlow ? 'shadow-[0_6px_18px_rgba(43,107,224,0.22),0_0_0_2px_rgba(255,255,255,0.85)]' : ''
+      className={`relative shrink-0 flex items-center justify-center bg-[#FAF7F2] border border-[#E5DDD0] overflow-hidden ${
+        showGlow ? 'shadow-[0_6px_18px_rgba(45,52,42,0.14),0_0_0_2px_rgba(255,255,255,0.9)]' : ''
       } ${sizeClasses} ${className}`}
     >
       {!failed ? (
@@ -55,7 +55,7 @@ export const AppLogo: React.FC<AppLogoProps> = ({
         <svg
           viewBox="0 0 24 24"
           fill="none"
-          className="w-3/4 h-3/4 text-[#1E3A8A]"
+          className="w-3/4 h-3/4 text-[#465E4F]"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"

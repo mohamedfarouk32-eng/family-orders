@@ -76,12 +76,12 @@ function getGoalIcon(category: string, type: SavingsGoalType) {
 
 function getGoalGradient(type: SavingsGoalType, isCompleted: boolean) {
   if (isCompleted) {
-    return 'bg-gradient-to-br from-[#22C55E] to-[#16A34A] text-white shadow-[0_6px_16px_rgba(22,163,74,0.28)]';
+    return 'bg-[#E7EFE9] text-[#4B7A58] border border-[#CFE0D2]';
   }
   if (type === 'investment') {
-    return 'bg-gradient-to-br from-[#38BDF8] to-[#0284C7] text-white shadow-[0_6px_16px_rgba(2,132,199,0.26)]';
+    return 'bg-[#F7ECE4] text-[#D1835A] border border-[#ECD5C5]';
   }
-  return 'bg-gradient-to-br from-[#6EA4FC] to-[#2D6BE0] text-white shadow-[0_6px_16px_rgba(45,107,224,0.26)]';
+  return 'bg-[#E7EFE9] text-[#5D7A68] border border-[#D4E2D7]';
 }
 
 function getMonthsRemaining(targetDateStr: string): number {
@@ -246,13 +246,13 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
           <SavingsIcon
             size="lg"
             alt={t('savings.title')}
-            className="shadow-[0_8px_20px_-6px_rgba(30,58,108,0.25)] ring-1 ring-white/90"
+            className="shadow-[0_8px_20px_-6px_rgba(45,52,42,0.18)] ring-1 ring-white/90"
           />
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-[#232824] tracking-tight">
               {t('savings.title')}
             </h2>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-[#767E76] mt-0.5">
               {isHusband ? t('savings.subtitleHusband') : t('savings.subtitleWife')}
             </p>
           </div>
@@ -267,19 +267,19 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
               onClick={handleShareToggle}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold border transition cursor-pointer disabled:opacity-60 ${
                 shareSavingsWithWife
-                  ? 'bg-[#ECFDF5] border-[#BBF7D0] text-[#166534] shadow-[0_4px_12px_-4px_rgba(22,163,74,0.25)]'
-                  : 'bg-white/90 border-white text-[#334155] hover:text-[#2D6BE0] shadow-[0_4px_12px_-4px_rgba(30,58,108,0.14)]'
+                  ? 'bg-[#E7EFE9] border-[#C9DBC9] text-[#465E4F] shadow-[0_4px_12px_-4px_rgba(70,94,79,0.18)]'
+                  : 'bg-white border-[#E5DDD0] text-[#565E57] hover:text-[#465E4F] shadow-[0_4px_12px_-4px_rgba(45,52,42,0.08)]'
               }`}
               title={shareSavingsWithWife ? t('savings.sharedWithWife') : t('savings.shareWithWife')}
             >
               {shareSavingsWithWife ? (
                 <>
-                  <Users className="w-4 h-4 text-[#16A34A]" />
+                  <Users className="w-4 h-4 text-[#4B7A58]" />
                   <span>{t('savings.sharedWithWife')}</span>
                 </>
               ) : (
                 <>
-                  <Share2 className="w-4 h-4 text-[#2D6BE0]" />
+                  <Share2 className="w-4 h-4 text-[#5D7A68]" />
                   <span>{t('savings.shareWithWife')}</span>
                 </>
               )}
@@ -305,48 +305,52 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
 
       {/* Wife Read-Only Notice when Shared */}
       {!isHusband && (
-        <div className="p-3 rounded-2xl bg-[#EEF4FF] border border-[#CFE0FB] flex items-center gap-2.5 text-xs text-[#1E3A6C]">
-          <Lock className="w-4 h-4 text-[#2D6BE0] shrink-0" />
+        <div className="p-3 rounded-2xl bg-[#E7EFE9] border border-[#CFE0D2] flex items-center gap-2.5 text-xs text-[#3E5447]">
+          <Lock className="w-4 h-4 text-[#5D7A68] shrink-0" />
           <span>{t('savings.wifeNotice')}</span>
         </div>
       )}
 
-      {/* Hero Pearl Frost Summary Card */}
-      <div className="card-obsidian-featured relative overflow-hidden p-4 sm:p-6 rounded-[28px] sm:rounded-3xl space-y-4">
+      {/* Hero Calm Olive Summary Card */}
+      <div className="card-obsidian-featured relative overflow-hidden p-4 sm:p-6 rounded-[28px] sm:rounded-3xl space-y-4 text-white">
         <div
           aria-hidden="true"
-          className="absolute -top-14 -left-14 w-48 h-48 rounded-full bg-[#4B89F5]/14 blur-3xl pointer-events-none"
+          className="absolute -top-14 -left-14 w-48 h-48 rounded-full bg-white/10 blur-3xl pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-16 -right-12 w-48 h-48 rounded-full bg-[#D1835A]/22 blur-3xl pointer-events-none"
         />
 
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="text-xs font-bold text-[#64748B] flex items-center gap-1.5">
-              <SavingsIcon size="xs" alt={t('savings.totalSaved')} className="shadow-sm" />
+            <span className="text-xs font-bold text-white/80 flex items-center gap-1.5">
+              <SavingsIcon size="xs" alt={t('savings.totalSaved')} className="shadow-sm ring-1 ring-white/30" />
               <span>{t('savings.totalSaved')}</span>
             </span>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-3xl sm:text-4xl font-black text-[#0F172A] tabular-nums tracking-tight">
+              <span className="text-3xl sm:text-4xl font-black text-white tabular-nums tracking-tight">
                 {summary.totalSaved.toLocaleString(locale)}
               </span>
-              <span className="text-sm font-bold text-[#64748B]">{currency}</span>
+              <span className="text-sm font-bold text-white/80">{currency}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-2 text-xs font-bold">
-            <span className="text-[#16A34A] tabular-nums">
+            <span className="px-3 py-1 rounded-full bg-white/18 border border-white/20 text-white tabular-nums">
               {summary.overallPct}% {t('savings.ofGoals')}
             </span>
             {summary.completedCount > 0 && (
-              <span className="text-[#475569]">· {summary.completedCount} {t('savings.completedPlans')}</span>
+              <span className="text-white/85">· {summary.completedCount} {t('savings.completedPlans')}</span>
             )}
           </div>
         </div>
 
         {/* Overall Progress Bar */}
         <div className="relative z-10 space-y-1.5">
-          <div className="w-full h-2.5 rounded-full bg-[#E2E8F0]/90 overflow-hidden">
+          <div className="w-full h-2.5 rounded-full bg-white/20 overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-l from-[#2D6BE0] via-[#4B89F5] to-[#38BDF8] transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-l from-[#E8B184] via-[#D1835A] to-[#FFFFFF] transition-all duration-500"
               style={{ width: `${summary.overallPct}%` }}
             />
           </div>
@@ -354,27 +358,27 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
 
         {/* 3 Clean KPI Sub-tiles */}
         <div className="relative z-10 grid grid-cols-3 gap-2 sm:gap-3 pt-1">
-          <div className="p-2.5 sm:p-3 rounded-2xl bg-[#F4F7FC]/90 border border-[#E2E8F0]/80">
-            <span className="text-[10.5px] sm:text-xs font-bold text-[#64748B] block">{t('savings.totalTargets')}</span>
-            <span className="text-sm sm:text-base font-black text-[#0F172A] tabular-nums block mt-0.5">
+          <div className="p-2.5 sm:p-3 rounded-2xl bg-white/12 border border-white/18 backdrop-blur-sm">
+            <span className="text-[10.5px] sm:text-xs font-bold text-white/75 block">{t('savings.totalTargets')}</span>
+            <span className="text-sm sm:text-base font-black text-white tabular-nums block mt-0.5">
               {summary.totalTarget.toLocaleString(locale)}
             </span>
           </div>
 
-          <div className="p-2.5 sm:p-3 rounded-2xl bg-[#F4F7FC]/90 border border-[#E2E8F0]/80">
-            <span className="text-[10.5px] sm:text-xs font-bold text-[#64748B] block">{t('savings.remaining')}</span>
-            <span className="text-sm sm:text-base font-black text-[#2D6BE0] tabular-nums block mt-0.5">
+          <div className="p-2.5 sm:p-3 rounded-2xl bg-white/12 border border-white/18 backdrop-blur-sm">
+            <span className="text-[10.5px] sm:text-xs font-bold text-white/75 block">{t('savings.remaining')}</span>
+            <span className="text-sm sm:text-base font-black text-[#F7D7C2] tabular-nums block mt-0.5">
               {summary.totalRemaining.toLocaleString(locale)}
             </span>
           </div>
 
-          <div className="p-2.5 sm:p-3 rounded-2xl bg-[#F4F7FC]/90 border border-[#E2E8F0]/80">
-            <span className="text-[10.5px] sm:text-xs font-bold text-[#64748B] block">{t('savings.monthlyDeduction')}</span>
-            <span className="text-sm sm:text-base font-black text-[#16A34A] tabular-nums block mt-0.5">
+          <div className="p-2.5 sm:p-3 rounded-2xl bg-white/12 border border-white/18 backdrop-blur-sm">
+            <span className="text-[10.5px] sm:text-xs font-bold text-white/75 block">{t('savings.monthlyDeduction')}</span>
+            <span className="text-sm sm:text-base font-black text-[#E3F1E6] tabular-nums block mt-0.5">
               {summary.monthlyPlanned.toLocaleString(locale)}
             </span>
             {summary.salaryRatio !== null && summary.monthlyPlanned > 0 && (
-              <span className="text-[10px] font-bold text-[#64748B] tabular-nums block">
+              <span className="text-[10px] font-bold text-white/75 tabular-nums block">
                 {summary.salaryRatio}% {t('savings.ofSalary')}
               </span>
             )}
@@ -383,18 +387,18 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
 
         {/* Mini Split if both savings and investment exist */}
         {(summary.savingsSaved > 0 || summary.investmentSaved > 0) && (
-          <div className="relative z-10 flex flex-wrap items-center gap-4 pt-2 border-t border-[#E2E8F0]/80 text-xs text-[#475569]">
+          <div className="relative z-10 flex flex-wrap items-center gap-4 pt-2 border-t border-white/18 text-xs text-white/85">
             <span className="flex items-center gap-1.5 font-semibold">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#4B89F5]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#DCECE0]" />
               <span>{t('savings.savingsLabel')}</span>
-              <strong className="text-[#0F172A] tabular-nums">
+              <strong className="text-white tabular-nums">
                 {summary.savingsSaved.toLocaleString(locale)} {currency}
               </strong>
             </span>
             <span className="flex items-center gap-1.5 font-semibold">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#0284C7]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#E6A987]" />
               <span>{t('savings.investmentLabel')}</span>
-              <strong className="text-[#0F172A] tabular-nums">
+              <strong className="text-white tabular-nums">
                 {summary.investmentSaved.toLocaleString(locale)} {currency}
               </strong>
             </span>
@@ -417,8 +421,8 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
               onClick={() => setFilter(tab.id as typeof filter)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                 filter === tab.id
-                  ? 'bg-[#2D6BE0] text-white shadow-[0_6px_16px_-4px_rgba(45,107,224,0.45)]'
-                  : 'bg-white/85 text-[#475569] border border-white hover:bg-white hover:text-[#0F172A]'
+                  ? 'bg-[#5D7A68] text-white shadow-[0_6px_16px_-4px_rgba(70,94,79,0.40)]'
+                  : 'bg-white/92 text-[#565E57] border border-[#E5DDD0]/80 hover:bg-white hover:text-[#232824]'
               }`}
             >
               {tab.label}
@@ -434,13 +438,13 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
             <SavingsIcon
               size="xl"
               alt={t('savings.title')}
-              className="shadow-[0_12px_28px_-8px_rgba(45,107,224,0.3)] ring-1 ring-white"
+              className="shadow-[0_12px_28px_-8px_rgba(45,52,42,0.18)] ring-1 ring-white"
             />
           </div>
-          <h3 className="text-base font-black text-[#0F172A]">
+          <h3 className="text-base font-black text-[#232824]">
             {goals.length === 0 ? t('savings.emptyTitle') : t('savings.emptySubFiltered')}
           </h3>
-          <p className="text-xs text-[#64748B] max-w-sm mx-auto leading-relaxed">
+          <p className="text-xs text-[#767E76] max-w-sm mx-auto leading-relaxed">
             {goals.length === 0
               ? isHusband
                 ? t('savings.emptySubHusband')
@@ -496,7 +500,7 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
               <div
                 key={goal.id}
                 className={`glass-ui-card rounded-[26px] p-4 sm:p-5 space-y-3.5 transition ${
-                  isCompleted ? 'border-[#BBF7D0] bg-[#F8FFF9]/95' : ''
+                  isCompleted ? 'border-[#C9DBC9] bg-[#F5F9F5]' : ''
                 }`}
               >
                 {/* Top Row: Icon, Title, Amount */}
@@ -512,63 +516,65 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="text-sm sm:text-base font-black text-[#0F172A] leading-snug">
+                      <h3 className="text-sm sm:text-base font-black text-[#232824] leading-snug">
                         {goal.title}
                       </h3>
-                      <p className="text-[11px] text-[#64748B] mt-0.5 leading-relaxed">
+                      <p className="text-[11px] text-[#767E76] mt-0.5 leading-relaxed">
                         <span>{goal.type === 'investment' ? t('savings.filterInvestment') : t('savings.filterSavings')}</span>
                         <span> · {categoryLabel(goal.category)}</span>
                         <span> · {goal.deductionMode === 'fixed' ? t('savings.fixedDeduction') : t('savings.flexibleDeduction')}</span>
-                        {isCompleted && <span className="text-[#16A34A] font-bold"> · {t('savings.completedPlans')} 🎉</span>}
+                        {isCompleted && <span className="text-[#4B7A58] font-bold"> · {t('savings.completedPlans')} 🎉</span>}
                       </p>
                     </div>
                   </div>
 
                   <div className="text-left shrink-0">
-                    <span className="text-base sm:text-lg font-black text-[#0F172A] tabular-nums block leading-tight">
+                    <span className="text-base sm:text-lg font-black text-[#232824] tabular-nums block leading-tight">
                       {saved.toLocaleString(locale)}
                     </span>
-                    <span className="text-[10.5px] text-[#64748B] tabular-nums block">
+                    <span className="text-[10.5px] text-[#767E76] tabular-nums block">
                       / {goal.targetAmount.toLocaleString(locale)} {currency}
                     </span>
                   </div>
                 </div>
 
-                {/* Progress Bar */}
+                {/* Progress Bar (Olive for Savings, Warm Copper for Investment) */}
                 <div className="space-y-1.5">
-                  <div className="w-full h-2.5 rounded-full bg-[#E2E8F0] overflow-hidden">
+                  <div className="w-full h-2.5 rounded-full bg-[#EFE9DF] overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${
                         isCompleted
-                          ? 'bg-gradient-to-l from-[#16A34A] to-[#4ADE80]'
+                          ? 'bg-gradient-to-l from-[#465E4F] to-[#6B9175]'
                           : goal.type === 'investment'
-                          ? 'bg-gradient-to-l from-[#0284C7] to-[#38BDF8]'
-                          : 'bg-gradient-to-l from-[#2D6BE0] to-[#6EA4FC]'
+                          ? 'bg-gradient-to-l from-[#B96D46] to-[#E29E7A]'
+                          : 'bg-gradient-to-l from-[#465E4F] to-[#7C9A86]'
                       }`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569]">
-                    <span className={`font-black tabular-nums ${isCompleted ? 'text-[#16A34A]' : 'text-[#2D6BE0]'}`}>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#565E57]">
+                    <span className={`font-black tabular-nums ${
+                      isCompleted ? 'text-[#4B7A58]' : goal.type === 'investment' ? 'text-[#D1835A]' : 'text-[#5D7A68]'
+                    }`}>
                       {pct}% {t('savings.completedPlans')}
                     </span>
                     {!isCompleted ? (
                       <span className="tabular-nums">
-                        {t('savings.remaining')}: <strong className="text-[#0F172A]">{remaining.toLocaleString(locale)} {currency}</strong>
+                        {t('savings.remaining')}: <strong className="text-[#232824]">{remaining.toLocaleString(locale)} {currency}</strong>
                       </span>
                     ) : (
-                      <span className="text-[#16A34A] font-bold">{t('savings.goalCompleted')}</span>
+                      <span className="text-[#4B7A58] font-bold">{t('savings.goalCompleted')}</span>
                     )}
                   </div>
                 </div>
 
                 {/* Inline Key Plan Details */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t border-[#EEF2F7] text-[11px] text-[#475569]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t border-[#EFE9DF] text-[11px] text-[#565E57]">
                   <span className="flex items-center gap-1 tabular-nums">
-                    <Calendar className="w-3.5 h-3.5 text-[#4B89F5]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#5D7A68]" />
                     <span>الهدف: {targetDateDisplay}</span>
                     {!isCompleted && (
-                      <span className="text-[#64748B]">
+                      <span className="text-[#767E76]">
                         ({monthsRemaining > 0 ? `متبقٍ ${monthsRemaining} شهر` : 'موعد الاستحقاق'})
                       </span>
                     )}
@@ -576,10 +582,10 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
 
                   {!isCompleted && (
                     <span className="flex items-center gap-1 tabular-nums">
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#16A34A]" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#D1835A]" />
                       <span>
                         {goal.deductionMode === 'fixed' ? 'القسط الثابت:' : 'المتوسط المقترح:'}{' '}
-                        <strong className="text-[#0F172A]">
+                        <strong className="text-[#232824]">
                           {(goal.deductionMode === 'fixed' && goal.monthlyAmount
                             ? goal.monthlyAmount
                             : dynamicMonthlyNeeded
@@ -591,14 +597,14 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                   )}
 
                   {projectedGain > 0 && (
-                    <span className="text-[#0284C7] font-bold tabular-nums">
+                    <span className="text-[#B96D46] font-bold tabular-nums">
                       عائد تقديري: +{projectedGain.toLocaleString('ar-SA')} {currency} ({goal.expectedAnnualReturn}%)
                     </span>
                   )}
                 </div>
 
                 {goal.notes && (
-                  <p className="text-[11px] text-[#64748B] bg-[#F8FAFD] px-3 py-2 rounded-xl border border-[#EEF2F7]">
+                  <p className="text-[11px] text-[#565E57] bg-[#FAF7F2] px-3 py-2 rounded-xl border border-[#ECE4D6]">
                     {goal.notes}
                   </p>
                 )}
@@ -620,7 +626,7 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setExpandedGoalId(isExpanded ? null : goal.id)}
-                      className="px-3.5 py-2 rounded-full bg-[#F4F7FC] hover:bg-[#E8EFFA] text-[#334155] text-xs font-bold flex items-center gap-1 transition cursor-pointer"
+                      className="px-3.5 py-2 rounded-full bg-[#F6F2EB] hover:bg-[#EFE9DF] text-[#565E57] text-xs font-bold flex items-center gap-1 transition cursor-pointer"
                     >
                       <span>{t('savings.history')} ({goal.contributions?.length || 0})</span>
                       {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -635,7 +641,7 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                           setEditingGoal(goal);
                           setIsModalOpen(true);
                         }}
-                        className="w-8 h-8 rounded-full bg-[#F4F7FC] hover:bg-[#EEF4FF] border border-[#E2E8F0] text-[#475569] hover:text-[#2D6BE0] flex items-center justify-center transition cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-[#F6F2EB] hover:bg-[#E7EFE9] border border-[#E5DDD0] text-[#565E57] hover:text-[#465E4F] flex items-center justify-center transition cursor-pointer"
                         title="تعديل الخطة"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
@@ -649,14 +655,14 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                               await onDeleteGoal(goal.id);
                               setConfirmDeleteGoalId(null);
                             }}
-                            className="px-2.5 py-1 rounded-full bg-[#E11D48] hover:bg-[#BE123C] text-white text-[10.5px] font-bold cursor-pointer"
+                            className="px-2.5 py-1 rounded-full bg-[#C2564A] hover:bg-[#A6453A] text-white text-[10.5px] font-bold cursor-pointer"
                           >
                             تأكيد؟
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteGoalId(null)}
-                            className="px-2 py-1 rounded-full bg-[#F1F5F9] text-[#475569] text-[10.5px] font-semibold cursor-pointer"
+                            className="px-2 py-1 rounded-full bg-[#EFE9DF] text-[#565E57] text-[10.5px] font-semibold cursor-pointer"
                           >
                             إلغاء
                           </button>
@@ -665,7 +671,7 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteGoalId(goal.id)}
-                          className="w-8 h-8 rounded-full bg-[#FFF1F2] hover:bg-[#FFE4E6] border border-[#FECDD3] text-[#E11D48] flex items-center justify-center transition cursor-pointer"
+                          className="w-8 h-8 rounded-full bg-[#FBECE9] hover:bg-[#F5D8D3] border border-[#EFC9C2] text-[#C2564A] flex items-center justify-center transition cursor-pointer"
                           title="حذف الخطة"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -679,10 +685,10 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                 {isHusband && isDepositing && (
                   <form
                     onSubmit={(e) => handleConfirmDeposit(e, goal.id)}
-                    className="p-3.5 rounded-2xl bg-[#F4F8FF] border border-[#CFE0FB] space-y-2.5 animate-fadeIn"
+                    className="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] space-y-2.5 animate-fadeIn"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-black text-[#1E3A6C]">
+                      <span className="font-black text-[#3E5447]">
                         {goal.deductionMode === 'fixed'
                           ? 'تأكيد استقطاع شهري ثابت'
                           : 'إضافة مبلغ متغير لهذا الشهر'}
@@ -690,7 +696,7 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setActiveDepositGoalId(null)}
-                        className="text-[#64748B] hover:text-[#0F172A] font-bold cursor-pointer"
+                        className="text-[#767E76] hover:text-[#232824] font-bold cursor-pointer"
                       >
                         إغلاق
                       </button>
@@ -698,7 +704,7 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <div>
-                        <label className="block text-[10.5px] font-bold text-[#475569] mb-1">
+                        <label className="block text-[10.5px] font-bold text-[#565E57] mb-1">
                           المبلغ ({currency}):
                         </label>
                         <input
@@ -714,7 +720,7 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                       </div>
 
                       <div>
-                        <label className="block text-[10.5px] font-bold text-[#475569] mb-1">الشهر:</label>
+                        <label className="block text-[10.5px] font-bold text-[#565E57] mb-1">الشهر:</label>
                         <input
                           type="text"
                           value={depositMonthLabel}
@@ -724,7 +730,7 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                       </div>
 
                       <div>
-                        <label className="block text-[10.5px] font-bold text-[#475569] mb-1">
+                        <label className="block text-[10.5px] font-bold text-[#565E57] mb-1">
                           ملاحظة (اختياري):
                         </label>
                         <input
@@ -738,9 +744,9 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                      <span className="text-[10.5px] font-semibold text-[#475569]">
+                      <span className="text-[10.5px] font-semibold text-[#565E57]">
                         {t('savings.autoDeductNote')}{' '}
-                        <strong className="text-[#2D6BE0]">
+                        <strong className={goal.type === 'investment' ? 'text-[#B96D46]' : 'text-[#465E4F]'}>
                           {goal.type === 'investment' ? t('savings.filterInvestment') : t('savings.filterSavings')}
                         </strong>
                       </span>
@@ -757,18 +763,18 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
 
                 {/* Expandable Contributions Log */}
                 {isExpanded && (
-                  <div className="p-3 rounded-2xl bg-[#F7F9FD] border border-[#E2E8F0] space-y-2 animate-fadeIn">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-[#475569]">
+                  <div className="p-3 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] space-y-2 animate-fadeIn">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-[#565E57]">
                       <span>سجل الاستقطاعات الشهرية</span>
                       {goal.initialAmount > 0 && (
-                        <span className="text-[#64748B] tabular-nums">
+                        <span className="text-[#767E76] tabular-nums">
                           رصيد مبدئي: {goal.initialAmount.toLocaleString('ar-SA')} {currency}
                         </span>
                       )}
                     </div>
 
                     {!goal.contributions || goal.contributions.length === 0 ? (
-                      <p className="text-[11px] text-[#64748B] py-2 text-center">
+                      <p className="text-[11px] text-[#767E76] py-2 text-center">
                         لم يتم تسجيل أي استقطاعات شهرية بعد.
                       </p>
                     ) : (
@@ -776,27 +782,27 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                         {goal.contributions.map((c) => (
                           <div
                             key={c.id}
-                            className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-[#E2E8F0]/80 text-xs"
+                            className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-[#ECE4D6] text-xs"
                           >
                             <div className="min-w-0">
-                              <span className="font-bold text-[#0F172A] block truncate">
+                              <span className="font-bold text-[#232824] block truncate">
                                 {c.monthLabel}
                               </span>
-                              <span className="text-[10.5px] text-[#64748B]">
+                              <span className="text-[10.5px] text-[#767E76]">
                                 {c.date}
                                 {c.note ? ` · ${c.note}` : ''}
                               </span>
                             </div>
 
                             <div className="flex items-center gap-2 shrink-0">
-                              <span className="font-black text-[#16A34A] tabular-nums">
+                              <span className="font-black text-[#4B7A58] tabular-nums">
                                 +{Number(c.amount).toLocaleString('ar-SA')} {currency}
                               </span>
                               {isHusband && (
                                 <button
                                   type="button"
                                   onClick={() => onDeleteContribution(goal.id, c.id)}
-                                  className="p-1 rounded-full text-[#94A3B8] hover:text-[#E11D48] hover:bg-[#FFF1F2] transition cursor-pointer"
+                                  className="p-1 rounded-full text-[#949C94] hover:text-[#C2564A] hover:bg-[#FBECE9] transition cursor-pointer"
                                   title="حذف هذه الدفعة"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />

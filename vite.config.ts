@@ -27,8 +27,8 @@ export default defineConfig(() => {
           short_name: "Family Orders",
           description:
             'تطبيق ذكي ومتزامن لتسجيل طلبات ومشتريات المنزل بين الزوجين مع إشعارات فورية وتتبع المشتريات والمصروفات.',
-          theme_color: '#EBF0F7',
-          background_color: '#EBF0F7',
+          theme_color: '#F6F2EB',
+          background_color: '#F6F2EB',
           display: 'standalone',
           orientation: 'portrait',
           start_url: '/',

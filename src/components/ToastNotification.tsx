@@ -20,22 +20,22 @@ export const ToastNotification: React.FC<ToastNotificationProps> = ({ toasts, on
           <div
             key={t.id}
             id={t.id}
-            className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-2xl border backdrop-blur-2xl transition-all duration-300 text-right bg-white/95 text-[#0F172A] shadow-[0_14px_34px_-8px_rgba(24,46,88,0.20)] ${
+            className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-2xl border backdrop-blur-2xl transition-all duration-300 text-right bg-white/96 text-[#232824] shadow-[0_14px_34px_-8px_rgba(45,52,42,0.18)] ${
               isPurchase
-                ? 'border-emerald-200'
+                ? 'border-[#CFE0D2]'
                 : isAdded
-                ? 'border-[#4B89F5]/40'
-                : 'border-slate-200'
+                ? 'border-[#ECD5C5]'
+                : 'border-[#E5DDD0]'
             }`}
             dir="rtl"
           >
             <div
               className={`p-2 rounded-xl shrink-0 ${
                 isPurchase
-                  ? 'bg-emerald-50 text-emerald-600'
+                  ? 'bg-[#E7EFE9] text-[#4B7A58]'
                   : isAdded
-                  ? 'bg-[#EAF2FF] text-[#2D6BE0]'
-                  : 'bg-slate-100 text-slate-600'
+                  ? 'bg-[#F7ECE4] text-[#D1835A]'
+                  : 'bg-[#F6F2EB] text-[#565E57]'
               }`}
             >
               {isPurchase ? (
@@ -51,21 +51,21 @@ export const ToastNotification: React.FC<ToastNotificationProps> = ({ toasts, on
               <p
                 className={`text-sm font-black leading-tight ${
                   isPurchase
-                    ? 'text-emerald-700'
+                    ? 'text-[#3E5447]'
                     : isAdded
-                    ? 'text-[#1D4ED8]'
-                    : 'text-[#0F172A]'
+                    ? 'text-[#B96D46]'
+                    : 'text-[#232824]'
                 }`}
               >
                 {t.title}
               </p>
-              <p className="text-xs text-[#475569] mt-0.5 break-words font-medium">{t.description}</p>
+              <p className="text-xs text-[#565E57] mt-0.5 break-words font-medium">{t.description}</p>
             </div>
 
             <button
               id={`dismiss-${t.id}`}
               onClick={() => onDismiss(t.id)}
-              className="p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition cursor-pointer"
+              className="p-1 rounded-lg hover:bg-[#EFE9DF] text-[#949C94] hover:text-[#232824] transition cursor-pointer"
               aria-label="إغلاق الإشعار"
             >
               <X className="w-4 h-4" />

@@ -95,29 +95,33 @@ export const PendingRequestsView: React.FC<PendingRequestsViewProps> = ({
 
   return (
     <div className="space-y-4 sm:space-y-5" dir={dir}>
-      {/* 1. Hero Summary Card (Crisp Frost Pearl Card inspired by Reference) */}
-      <div className="card-obsidian-featured relative overflow-hidden rounded-[28px] sm:rounded-3xl p-4 sm:p-6">
+      {/* 1. Hero Summary Card (Signature Calm Olive Card inspired by Reference) */}
+      <div className="card-obsidian-featured relative overflow-hidden rounded-[28px] sm:rounded-3xl p-4 sm:p-6 text-white">
         <div
           aria-hidden="true"
-          className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-[#4B89F5]/14 blur-3xl pointer-events-none"
+          className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-white/10 blur-3xl pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-16 -right-12 w-44 h-44 rounded-full bg-[#D1835A]/22 blur-3xl pointer-events-none"
         />
         <div className="relative z-10 flex items-center justify-between gap-3">
           {/* Side 1: Remaining Requests */}
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#74AAFF] via-[#4B89F5] to-[#2D6BE0] flex items-center justify-center text-white shadow-[0_8px_20px_-4px_rgba(45,107,224,0.48),inset_0_1px_0_rgba(255,255,255,0.5)] shrink-0 font-mono font-black text-lg tabular-nums">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/18 border border-white/25 backdrop-blur-sm flex items-center justify-center text-white shrink-0 font-mono font-black text-lg tabular-nums">
               {pendingRequests.length}
             </div>
             <div className="min-w-0">
-              <span className="text-xs sm:text-sm font-black text-[#0F172A] block truncate">
+              <span className="text-xs sm:text-sm font-black text-white block truncate">
                 {t('pending.remainingRequests')}
               </span>
-              <span className="text-[11px] sm:text-xs text-[#64748B] font-medium truncate block">
+              <span className="text-[11px] sm:text-xs text-white/80 font-medium truncate block">
                 {pendingRequests.length === 0 ? t('pending.noPending') : `${pendingRequests.length} ${t('pending.awaitingCount')}`}
               </span>
             </div>
           </div>
 
-          <div className="h-10 w-px bg-slate-200/80 shrink-0" />
+          <div className="h-10 w-px bg-white/20 shrink-0" />
 
           {/* Side 2: Remaining Salary / Expenses */}
           <button
@@ -129,41 +133,41 @@ export const PendingRequestsView: React.FC<PendingRequestsViewProps> = ({
             {canSeeSalary ? (
               <>
                 <div className="text-left">
-                  <span className="text-[11px] sm:text-xs font-bold text-[#64748B] flex items-center justify-end gap-1">
+                  <span className="text-[11px] sm:text-xs font-bold text-white/80 flex items-center justify-end gap-1">
                     <span>{t('pending.remainingSalary')}</span>
-                    <Wallet className="w-3.5 h-3.5 text-emerald-500" />
+                    <Wallet className="w-3.5 h-3.5 text-[#E8C4A8]" />
                   </span>
                   <div className="flex items-baseline justify-end gap-1">
                     <span
                       className={`text-lg sm:text-2xl font-black font-mono tracking-tight tabular-nums ${
-                        isDeficit ? 'text-rose-600' : 'text-[#0F172A]'
+                        isDeficit ? 'text-[#FFD1CA]' : 'text-white'
                       }`}
                     >
                       {isDeficit ? '-' : ''}
                       {Math.abs(remainingSalary).toLocaleString(locale, { maximumFractionDigits: 0 })}
                     </span>
-                    <span className="text-[10px] sm:text-xs font-bold text-[#64748B]">{currency}</span>
+                    <span className="text-[10px] sm:text-xs font-bold text-white/80">{currency}</span>
                   </div>
                 </div>
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-[#6EA4FC] to-[#3674E3] flex items-center justify-center text-white shadow-[0_8px_18px_-4px_rgba(54,116,227,0.45)] shrink-0 group-hover:scale-105 transition">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#D1835A] flex items-center justify-center text-white shadow-[0_8px_18px_-4px_rgba(35,40,36,0.28)] shrink-0 group-hover:scale-105 transition">
                   <ArrowUpLeft className="w-5 h-5" />
                 </div>
               </>
             ) : (
               <>
                 <div className="text-left">
-                  <span className="text-[11px] sm:text-xs font-bold text-[#64748B] flex items-center justify-end gap-1">
+                  <span className="text-[11px] sm:text-xs font-bold text-white/80 flex items-center justify-end gap-1">
                     <span>{t('pending.monthExpenses')}</span>
-                    <Receipt className="w-3.5 h-3.5 text-[#4B89F5]" />
+                    <Receipt className="w-3.5 h-3.5 text-[#E8C4A8]" />
                   </span>
                   <div className="flex items-baseline justify-end gap-1">
-                    <span className="text-lg sm:text-2xl font-black font-mono tracking-tight text-[#0F172A] tabular-nums">
+                    <span className="text-lg sm:text-2xl font-black font-mono tracking-tight text-white tabular-nums">
                       {totalDeductions.toLocaleString(locale, { maximumFractionDigits: 0 })}
                     </span>
-                    <span className="text-[10px] sm:text-xs font-bold text-[#64748B]">{currency}</span>
+                    <span className="text-[10px] sm:text-xs font-bold text-white/80">{currency}</span>
                   </div>
                 </div>
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EAF2FF] flex items-center justify-center text-[#2D6BE0] shrink-0 group-hover:scale-105 transition">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#465E4F] flex items-center justify-center shrink-0 group-hover:scale-105 transition shadow-xs">
                   <ArrowUpLeft className="w-5 h-5" />
                 </div>
               </>
@@ -181,9 +185,9 @@ export const PendingRequestsView: React.FC<PendingRequestsViewProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('pending.searchPlaceholder')}
-            className="w-full pl-4 pr-10 py-2.5 rounded-full text-xs sm:text-sm bg-white/95 text-[#0F172A] placeholder-[#94A3B8] border border-white shadow-[0_8px_22px_-8px_rgba(30,58,108,0.14)] focus:outline-none focus:ring-2 focus:ring-[#4B89F5]/30"
+            className="w-full pl-4 pr-10 py-2.5 rounded-full text-xs sm:text-sm bg-white text-[#232824] placeholder-[#949C94] border border-[#E5DDD0] shadow-[0_6px_18px_-8px_rgba(45,52,42,0.10)] focus:outline-none focus:ring-2 focus:ring-[#5D7A68]/25 focus:border-[#5D7A68]"
           />
-          <Search className="w-4 h-4 text-[#475569] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#767E76] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
 
         {/* Category Filter Buttons */}
@@ -192,8 +196,8 @@ export const PendingRequestsView: React.FC<PendingRequestsViewProps> = ({
             onClick={() => setSelectedCategory('all')}
             className={`px-3.5 py-2 rounded-full text-xs font-black transition shrink-0 cursor-pointer whitespace-nowrap ${
               selectedCategory === 'all'
-                ? 'bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-[0_6px_16px_-4px_rgba(59,120,240,0.45)]'
-                : 'bg-white/82 text-[#475569] hover:text-[#0F172A] hover:bg-white shadow-xs border border-white/90'
+                ? 'bg-[#5D7A68] text-white shadow-[0_6px_16px_-4px_rgba(70,94,79,0.40)]'
+                : 'bg-white/92 text-[#565E57] hover:text-[#232824] hover:bg-white shadow-xs border border-[#E5DDD0]/80'
             }`}
           >
             {t('common.all')} · {pendingRequests.length}
@@ -207,8 +211,8 @@ export const PendingRequestsView: React.FC<PendingRequestsViewProps> = ({
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3.5 py-2 rounded-full text-xs font-bold transition shrink-0 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                   selectedCategory === cat.id
-                    ? 'bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-[0_6px_16px_-4px_rgba(59,120,240,0.45)]'
-                    : 'bg-white/82 text-[#475569] hover:text-[#0F172A] hover:bg-white shadow-xs border border-white/90'
+                    ? 'bg-[#5D7A68] text-white shadow-[0_6px_16px_-4px_rgba(70,94,79,0.40)]'
+                    : 'bg-white/92 text-[#565E57] hover:text-[#232824] hover:bg-white shadow-xs border border-[#E5DDD0]/80'
                 }`}
               >
                 <span>{cat.icon}</span>
@@ -220,26 +224,26 @@ export const PendingRequestsView: React.FC<PendingRequestsViewProps> = ({
         </div>
       </div>
 
-      {/* 3. Main Requests List (Crisp Frosted White Surface) */}
+      {/* 3. Main Requests List (Crisp Warm White Surface) */}
       <div className="glass-ui-card rounded-[28px] sm:rounded-3xl p-4 sm:p-6">
-        <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
-          <h3 className="text-base sm:text-lg font-black text-[#0F172A]">
+        <div className="flex items-center justify-between pb-3.5 border-b border-[#EFE9DF]">
+          <h3 className="text-base sm:text-lg font-black text-[#232824]">
             {t('pending.listTitle')}
           </h3>
-          <span className="text-xs font-bold text-[#64748B] tabular-nums">
+          <span className="text-xs font-bold text-[#767E76] tabular-nums">
             {filteredRequests.length} {t('pending.awaitingCount')}
           </span>
         </div>
 
         {filteredRequests.length === 0 ? (
           <div className="py-10 sm:py-12 text-center">
-            <div className="w-16 h-16 bg-[#EAF2FF] text-[#4B89F5] rounded-full flex items-center justify-center mx-auto mb-3 shadow-[0_8px_24px_-6px_rgba(75,137,245,0.28)]">
+            <div className="w-16 h-16 bg-[#E7EFE9] text-[#5D7A68] rounded-full flex items-center justify-center mx-auto mb-3 shadow-[0_8px_22px_-6px_rgba(93,122,104,0.20)]">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h4 className="text-base sm:text-lg font-black text-[#0F172A]">
+            <h4 className="text-base sm:text-lg font-black text-[#232824]">
               {t('pending.emptyTitle')}
             </h4>
-            <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-sm mx-auto">
+            <p className="text-xs sm:text-sm text-[#767E76] mt-1 max-w-sm mx-auto">
               {searchQuery ? t('pending.emptySearch') : t('pending.emptyAllDone')}
             </p>
             <button
@@ -251,7 +255,7 @@ export const PendingRequestsView: React.FC<PendingRequestsViewProps> = ({
             </button>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#F2ECE2]">
             {filteredRequests.map((req) => {
               const categoryIcon = CATEGORIES.find((c) => c.id === req.category)?.icon || '🛒';
 
@@ -259,32 +263,34 @@ export const PendingRequestsView: React.FC<PendingRequestsViewProps> = ({
                 <div
                   key={req.id}
                   id={`request-card-${req.id}`}
-                  className="py-3 sm:py-3.5 flex items-center justify-between gap-3 group transition hover:bg-[#F4F7FC]/85 -mx-2 sm:-mx-3 px-2 sm:px-3 rounded-2xl"
+                  className="py-3 sm:py-3.5 flex items-center justify-between gap-3 group transition hover:bg-[#FAF7F2] -mx-2 sm:-mx-3 px-2 sm:px-3 rounded-2xl"
                 >
                   {/* Right side: Circular Icon + Title & Clean Metadata */}
                   <div className="flex items-center gap-3 flex-1 min-w-0">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EEF3FB] flex items-center justify-center text-lg shrink-0 shadow-xs">
+                    <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-lg shrink-0 shadow-xs ${
+                      req.urgency === 'urgent' ? 'bg-[#F7ECE4]' : 'bg-[#E7EFE9]'
+                    }`}>
                       <span>{categoryIcon}</span>
                     </div>
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="text-sm sm:text-base font-bold text-[#0F172A] leading-snug truncate">
+                        <h4 className="text-sm sm:text-base font-bold text-[#232824] leading-snug truncate">
                           {req.title}
                         </h4>
                         {req.urgency === 'urgent' && (
-                          <span className="text-[11px] font-black text-rose-600 shrink-0">
+                          <span className="text-[11px] font-black text-[#C2564A] shrink-0">
                             · {t('pending.urgent')}
                           </span>
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] font-medium mt-0.5 flex-wrap">
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#767E76] font-medium mt-0.5 flex-wrap">
                         <span>{categoryLabel(req.category)}</span>
                         {req.quantity && (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="text-[#2D6BE0] font-bold">{req.quantity}</span>
+                            <span className="text-[#D1835A] font-bold">{req.quantity}</span>
                           </>
                         )}
                         {req.notes && (
@@ -317,7 +323,7 @@ export const PendingRequestsView: React.FC<PendingRequestsViewProps> = ({
                           onDeleteRequest(req.id);
                         }
                       }}
-                      className="p-2 rounded-full text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                      className="p-2 rounded-full text-[#949C94] hover:text-[#C2564A] hover:bg-[#FBECE9] transition cursor-pointer"
                       title="حذف الطلب"
                       aria-label="حذف"
                     >

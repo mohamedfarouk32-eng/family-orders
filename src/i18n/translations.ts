@@ -19,7 +19,7 @@ const ar: TranslationDict = {
   'common.language': 'اللغة',
   'common.currency': 'العملة',
   'common.online': 'متصل',
-  'common.syncing': 'جارٍ مزامنة Family Order\s...',
+  'common.syncing': 'جارٍ مزامنة Family Orders...',
   'common.connectedTitle': 'متصل ومتزامن مباشرة',
   'common.connectingTitle': 'جارٍ الاتصال...',
 
@@ -29,6 +29,7 @@ const ar: TranslationDict = {
   'nav.reports': 'التقارير',
   'nav.savings': 'الادخار',
   'nav.savingsFull': 'الادخار والاستثمار',
+  'nav.account': 'حسابي',
   'nav.addRequest': 'إضافة طلب جديد',
 
   // Notification Banner
@@ -245,6 +246,7 @@ const en: TranslationDict = {
   'nav.reports': 'Reports',
   'nav.savings': 'Savings',
   'nav.savingsFull': 'Savings & Investment',
+  'nav.account': 'Account',
   'nav.addRequest': 'Add New Request',
 
   // Notification Banner
@@ -461,6 +463,7 @@ const fr: TranslationDict = {
   'nav.reports': 'Rapports',
   'nav.savings': 'Épargne',
   'nav.savingsFull': 'Épargne & Investissement',
+  'nav.account': 'Compte',
   'nav.addRequest': 'Nouvelle demande',
 
   // Notification Banner
@@ -677,6 +680,7 @@ const tr: TranslationDict = {
   'nav.reports': 'Raporlar',
   'nav.savings': 'Birikim',
   'nav.savingsFull': 'Birikim & Yatırım',
+  'nav.account': 'Hesabım',
   'nav.addRequest': 'Yeni İstek Ekle',
 
   // Notification Banner

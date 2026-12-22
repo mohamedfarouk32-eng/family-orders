@@ -83,20 +83,20 @@ export const AddRequestModal: React.FC<AddRequestModalProps> = ({
   return (
     <div
       id="add-request-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0F172A]/38 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#232824]/38 backdrop-blur-md overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
         id="add-request-modal"
-        className={`w-full max-w-lg bg-white/96 backdrop-blur-2xl rounded-[30px] shadow-[0_24px_64px_-12px_rgba(24,46,88,0.28)] border border-white overflow-hidden my-auto max-h-[92dvh] flex flex-col text-[#0F172A] animate-fadeIn ${
+        className={`w-full max-w-lg bg-white/97 backdrop-blur-2xl rounded-[30px] shadow-[0_24px_64px_-12px_rgba(45,52,42,0.24)] border border-[#E5DDD0] overflow-hidden my-auto max-h-[92dvh] flex flex-col text-[#232824] animate-fadeIn ${
           isRTL ? 'text-right' : 'text-left'
         }`}
         dir={dir}
       >
         {/* Header */}
-        <div className="bg-gradient-to-b from-[#F4F8FF] to-white border-b border-slate-100 p-4 sm:p-6 relative shrink-0">
+        <div className="bg-gradient-to-b from-[#FAF7F2] to-white border-b border-[#E5DDD0] p-4 sm:p-6 relative shrink-0">
           <button
             id="close-add-modal-btn"
             onClick={onClose}
@@ -108,12 +108,12 @@ export const AddRequestModal: React.FC<AddRequestModalProps> = ({
             <X className="w-4 h-4" />
           </button>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 sm:p-3 bg-gradient-to-br from-[#74AAFF] to-[#2D6BE0] rounded-2xl shrink-0 shadow-[0_8px_18px_-4px_rgba(45,107,224,0.45)] text-white">
+            <div className="p-2.5 sm:p-3 bg-gradient-to-br from-[#6A8975] to-[#465E4F] rounded-2xl shrink-0 shadow-[0_8px_18px_-4px_rgba(70,94,79,0.40)] text-white">
               <PlusCircle className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div>
-              <h2 className="text-base sm:text-xl font-black text-[#0F172A]">{t('addReq.title')}</h2>
-              <p className="text-[11px] sm:text-xs text-[#64748B] mt-0.5 font-medium">
+              <h2 className="text-base sm:text-xl font-black text-[#232824]">{t('addReq.title')}</h2>
+              <p className="text-[11px] sm:text-xs text-[#767E76] mt-0.5 font-medium">
                 {currentUser.role === 'husband' ? t('addReq.subtitleHusband') : t('addReq.subtitleOther')}
               </p>
             </div>
@@ -124,14 +124,14 @@ export const AddRequestModal: React.FC<AddRequestModalProps> = ({
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
           {/* Quick pantry suggestions */}
           <div>
-            <span className="text-xs text-[#475569] font-bold block mb-1.5">{t('addReq.quickSuggestions')}</span>
+            <span className="text-xs text-[#565E57] font-bold block mb-1.5">{t('addReq.quickSuggestions')}</span>
             <div className="flex flex-wrap gap-1.5">
               {quickPantryItems.map((item) => (
                 <button
                   key={item}
                   type="button"
                   onClick={() => setTitle(item)}
-                  className="px-3 py-1.5 rounded-full bg-[#F4F7FC] hover:bg-[#EAF2FF] text-[#334155] hover:text-[#1D4ED8] border border-slate-200/70 transition text-[11px] font-bold cursor-pointer"
+                  className="px-3 py-1.5 rounded-full bg-[#F6F2EB] hover:bg-[#E7EFE9] text-[#565E57] hover:text-[#465E4F] border border-[#E5DDD0] hover:border-[#CFE0D2] transition text-[11px] font-bold cursor-pointer"
                 >
                   + {item}
                 </button>
@@ -141,8 +141,8 @@ export const AddRequestModal: React.FC<AddRequestModalProps> = ({
 
           {/* Title */}
           <div>
-            <label htmlFor="request-title-input" className="block text-xs sm:text-sm font-black text-[#0F172A] mb-1.5">
-              اسم الطلب / المنتج <span className="text-rose-500">*</span>
+            <label htmlFor="request-title-input" className="block text-xs sm:text-sm font-black text-[#232824] mb-1.5">
+              اسم الطلب / المنتج <span className="text-[#C2564A]">*</span>
             </label>
             <input
               id="request-title-input"
@@ -158,7 +158,7 @@ export const AddRequestModal: React.FC<AddRequestModalProps> = ({
 
           {/* Quantity */}
           <div>
-            <label htmlFor="request-quantity-input" className="block text-xs sm:text-sm font-black text-[#0F172A] mb-1.5">
+            <label htmlFor="request-quantity-input" className="block text-xs sm:text-sm font-black text-[#232824] mb-1.5">
               الكمية أو الحجم (اختياري)
             </label>
             <input
@@ -173,7 +173,7 @@ export const AddRequestModal: React.FC<AddRequestModalProps> = ({
 
           {/* Category */}
           <div>
-            <label className="block text-xs sm:text-sm font-black text-[#0F172A] mb-2">التصنيف</label>
+            <label className="block text-xs sm:text-sm font-black text-[#232824] mb-2">التصنيف</label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {CATEGORIES.map((cat) => {
                 const isSelected = category === cat.id;
@@ -184,8 +184,8 @@ export const AddRequestModal: React.FC<AddRequestModalProps> = ({
                     onClick={() => setCategory(cat.id)}
                     className={`flex items-center gap-2 p-2.5 rounded-2xl border text-xs font-bold transition text-right cursor-pointer ${
                       isSelected
-                        ? 'border-[#4B89F5] bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-[0_6px_16px_-4px_rgba(59,120,240,0.45)]'
-                        : 'border-slate-200/70 bg-[#F4F7FC] hover:bg-[#EAF2FF] text-[#334155]'
+                        ? 'border-[#5D7A68] bg-gradient-to-r from-[#658370] to-[#465E4F] text-white shadow-[0_6px_16px_-4px_rgba(70,94,79,0.40)]'
+                        : 'border-[#E5DDD0] bg-[#FAF7F2] hover:bg-[#E7EFE9] text-[#565E57]'
                     }`}
                   >
                     <span className="text-base">{cat.icon}</span>
@@ -198,15 +198,15 @@ export const AddRequestModal: React.FC<AddRequestModalProps> = ({
 
           {/* Urgency */}
           <div>
-            <label className="block text-xs sm:text-sm font-black text-[#0F172A] mb-1.5">درجة الأهمية</label>
+            <label className="block text-xs sm:text-sm font-black text-[#232824] mb-1.5">درجة الأهمية</label>
             <div className="flex gap-2.5">
               <button
                 type="button"
                 onClick={() => setUrgency('normal')}
                 className={`flex-1 py-2.5 px-3 rounded-2xl border text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
                   urgency === 'normal'
-                    ? 'border-[#4B89F5] bg-[#EAF2FF] text-[#1D4ED8] font-black'
-                    : 'border-slate-200/70 bg-[#F4F7FC] text-[#475569]'
+                    ? 'border-[#5D7A68] bg-[#E7EFE9] text-[#465E4F] font-black'
+                    : 'border-[#E5DDD0] bg-[#FAF7F2] text-[#565E57]'
                 }`}
               >
                 <span>طلب عادي</span>
@@ -216,11 +216,11 @@ export const AddRequestModal: React.FC<AddRequestModalProps> = ({
                 onClick={() => setUrgency('urgent')}
                 className={`flex-1 py-2.5 px-3 rounded-2xl border text-xs font-black transition flex items-center justify-center gap-2 cursor-pointer ${
                   urgency === 'urgent'
-                    ? 'border-rose-500 bg-rose-500 text-white shadow-[0_6px_18px_-4px_rgba(244,63,94,0.45)]'
-                    : 'border-slate-200/70 bg-[#F4F7FC] text-[#475569] hover:border-rose-300'
+                    ? 'border-[#C2564A] bg-[#C2564A] text-white shadow-[0_6px_18px_-4px_rgba(194,86,74,0.40)]'
+                    : 'border-[#E5DDD0] bg-[#FAF7F2] text-[#565E57] hover:border-[#D9A79F]'
                 }`}
               >
-                <AlertCircle className={`w-4 h-4 ${urgency === 'urgent' ? 'text-white' : 'text-rose-500'}`} />
+                <AlertCircle className={`w-4 h-4 ${urgency === 'urgent' ? 'text-white' : 'text-[#C2564A]'}`} />
                 <span>عاجل اليوم</span>
               </button>
             </div>
@@ -228,7 +228,7 @@ export const AddRequestModal: React.FC<AddRequestModalProps> = ({
 
           {/* Notes */}
           <div>
-            <label htmlFor="request-notes-input" className="block text-xs sm:text-sm font-black text-[#0F172A] mb-1.5">
+            <label htmlFor="request-notes-input" className="block text-xs sm:text-sm font-black text-[#232824] mb-1.5">
               ملاحظة إضافية (اختياري)
             </label>
             <input
@@ -255,7 +255,7 @@ export const AddRequestModal: React.FC<AddRequestModalProps> = ({
               id="cancel-add-modal-btn"
               type="button"
               onClick={onClose}
-              className="py-3.5 px-5 rounded-full border border-slate-200 bg-[#F4F7FC] hover:bg-slate-200/70 text-[#475569] font-bold transition text-xs sm:text-sm cursor-pointer"
+              className="py-3.5 px-5 rounded-full border border-[#E5DDD0] bg-[#EFE9DF] hover:bg-[#E5DDD0] text-[#565E57] font-bold transition text-xs sm:text-sm cursor-pointer"
             >
               إلغاء
             </button>

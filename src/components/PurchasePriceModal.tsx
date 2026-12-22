@@ -54,20 +54,20 @@ export const PurchasePriceModal: React.FC<PurchasePriceModalProps> = ({
   return (
     <div
       id="purchase-price-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0F172A]/38 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#232824]/38 backdrop-blur-md overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
         id="purchase-price-modal"
-        className={`w-full max-w-md bg-white/96 backdrop-blur-2xl rounded-[30px] shadow-[0_24px_64px_-12px_rgba(24,46,88,0.28)] border border-white overflow-hidden text-[#0F172A] my-auto max-h-[92dvh] flex flex-col animate-fadeIn ${
+        className={`w-full max-w-md bg-white/97 backdrop-blur-2xl rounded-[30px] shadow-[0_24px_64px_-12px_rgba(45,52,42,0.24)] border border-[#E5DDD0] overflow-hidden text-[#232824] my-auto max-h-[92dvh] flex flex-col animate-fadeIn ${
           isRTL ? 'text-right' : 'text-left'
         }`}
         dir={dir}
       >
         {/* Header */}
-        <div className="bg-gradient-to-b from-[#F4F8FF] to-white border-b border-slate-100 p-4 sm:p-6 relative shrink-0">
+        <div className="bg-gradient-to-b from-[#FAF7F2] to-white border-b border-[#E5DDD0] p-4 sm:p-6 relative shrink-0">
           <button
             id="close-price-modal-btn"
             onClick={onClose}
@@ -79,19 +79,19 @@ export const PurchasePriceModal: React.FC<PurchasePriceModalProps> = ({
             <X className="w-4 h-4" />
           </button>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 sm:p-3 bg-gradient-to-br from-[#74AAFF] to-[#2D6BE0] rounded-2xl shrink-0 shadow-[0_8px_18px_-4px_rgba(45,107,224,0.45)] text-white">
+            <div className="p-2.5 sm:p-3 bg-gradient-to-br from-[#6A8975] to-[#465E4F] rounded-2xl shrink-0 shadow-[0_8px_18px_-4px_rgba(70,94,79,0.40)] text-white">
               <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div className="min-w-0">
-              <span className="text-[11px] font-bold text-[#4B89F5] block">{t('priceModal.badge')}</span>
-              <h2 className="text-base sm:text-xl font-black text-[#0F172A] truncate max-w-[230px] sm:max-w-xs">
+              <span className="text-[11px] font-bold text-[#D1835A] block">{t('priceModal.badge')}</span>
+              <h2 className="text-base sm:text-xl font-black text-[#232824] truncate max-w-[230px] sm:max-w-xs">
                 {request.title}
               </h2>
             </div>
           </div>
           {request.quantity && (
-            <p className="text-xs text-[#475569] mt-2 font-medium">
-              {t('priceModal.requestedQty')} <strong className="text-[#0F172A]">{request.quantity}</strong>
+            <p className="text-xs text-[#565E57] mt-2 font-medium">
+              {t('priceModal.requestedQty')} <strong className="text-[#232824]">{request.quantity}</strong>
             </p>
           )}
         </div>
@@ -99,16 +99,16 @@ export const PurchasePriceModal: React.FC<PurchasePriceModalProps> = ({
         {/* Body */}
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
           {errorMessage && (
-            <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+            <div className="p-3 rounded-2xl bg-[#FBECE9] border border-[#EBC6BF] text-[#A24035] text-xs font-bold">
               {errorMessage}
             </div>
           )}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label htmlFor="purchase-price-input" className="block text-xs sm:text-sm font-black text-[#0F172A]">
+              <label htmlFor="purchase-price-input" className="block text-xs sm:text-sm font-black text-[#232824]">
                 {t('priceModal.priceLabel')} ({currency})
               </label>
-              <span className="text-[11px] font-bold text-[#64748B]">{t('common.optional')}</span>
+              <span className="text-[11px] font-bold text-[#767E76]">{t('common.optional')}</span>
             </div>
             <div className="relative">
               <input
@@ -122,21 +122,21 @@ export const PurchasePriceModal: React.FC<PurchasePriceModalProps> = ({
                 placeholder="0.00"
                 className="ui-input w-full text-xl sm:text-2xl font-black px-4 py-3.5 pr-12 rounded-2xl font-mono tabular-nums"
               />
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#4B89F5]">
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#5D7A68]">
                 <DollarSign className="w-5 h-5" />
               </div>
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xs sm:text-sm font-bold text-[#64748B]">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xs sm:text-sm font-bold text-[#767E76]">
                 {currency}
               </span>
             </div>
-            <p className="text-[11px] text-[#64748B] mt-1.5 font-medium">
+            <p className="text-[11px] text-[#767E76] mt-1.5 font-medium">
               يمكنك الضغط على &quot;تأكيد الشراء&quot; مباشرة دون إدخال سعر إذا كنت لا ترغب بتسجيل التكلفة.
             </p>
           </div>
 
           {/* Quick presets */}
           <div>
-            <span className="text-xs text-[#475569] font-bold block mb-1.5">إضافة سريعة:</span>
+            <span className="text-xs text-[#565E57] font-bold block mb-1.5">إضافة سريعة:</span>
             <div className="flex flex-wrap gap-1.5">
               {[5, 10, 20, 50, 100].map((amt) => (
                 <button
@@ -144,7 +144,7 @@ export const PurchasePriceModal: React.FC<PurchasePriceModalProps> = ({
                   type="button"
                   id={`preset-${amt}-btn`}
                   onClick={() => addPreset(amt)}
-                  className="px-3.5 py-1.5 text-xs font-bold rounded-full border border-slate-200/70 bg-[#F4F7FC] hover:bg-[#EAF2FF] text-[#1E293B] hover:text-[#1D4ED8] transition cursor-pointer tabular-nums"
+                  className="px-3.5 py-1.5 text-xs font-bold rounded-full border border-[#E5DDD0] bg-[#FAF7F2] hover:bg-[#E7EFE9] hover:border-[#CFE0D2] text-[#232824] hover:text-[#465E4F] transition cursor-pointer tabular-nums"
                 >
                   +{amt} {currency}
                 </button>
@@ -154,7 +154,7 @@ export const PurchasePriceModal: React.FC<PurchasePriceModalProps> = ({
                   type="button"
                   id="reset-price-btn"
                   onClick={() => setPrice('')}
-                  className="px-3 py-1.5 text-xs font-bold rounded-full text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-bold rounded-full text-[#C2564A] hover:bg-[#FBECE9] transition cursor-pointer"
                 >
                   مسح
                 </button>
@@ -163,9 +163,9 @@ export const PurchasePriceModal: React.FC<PurchasePriceModalProps> = ({
           </div>
 
           {/* Buyer Information */}
-          <div className="bg-[#F4F7FC] p-3 rounded-2xl border border-slate-200/60 flex items-center justify-between text-xs">
-            <span className="text-[#64748B]">سيتم تسجيل المشتري باسم:</span>
-            <span className="font-black text-[#1D4ED8]">
+          <div className="bg-[#FAF7F2] p-3 rounded-2xl border border-[#E5DDD0] flex items-center justify-between text-xs">
+            <span className="text-[#767E76]">سيتم تسجيل المشتري باسم:</span>
+            <span className="font-black text-[#465E4F]">
               {currentUser.name} · {currentUser.role === 'husband' ? 'الزوج' : 'الزوجة'}
             </span>
           </div>
@@ -185,7 +185,7 @@ export const PurchasePriceModal: React.FC<PurchasePriceModalProps> = ({
               id="cancel-purchase-btn"
               type="button"
               onClick={onClose}
-              className="py-3.5 px-5 rounded-full border border-slate-200 bg-[#F4F7FC] hover:bg-slate-200/70 text-[#475569] font-bold transition text-xs sm:text-sm cursor-pointer"
+              className="py-3.5 px-5 rounded-full border border-[#E5DDD0] bg-[#EFE9DF] hover:bg-[#E5DDD0] text-[#565E57] font-bold transition text-xs sm:text-sm cursor-pointer"
             >
               إلغاء
             </button>

@@ -268,11 +268,11 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
 
   const getRoleColor = (role: string) => {
     switch (role) {
-      case 'husband': return 'text-[#2D6BE0]';
-      case 'wife': return 'text-[#DB2777]';
-      case 'son': return 'text-[#16A34A]';
-      case 'daughter': return 'text-[#7C3AED]';
-      default: return 'text-[#475569]';
+      case 'husband': return 'text-[#465E4F]';
+      case 'wife': return 'text-[#B96D46]';
+      case 'son': return 'text-[#4B7A58]';
+      case 'daughter': return 'text-[#8F654C]';
+      default: return 'text-[#565E57]';
     }
   };
 
@@ -282,38 +282,38 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
   return (
     <div
       id="household-settings-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0F172A]/35 backdrop-blur-md overflow-y-auto animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#232824]/38 backdrop-blur-md overflow-y-auto animate-fadeIn"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
         id="household-settings-modal"
-        className={`w-full max-w-lg bg-white/95 backdrop-blur-2xl rounded-[28px] shadow-[0_24px_64px_rgba(30,58,108,0.22),inset_0_1px_0_rgba(255,255,255,1)] border border-white overflow-hidden my-auto max-h-[92dvh] flex flex-col text-[#0F172A] ${
+        className={`w-full max-w-lg bg-white/97 backdrop-blur-2xl rounded-[28px] shadow-[0_24px_64px_rgba(45,52,42,0.22),inset_0_1px_0_rgba(255,255,255,1)] border border-[#E5DDD0] overflow-hidden my-auto max-h-[92dvh] flex flex-col text-[#232824] ${
           isRTL ? 'text-right' : 'text-left'
         }`}
         dir={dir}
       >
         {/* Modal Top Header */}
-        <div className="bg-gradient-to-b from-[#EEF4FF] via-[#F7FAFF] to-white border-b border-[#E2E8F0] p-4 sm:p-5 relative shrink-0">
+        <div className="bg-gradient-to-b from-[#FAF7F2] via-[#F6F2EB] to-white border-b border-[#E5DDD0] p-4 sm:p-5 relative shrink-0">
           <button
             id="close-settings-modal-btn"
             onClick={onClose}
-            className={`btn-rim-circle absolute top-4 w-9 h-9 flex items-center justify-center text-[#475569] hover:text-[#0F172A] cursor-pointer ${
+            className={`btn-rim-circle absolute top-4 w-9 h-9 flex items-center justify-center text-[#565E57] hover:text-[#232824] cursor-pointer ${
               isRTL ? 'left-4' : 'right-4'
             }`}
             aria-label={t('common.close')}
           >
             <X className="w-4.5 h-4.5" />
           </button>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#2D6BE0]">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#D1835A]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{t('settings.controlPanel')}</span>
           </span>
-          <h2 className="text-lg sm:text-xl font-black mt-0.5 text-[#0F172A] tracking-tight">
+          <h2 className="text-lg sm:text-xl font-black mt-0.5 text-[#232824] tracking-tight">
             {t('settings.title')}
           </h2>
-          <p className="text-xs text-[#64748B] font-medium mt-0.5">
+          <p className="text-xs text-[#767E76] font-medium mt-0.5">
             {t('settings.subtitle')}
           </p>
         </div>
@@ -328,8 +328,8 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                 onClick={() => setActiveTab('salary')}
                 className={`flex-1 py-2 px-3 rounded-full text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer min-h-[38px] ${
                   activeTab === 'salary'
-                    ? 'bg-gradient-to-r from-[#2D6BE0] to-[#5B95F7] text-white shadow-[0_6px_16px_rgba(45,107,224,0.32)]'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    ? 'bg-gradient-to-r from-[#5D7A68] to-[#465E4F] text-white shadow-[0_6px_16px_rgba(70,94,79,0.28)]'
+                    : 'text-[#565E57] hover:text-[#232824]'
                 }`}
               >
                 <DollarSign className="w-4 h-4" />
@@ -342,8 +342,8 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                 onClick={() => setActiveTab('account')}
                 className={`flex-1 py-2 px-3 rounded-full text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer min-h-[38px] ${
                   activeTab === 'account'
-                    ? 'bg-gradient-to-r from-[#2D6BE0] to-[#5B95F7] text-white shadow-[0_6px_16px_rgba(45,107,224,0.32)]'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    ? 'bg-gradient-to-r from-[#5D7A68] to-[#465E4F] text-white shadow-[0_6px_16px_rgba(70,94,79,0.28)]'
+                    : 'text-[#565E57] hover:text-[#232824]'
                 }`}
               >
                 <User className="w-4 h-4" />
@@ -360,18 +360,18 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
             <div
               className={`p-3 rounded-2xl text-xs font-bold flex items-center gap-2.5 animate-fadeIn ${
                 notificationMsg.type === 'success'
-                  ? 'bg-[#ECFDF5] border border-[#BBF7D0] text-[#166534]'
+                  ? 'bg-[#E7EFE9] border border-[#CFE0D2] text-[#3E5447]'
                   : notificationMsg.type === 'error'
-                  ? 'bg-[#FFF1F2] border border-[#FECDD3] text-[#BE123C]'
-                  : 'bg-[#EEF4FF] border border-[#CFE0FB] text-[#1E3A6C]'
+                  ? 'bg-[#FBECE9] border border-[#EBC6BF] text-[#A24035]'
+                  : 'bg-[#F7ECE4] border border-[#ECD5C5] text-[#8A4F30]'
               }`}
             >
               {notificationMsg.type === 'success' ? (
-                <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
+                <CheckCircle className="w-4 h-4 text-[#4B7A58] shrink-0" />
               ) : notificationMsg.type === 'error' ? (
-                <AlertCircle className="w-4 h-4 text-[#E11D48] shrink-0" />
+                <AlertCircle className="w-4 h-4 text-[#C2564A] shrink-0" />
               ) : (
-                <Sparkles className="w-4 h-4 text-[#2D6BE0] shrink-0" />
+                <Sparkles className="w-4 h-4 text-[#D1835A] shrink-0" />
               )}
               <span className="leading-snug">{notificationMsg.text}</span>
             </div>
@@ -382,17 +382,17 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
             isHusband ? (
               <form onSubmit={handleSaveHouseholdSettings} className="space-y-3">
                 {/* بداية ونهاية الفترة */}
-                <div className="bg-[#F4F7FC] border border-[#E2E8F0] rounded-2xl p-3.5 space-y-2">
+                <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-2">
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label htmlFor="cycle-start-day-select" className="block text-xs font-bold text-[#334155] mb-1">
+                      <label htmlFor="cycle-start-day-select" className="block text-xs font-bold text-[#565E57] mb-1">
                         بداية الفترة:
                       </label>
                       <select
                         id="cycle-start-day-select"
                         value={cycleStartDay}
                         onChange={(e) => setCycleStartDay(Number(e.target.value) || 25)}
-                        className="ui-input w-full px-3 py-2.5 rounded-2xl text-[#2D6BE0] text-xs sm:text-sm font-black cursor-pointer"
+                        className="ui-input w-full px-3 py-2.5 rounded-2xl text-[#465E4F] text-xs sm:text-sm font-black cursor-pointer"
                       >
                         {Array.from({ length: 28 }, (_, i) => i + 1).map((d) => (
                           <option key={d} value={d}>
@@ -403,10 +403,10 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#334155] mb-1">
+                      <label className="block text-xs font-bold text-[#565E57] mb-1">
                         نهاية الفترة:
                       </label>
-                      <div className="w-full px-3 py-2.5 rounded-2xl border border-[#DCE5F2] bg-white text-[#16A34A] text-xs sm:text-sm font-black flex items-center h-[42px] truncate">
+                      <div className="w-full px-3 py-2.5 rounded-2xl border border-[#E5DDD0] bg-white text-[#4B7A58] text-xs sm:text-sm font-black flex items-center h-[42px] truncate">
                         {cycleStartDay === 1 ? 'نهاية الشهر' : `يوم ${cycleStartDay - 1}`}
                       </div>
                     </div>
@@ -414,10 +414,10 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                 </div>
 
                 {/* الراتب الشهري */}
-                <div className="bg-[#F4F7FC] border border-[#E2E8F0] rounded-2xl p-3.5">
-                  <label htmlFor="salary-tab-input" className="block text-xs font-bold text-[#334155] mb-1.5 flex items-center justify-between">
+                <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5">
+                  <label htmlFor="salary-tab-input" className="block text-xs font-bold text-[#565E57] mb-1.5 flex items-center justify-between">
                     <span>الراتب الشهري:</span>
-                    <span className="text-xs text-[#16A34A] font-black">{currency}</span>
+                    <span className="text-xs text-[#4B7A58] font-black">{currency}</span>
                   </label>
                   <div className="relative">
                     <input
@@ -430,25 +430,25 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                       className="ui-input w-full px-3.5 py-2.5 rounded-2xl text-sm sm:text-base tabular-nums font-black pl-14"
                       placeholder="12000"
                     />
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-[#16A34A]">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-[#4B7A58]">
                       {currency}
                     </span>
                   </div>
                 </div>
 
                 {/* خيار مشاركة الراتب والدورة مع أفراد البيت */}
-                <div className="bg-[#F4F7FC] border border-[#E2E8F0] rounded-2xl p-3.5">
+                <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5">
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <span className="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
+                      <span className="text-xs font-bold text-[#232824] flex items-center gap-1.5">
                         {shareSalaryWithHousehold ? (
-                          <Users className="w-4 h-4 text-[#16A34A] shrink-0" />
+                          <Users className="w-4 h-4 text-[#4B7A58] shrink-0" />
                         ) : (
-                          <Lock className="w-4 h-4 text-[#2D6BE0] shrink-0" />
+                          <Lock className="w-4 h-4 text-[#5D7A68] shrink-0" />
                         )}
                         <span>مشاركة الراتب والمتبقي مع أفراد البيت</span>
                       </span>
-                      <span className="text-[11px] text-[#64748B] block mt-0.5 leading-snug">
+                      <span className="text-[11px] text-[#767E76] block mt-0.5 leading-snug">
                         {shareSalaryWithHousehold
                           ? 'مفعّل: يظهر الراتب والمتبقي والدورة لجميع أفراد البيت'
                           : 'خاص بالزوج فقط: مخفي عن الزوجة والأبناء'}
@@ -458,7 +458,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                       type="button"
                       onClick={() => setShareSalaryWithHousehold(!shareSalaryWithHousehold)}
                       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 cursor-pointer ${
-                        shareSalaryWithHousehold ? 'bg-[#16A34A]' : 'bg-[#CBD5E1]'
+                        shareSalaryWithHousehold ? 'bg-[#5D7A68]' : 'bg-[#D7CFC1]'
                       }`}
                       role="switch"
                       aria-checked={shareSalaryWithHousehold}
@@ -473,8 +473,8 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                 </div>
 
                 {householdSavedMsg && (
-                  <div className="p-2.5 rounded-2xl bg-[#ECFDF5] border border-[#BBF7D0] text-[#166534] text-xs font-bold flex items-center justify-center gap-1.5">
-                    <CheckCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
+                  <div className="p-2.5 rounded-2xl bg-[#E7EFE9] border border-[#CFE0D2] text-[#3E5447] text-xs font-bold flex items-center justify-center gap-1.5">
+                    <CheckCheck className="w-4 h-4 text-[#4B7A58] shrink-0" />
                     <span>تم حفظ التعديلات بنجاح</span>
                   </div>
                 )}
@@ -497,31 +497,31 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
               </form>
             ) : (
               <div className="space-y-3">
-                <div className="bg-[#ECFDF5] border border-[#BBF7D0] rounded-2xl p-3 text-xs text-[#166534] font-bold flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#16A34A] shrink-0" />
+                <div className="bg-[#E7EFE9] border border-[#CFE0D2] rounded-2xl p-3 text-xs text-[#3E5447] font-bold flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#4B7A58] shrink-0" />
                   <span>معلومات الراتب والدورة مشاركة معك من قِبل الزوج (رب الأسرة)</span>
                 </div>
 
-                <div className="bg-[#F4F7FC] border border-[#E2E8F0] rounded-2xl p-3.5 space-y-2">
+                <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-2">
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <span className="block text-xs font-bold text-[#64748B] mb-1">بداية الفترة:</span>
-                      <div className="w-full px-3 py-2.5 rounded-2xl border border-[#DCE5F2] bg-white text-[#2D6BE0] text-xs sm:text-sm font-black">
+                      <span className="block text-xs font-bold text-[#767E76] mb-1">بداية الفترة:</span>
+                      <div className="w-full px-3 py-2.5 rounded-2xl border border-[#E5DDD0] bg-white text-[#465E4F] text-xs sm:text-sm font-black">
                         يوم {cycleStartDay}
                       </div>
                     </div>
                     <div>
-                      <span className="block text-xs font-bold text-[#64748B] mb-1">نهاية الفترة:</span>
-                      <div className="w-full px-3 py-2.5 rounded-2xl border border-[#DCE5F2] bg-white text-[#16A34A] text-xs sm:text-sm font-black">
+                      <span className="block text-xs font-bold text-[#767E76] mb-1">نهاية الفترة:</span>
+                      <div className="w-full px-3 py-2.5 rounded-2xl border border-[#E5DDD0] bg-white text-[#4B7A58] text-xs sm:text-sm font-black">
                         {cycleStartDay === 1 ? 'نهاية الشهر' : `يوم ${cycleStartDay - 1}`}
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-[#F4F7FC] border border-[#E2E8F0] rounded-2xl p-3.5">
-                  <span className="block text-xs font-bold text-[#64748B] mb-1">الراتب الشهري:</span>
-                  <div className="w-full px-3.5 py-2.5 rounded-2xl border border-[#DCE5F2] bg-white text-[#0F172A] text-base tabular-nums font-black">
+                <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5">
+                  <span className="block text-xs font-bold text-[#767E76] mb-1">الراتب الشهري:</span>
+                  <div className="w-full px-3.5 py-2.5 rounded-2xl border border-[#E5DDD0] bg-white text-[#232824] text-base tabular-nums font-black">
                     {salary.toLocaleString('ar-SA')} {currency}
                   </div>
                 </div>
@@ -533,23 +533,23 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
           {activeTab === 'account' && (
             <div className="space-y-3.5">
               {/* 1. كارت الحساب الشخصي */}
-              <div className="bg-[#F4F7FC] border border-[#E2E8F0] rounded-2xl p-3.5 space-y-3">
+              <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#2D6BE0] to-[#6EA4FC] text-white flex items-center justify-center text-xl shadow-[0_6px_16px_rgba(45,107,224,0.28)] shrink-0">
+                    <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#465E4F] to-[#6E8D79] text-white flex items-center justify-center text-xl shadow-[0_6px_16px_rgba(70,94,79,0.26)] shrink-0">
                       {getRoleEmoji(currentUser.role)}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-black text-[#0F172A] text-sm sm:text-base truncate">
+                        <h3 className="font-black text-[#232824] text-sm sm:text-base truncate">
                           {currentUser.name}
                         </h3>
                         <span className={`text-[11px] font-bold ${getRoleColor(currentUser.role)}`}>
                           · {getRoleTitle(currentUser.role)}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1 text-[11px] text-[#64748B] font-mono mt-0.5 truncate" dir="ltr">
-                        <Mail className="w-3 h-3 text-[#4B89F5] shrink-0" />
+                      <div className="flex items-center gap-1 text-[11px] text-[#767E76] font-mono mt-0.5 truncate" dir="ltr">
+                        <Mail className="w-3 h-3 text-[#5D7A68] shrink-0" />
                         <span className="truncate">{currentUser.email}</span>
                       </div>
                     </div>
@@ -560,7 +560,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                       type="button"
                       id="edit-user-name-btn"
                       onClick={() => setIsEditingName(true)}
-                      className="px-3 py-1.5 rounded-full bg-white border border-[#DCE5F2] text-[#2D6BE0] hover:bg-[#EEF4FF] transition text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0"
+                      className="px-3 py-1.5 rounded-full bg-white border border-[#E5DDD0] text-[#465E4F] hover:bg-[#E7EFE9] hover:border-[#CFE0D2] transition text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0"
                       title="تعديل اسمك"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -571,9 +571,9 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
 
                 {/* Inline Name Edit Form */}
                 {isEditingName && (
-                  <form onSubmit={handleSaveUserName} className="p-3 rounded-2xl bg-white border border-[#DCE5F2] space-y-2.5">
+                  <form onSubmit={handleSaveUserName} className="p-3 rounded-2xl bg-white border border-[#E5DDD0] space-y-2.5">
                     <div>
-                      <label htmlFor="edit-name-input" className="block text-xs font-bold text-[#334155] mb-1">
+                      <label htmlFor="edit-name-input" className="block text-xs font-bold text-[#565E57] mb-1">
                         اسم العرض:
                       </label>
                       <input
@@ -593,7 +593,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                           setUserName(currentUser.name);
                           setIsEditingName(false);
                         }}
-                        className="px-3.5 py-1.5 rounded-full bg-[#F1F5F9] text-[#475569] text-xs font-bold hover:bg-[#E2E8F0] cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-full bg-[#EFE9DF] text-[#565E57] text-xs font-bold hover:bg-[#E5DDD0] cursor-pointer"
                       >
                         إلغاء
                       </button>
@@ -609,8 +609,8 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                 )}
 
                 {userSavedMsg && (
-                  <div className="p-2.5 rounded-xl bg-[#ECFDF5] border border-[#BBF7D0] text-[#166534] text-xs font-bold flex items-center gap-1.5">
-                    <CheckCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
+                  <div className="p-2.5 rounded-xl bg-[#E7EFE9] border border-[#CFE0D2] text-[#3E5447] text-xs font-bold flex items-center gap-1.5">
+                    <CheckCheck className="w-4 h-4 text-[#4B7A58] shrink-0" />
                     <span>{userSavedMsg}</span>
                   </div>
                 )}
@@ -618,18 +618,18 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
 
               {/* 2. رمز الدعوة */}
               {household && (
-                <div className="bg-[#F4F7FC] border border-[#E2E8F0] rounded-2xl p-3.5 space-y-2.5">
+                <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#475569]">رمز دعوة البيت:</span>
-                    <div className="flex items-center gap-1.5 font-mono text-base font-black text-[#2D6BE0]">
+                    <span className="text-xs font-bold text-[#565E57]">رمز دعوة البيت:</span>
+                    <div className="flex items-center gap-1.5 font-mono text-base font-black text-[#465E4F]">
                       <span>{household.inviteCode}</span>
                       <button
                         type="button"
                         onClick={handleCopyCode}
-                        className="p-1.5 rounded-full bg-white border border-[#DCE5F2] text-[#2D6BE0] hover:bg-[#EEF4FF] transition cursor-pointer"
+                        className="p-1.5 rounded-full bg-white border border-[#E5DDD0] text-[#465E4F] hover:bg-[#E7EFE9] transition cursor-pointer"
                         title="نسخ الرمز"
                       >
-                        {copied ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copied ? <Check className="w-3.5 h-3.5 text-[#4B7A58]" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   </div>
@@ -645,7 +645,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                       }
                       handleWhatsAppShare();
                     }}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#22C55E] hover:bg-[#16A34A] active:scale-[0.98] text-white font-bold text-xs shadow-[0_6px_16px_rgba(34,197,94,0.28)] transition cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#4B7A58] hover:bg-[#3E684A] active:scale-[0.98] text-white font-bold text-xs shadow-[0_6px_16px_rgba(75,122,88,0.26)] transition cursor-pointer"
                   >
                     <Share2 className="w-4 h-4 text-white" />
                     <span>مشاركة رمز البيت عبر واتساب</span>
@@ -654,15 +654,15 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
               )}
 
               {/* 3. تفعيل وإدارة إشعارات الطلبات والمشتريات */}
-              <div className="bg-[#F4F7FC] border border-[#E2E8F0] rounded-2xl p-3.5 space-y-3">
+              <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-full bg-[#EEF4FF] border border-[#CFE0FB] flex items-center justify-center shrink-0 text-[#2D6BE0]">
+                    <div className="w-9 h-9 rounded-full bg-[#F7ECE4] border border-[#ECD5C5] flex items-center justify-center shrink-0 text-[#D1835A]">
                       <Bell className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-xs font-bold text-[#0F172A] block">إشعارات الطلبات والمشتريات</span>
-                      <span className="text-[11px] text-[#64748B]">
+                      <span className="text-xs font-bold text-[#232824] block">إشعارات الطلبات والمشتريات</span>
+                      <span className="text-[11px] text-[#767E76]">
                         {isNotificationsActive ? 'مفعّلة على هذا الجهاز ✅' : 'تنبيهات فورية بالطلبات والمشتريات'}
                       </span>
                     </div>
@@ -674,7 +674,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                     onClick={handleToggleNotifications}
                     disabled={subscribing || requestingPerm}
                     className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 cursor-pointer ${
-                      isNotificationsActive ? 'bg-[#16A34A]' : 'bg-[#CBD5E1]'
+                      isNotificationsActive ? 'bg-[#5D7A68]' : 'bg-[#D7CFC1]'
                     }`}
                     role="switch"
                     aria-checked={isNotificationsActive}
@@ -688,12 +688,12 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                 </div>
 
                 {/* شرح وصول الإشعارات لكلا الطرفين */}
-                <div className="p-3 rounded-xl bg-white border border-[#E2E8F0] text-[11px] text-[#475569] space-y-1">
-                  <p className="font-bold text-[#0F172A]">نظام الإشعارات المشترك للزوجين:</p>
-                  <ul className="space-y-0.5 text-[10.5px] text-[#64748B] list-disc list-inside">
+                <div className="p-3 rounded-xl bg-white border border-[#E5DDD0] text-[11px] text-[#565E57] space-y-1">
+                  <p className="font-bold text-[#232824]">نظام الإشعارات المشترك للزوجين:</p>
+                  <ul className="space-y-0.5 text-[10.5px] text-[#767E76] list-disc list-inside">
                     <li>عند قيام أحد الزوجين بإضافة طلب جديد ➔ يصل إشعار فوري للشريك على جواله.</li>
                     <li>عند قيام أحدهما بإتمام شراء الطلب ➔ يصل إشعار للطرف الآخر باكتمال الشراء مع السعر.</li>
-                    <li>الأجهزة المشتركة حالياً في البيت: <strong className="text-[#16A34A] font-bold">{household?.pushSubscriptions?.length || (isNotificationsActive ? 1 : 0)} جهاز</strong>.</li>
+                    <li>الأجهزة المشتركة حالياً في البيت: <strong className="text-[#4B7A58] font-bold">{household?.pushSubscriptions?.length || (isNotificationsActive ? 1 : 0)} جهاز</strong>.</li>
                   </ul>
                 </div>
 
@@ -708,14 +708,14 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                         setTestPushResult(res.message);
                       }}
                       disabled={testingPush}
-                      className="w-full py-2.5 px-3 rounded-full bg-[#EEF4FF] border border-[#CFE0FB] hover:bg-[#DCE9FE] text-[#2D6BE0] text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                      className="w-full py-2.5 px-3 rounded-full bg-[#E7EFE9] border border-[#CFE0D2] hover:bg-[#DAE7DD] text-[#3E5447] text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                     >
                       <Bell className="w-3.5 h-3.5" />
                       <span>{testingPush ? 'جارٍ إرسال الإشعار...' : 'تجربة إرسال إشعار فوري على هذا الجوال 🔔'}</span>
                     </button>
 
                     {testPushResult && (
-                      <p className="mt-2 text-[11px] text-[#166534] bg-[#ECFDF5] p-2.5 rounded-xl border border-[#BBF7D0] text-center font-bold">
+                      <p className="mt-2 text-[11px] text-[#3E5447] bg-[#E7EFE9] p-2.5 rounded-xl border border-[#CFE0D2] text-center font-bold">
                         {testPushResult}
                       </p>
                     )}
@@ -723,16 +723,16 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                 )}
 
                 {browserPerm === 'denied' && (
-                  <p className="text-[11px] text-[#B45309] bg-[#FFFBEB] p-2.5 rounded-xl border border-[#FDE68A]">
+                  <p className="text-[11px] text-[#8E5C1D] bg-[#FBF3E4] p-2.5 rounded-xl border border-[#ECD6AD]">
                     الإشعارات محظورة بالمتصفح. يرجى الضغط على القفل 🔒 بالأعلى للسماح بها.
                   </p>
                 )}
 
                 {showIOSGuide && (
-                  <div className="p-2.5 rounded-xl bg-white border border-[#DCE5F2] text-[11px] text-[#475569] space-y-1">
-                    <div className="flex items-center justify-between text-[#0F172A] font-bold">
+                  <div className="p-2.5 rounded-xl bg-white border border-[#E5DDD0] text-[11px] text-[#565E57] space-y-1">
+                    <div className="flex items-center justify-between text-[#232824] font-bold">
                       <span>خطوة لهواتف آيفون:</span>
-                      <button onClick={() => setShowIOSGuide(false)} className="text-[#2D6BE0] hover:underline cursor-pointer">إغلاق</button>
+                      <button onClick={() => setShowIOSGuide(false)} className="text-[#465E4F] hover:underline cursor-pointer">إغلاق</button>
                     </div>
                     <p>اضغط زر المشاركة في سفاري ثم &quot;إضافة إلى الشاشة الرئيسية&quot; لتمكين إشعارات الخلفية.</p>
                   </div>
@@ -740,14 +740,14 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
               </div>
 
               {/* 4. إعدادات البيت: الاسم واللغة والعملة */}
-              <form onSubmit={handleSaveHouseholdSettings} className="bg-[#F4F7FC] border border-[#E2E8F0] rounded-2xl p-3.5 space-y-3">
-                <div className="flex items-center gap-1.5 pb-2 border-b border-[#E2E8F0] text-xs font-black text-[#0F172A]">
-                  <Home className="w-4 h-4 text-[#2D6BE0]" />
+              <form onSubmit={handleSaveHouseholdSettings} className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-3">
+                <div className="flex items-center gap-1.5 pb-2 border-b border-[#E5DDD0] text-xs font-black text-[#232824]">
+                  <Home className="w-4 h-4 text-[#5D7A68]" />
                   <span>{t('settings.householdSettings')}</span>
                 </div>
 
                 <div>
-                  <label htmlFor="settings-title-input" className="block text-xs font-bold text-[#475569] mb-1">
+                  <label htmlFor="settings-title-input" className="block text-xs font-bold text-[#565E57] mb-1">
                     {t('settings.householdName')}
                   </label>
                   <input
@@ -761,15 +761,15 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label htmlFor="settings-language-select" className="block text-xs font-bold text-[#475569] mb-1 flex items-center gap-1">
-                      <Globe className="w-3.5 h-3.5 text-[#2D6BE0]" />
+                    <label htmlFor="settings-language-select" className="block text-xs font-bold text-[#565E57] mb-1 flex items-center gap-1">
+                      <Globe className="w-3.5 h-3.5 text-[#5D7A68]" />
                       <span>{t('settings.languageLabel')}</span>
                     </label>
                     <select
                       id="settings-language-select"
                       value={lang}
                       onChange={(e) => setLang(e.target.value as AppLanguage)}
-                      className="ui-input w-full px-3 py-2.5 rounded-2xl text-[#2D6BE0] text-xs font-bold cursor-pointer"
+                      className="ui-input w-full px-3 py-2.5 rounded-2xl text-[#465E4F] text-xs font-bold cursor-pointer"
                     >
                       {LANGUAGE_OPTIONS.map((opt) => (
                         <option key={opt.code} value={opt.code}>
@@ -780,15 +780,15 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                   </div>
 
                   <div>
-                    <label htmlFor="settings-currency-select" className="block text-xs font-bold text-[#475569] mb-1 flex items-center gap-1">
-                      <Coins className="w-3.5 h-3.5 text-[#2D6BE0]" />
+                    <label htmlFor="settings-currency-select" className="block text-xs font-bold text-[#565E57] mb-1 flex items-center gap-1">
+                      <Coins className="w-3.5 h-3.5 text-[#D1835A]" />
                       <span>{t('settings.currencyLabel')}</span>
                     </label>
                     <select
                       id="settings-currency-select"
                       value={currency}
                       onChange={(e) => setCurrency(e.target.value)}
-                      className="ui-input w-full px-3 py-2.5 rounded-2xl text-[#2D6BE0] text-xs font-bold cursor-pointer"
+                      className="ui-input w-full px-3 py-2.5 rounded-2xl text-[#465E4F] text-xs font-bold cursor-pointer"
                     >
                       {CURRENCY_OPTIONS.map((c) => (
                         <option key={c.code} value={c.code}>
@@ -800,8 +800,8 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                 </div>
 
                 {householdSavedMsg && (
-                  <div className="p-2.5 rounded-xl bg-[#ECFDF5] border border-[#BBF7D0] text-[#166534] text-xs font-bold flex items-center justify-center gap-1.5">
-                    <CheckCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
+                  <div className="p-2.5 rounded-xl bg-[#E7EFE9] border border-[#CFE0D2] text-[#3E5447] text-xs font-bold flex items-center justify-center gap-1.5">
+                    <CheckCheck className="w-4 h-4 text-[#4B7A58] shrink-0" />
                     <span>{t('settings.savedOk')}</span>
                   </div>
                 )}
@@ -818,13 +818,13 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
 
               {/* 5. أفراد الأسرة المتصلين */}
               {household && (
-                <div className="bg-[#F4F7FC] border border-[#E2E8F0] rounded-2xl p-3.5 space-y-2.5">
+                <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-2.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-black text-[#0F172A] flex items-center gap-1.5">
-                      <Users className="w-4 h-4 text-[#2D6BE0]" />
+                    <span className="font-black text-[#232824] flex items-center gap-1.5">
+                      <Users className="w-4 h-4 text-[#5D7A68]" />
                       <span>أفراد البيت:</span>
                     </span>
-                    <span className="text-[11px] text-[#2D6BE0] font-bold">
+                    <span className="text-[11px] text-[#465E4F] font-bold">
                       {household.members.length} متصلين
                     </span>
                   </div>
@@ -834,24 +834,24 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                       {otherMembers.map((member) => (
                         <div
                           key={member.id}
-                          className="p-2.5 rounded-xl bg-white border border-[#E2E8F0] flex items-center justify-between text-xs"
+                          className="p-2.5 rounded-xl bg-white border border-[#E5DDD0] flex items-center justify-between text-xs"
                         >
                           <div className="flex items-center gap-2.5">
                             <span className="text-lg">{getRoleEmoji(member.role)}</span>
                             <div>
-                              <span className="font-bold text-[#0F172A]">{member.name}</span>
-                              <span className="text-[10.5px] text-[#64748B] block">{getRoleTitle(member.role)}</span>
+                              <span className="font-bold text-[#232824]">{member.name}</span>
+                              <span className="text-[10.5px] text-[#767E76] block">{getRoleTitle(member.role)}</span>
                             </div>
                           </div>
-                          <span className="text-[11px] text-[#16A34A] font-bold flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+                          <span className="text-[11px] text-[#4B7A58] font-bold flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#4B7A58]" />
                             متصل
                           </span>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-[11px] text-[#64748B] leading-relaxed">
+                    <p className="text-[11px] text-[#767E76] leading-relaxed">
                       لم ينضم أفراد آخرون بعد. شارك رمز البيت عبر واتساب لدعوتهم فوراً.
                     </p>
                   )}
@@ -868,7 +868,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                     onClose();
                   }
                 }}
-                className="w-full py-2.5 rounded-full border border-[#FECDD3] bg-[#FFF1F2] text-[#E11D48] hover:bg-[#FFE4E6] active:scale-[0.98] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full py-2.5 rounded-full border border-[#EBC6BF] bg-[#FBECE9] text-[#A24035] hover:bg-[#F6DED9] active:scale-[0.98] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
                 <span>{t('settings.leaveBtn')}</span>

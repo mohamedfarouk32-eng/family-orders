@@ -135,21 +135,21 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
   const getExpenseIcon = (title: string, category?: string) => {
     const t = (title + ' ' + (category || '')).toLowerCase();
     if (t.includes('إيجار') || t.includes('ايجار') || t.includes('سكن')) {
-      return <Home className="w-4 h-4 text-[#2D6BE0]" />;
+      return <Home className="w-4 h-4 text-[#5D7A68]" />;
     }
     if (t.includes('كهرباء') || t.includes('طاقة')) {
-      return <Zap className="w-4 h-4 text-[#D97706]" />;
+      return <Zap className="w-4 h-4 text-[#C88A3B]" />;
     }
     if (t.includes('ماء') || t.includes('مياه')) {
-      return <Droplets className="w-4 h-4 text-[#0284C7]" />;
+      return <Droplets className="w-4 h-4 text-[#6E8D79]" />;
     }
     if (t.includes('تابع') || t.includes('إقامة') || t.includes('اقامة') || t.includes('رسوم')) {
-      return <Users className="w-4 h-4 text-[#4F46E5]" />;
+      return <Users className="w-4 h-4 text-[#8F654C]" />;
     }
     if (t.includes('سيار') || t.includes('قسط') || t.includes('مركبة')) {
-      return <Car className="w-4 h-4 text-[#E11D48]" />;
+      return <Car className="w-4 h-4 text-[#D1835A]" />;
     }
-    return <Receipt className="w-4 h-4 text-[#16A34A]" />;
+    return <Receipt className="w-4 h-4 text-[#4B7A58]" />;
   };
 
   const presets = [
@@ -165,7 +165,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
   return (
     <div
       id="fixed-expenses-modal-overlay"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0F172A]/35 backdrop-blur-md overflow-y-auto animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#232824]/38 backdrop-blur-md overflow-y-auto animate-fadeIn"
       dir="rtl"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -173,17 +173,17 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
     >
       <div
         id="fixed-expenses-modal-card"
-        className="w-full max-w-2xl bg-white/95 rounded-[28px] border border-white shadow-[0_24px_64px_rgba(30,58,108,0.22),inset_0_1px_0_rgba(255,255,255,1)] p-4 sm:p-6 backdrop-blur-2xl relative overflow-hidden text-right space-y-4 my-auto text-[#0F172A]"
+        className="w-full max-w-2xl bg-white/97 rounded-[28px] border border-[#E5DDD0] shadow-[0_24px_64px_rgba(45,52,42,0.22),inset_0_1px_0_rgba(255,255,255,1)] p-4 sm:p-6 backdrop-blur-2xl relative overflow-hidden text-right space-y-4 my-auto text-[#232824]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3.5 border-b border-[#E2E8F0]">
+        <div className="flex items-center justify-between pb-3.5 border-b border-[#E5DDD0]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#2D6BE0] to-[#6EA4FC] flex items-center justify-center text-white shadow-[0_8px_20px_rgba(59,130,246,0.32)]">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#465E4F] to-[#6E8D79] flex items-center justify-center text-white shadow-[0_8px_20px_rgba(70,94,79,0.28)]">
               <Receipt className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-black text-[#0F172A]">المصروفات الشهرية الثابتة</h2>
-              <p className="text-xs text-[#64748B]">
+              <h2 className="text-base sm:text-lg font-black text-[#232824]">المصروفات الشهرية الثابتة</h2>
+              <p className="text-xs text-[#767E76]">
                 الإيجار، الكهرباء، المياه، رسوم التابعين، أقساط السيارة والالتزامات الثابتة
               </p>
             </div>
@@ -191,7 +191,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="btn-rim-circle w-9 h-9 flex items-center justify-center text-[#475569] hover:text-[#0F172A] cursor-pointer shrink-0"
+            className="btn-rim-circle w-9 h-9 flex items-center justify-center text-[#565E57] hover:text-[#232824] cursor-pointer shrink-0"
             aria-label="إغلاق النافذة"
           >
             <X className="w-4.5 h-4.5" />
@@ -199,22 +199,22 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
         </div>
 
         {/* Quick KPI Strip */}
-        <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-[#F4F7FC] border border-[#E2E8F0]/90">
+        <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0]">
           <div className="text-center">
-            <span className="text-[11px] text-[#64748B] font-bold block">إجمالي الالتزامات</span>
-            <span className="text-sm sm:text-base font-black text-[#0F172A] tabular-nums">
+            <span className="text-[11px] text-[#767E76] font-bold block">إجمالي الالتزامات</span>
+            <span className="text-sm sm:text-base font-black text-[#232824] tabular-nums">
               {totalFixed.toLocaleString('ar-SA')} {currency}
             </span>
           </div>
-          <div className="text-center border-x border-[#DCE5F2]">
-            <span className="text-[11px] text-[#16A34A] font-bold block">مسدد (يُخصم من الراتب)</span>
-            <span className="text-sm sm:text-base font-black text-[#16A34A] tabular-nums">
+          <div className="text-center border-x border-[#E5DDD0]">
+            <span className="text-[11px] text-[#4B7A58] font-bold block">مسدد (يُخصم من الراتب)</span>
+            <span className="text-sm sm:text-base font-black text-[#4B7A58] tabular-nums">
               {paidFixed.toLocaleString('ar-SA')} {currency}
             </span>
           </div>
           <div className="text-center">
-            <span className="text-[11px] text-[#D97706] font-bold block">غير مسدد (لا يُخصم)</span>
-            <span className="text-sm sm:text-base font-black text-[#D97706] tabular-nums">
+            <span className="text-[11px] text-[#C88A3B] font-bold block">غير مسدد (لا يُخصم)</span>
+            <span className="text-sm sm:text-base font-black text-[#C88A3B] tabular-nums">
               {remainingFixed.toLocaleString('ar-SA')} {currency}
             </span>
           </div>
@@ -222,15 +222,15 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
 
         {/* Role Notice */}
         {!isHusband ? (
-          <div className="p-3 rounded-2xl bg-[#EEF4FF] border border-[#CFE0FB] flex items-center gap-2.5 text-xs text-[#1E3A6C]">
-            <Lock className="w-4 h-4 text-[#2D6BE0] shrink-0" />
+          <div className="p-3 rounded-2xl bg-[#F7ECE4] border border-[#ECD5C5] flex items-center gap-2.5 text-xs text-[#6E4430]">
+            <Lock className="w-4 h-4 text-[#D1835A] shrink-0" />
             <span className="leading-relaxed">
               <strong>عرض فقط لأفراد البيت:</strong> إضافة وتعديل وحذف المصروفات الثابتة مقتصر على حساب الزوج (رب الأسرة) فقط، وتعود تلقائياً «غير مسددة» بداية كل شهر.
             </span>
           </div>
         ) : (
-          <div className="p-2.5 rounded-2xl bg-[#ECFDF5] border border-[#BBF7D0] flex items-center gap-2 text-xs text-[#166534]">
-            <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
+          <div className="p-2.5 rounded-2xl bg-[#E7EFE9] border border-[#CFE0D2] flex items-center gap-2 text-xs text-[#3E5447]">
+            <CheckCircle2 className="w-4 h-4 text-[#4B7A58] shrink-0" />
             <span className="leading-relaxed">
               <strong>صلاحية الزوج:</strong> لن يتم الخصم من الراتب إلا بعد وضع علامة شيك (✓). تعود جميع البنود تلقائياً إلى <strong>غير مسددة</strong> بداية كل شهر (يوم {salaryCycleStartDay}).
             </span>
@@ -239,7 +239,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
 
         {/* Action: Add new item toggle */}
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-black text-[#334155]">
+          <span className="text-xs font-black text-[#565E57]">
             بنود المصروفات ({fixedExpenses.length})
           </span>
           {isHusband ? (
@@ -252,8 +252,8 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
               <span>{isAddingNew ? 'إلغاء الإضافة' : 'إضافة بند ثابت جديد'}</span>
             </button>
           ) : (
-            <span className="text-[11px] font-bold text-[#64748B] flex items-center gap-1">
-              <Lock className="w-3 h-3 text-[#4B89F5]" />
+            <span className="text-[11px] font-bold text-[#767E76] flex items-center gap-1">
+              <Lock className="w-3 h-3 text-[#D1835A]" />
               <span>الإضافة والتعديل للزوج فقط</span>
             </span>
           )}
@@ -261,12 +261,12 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
 
         {/* Add New Item Form Drawer */}
         {isHusband && isAddingNew && (
-          <form onSubmit={handleAddNew} className="p-4 rounded-2xl bg-[#F4F7FC] border border-[#CFE0FB] space-y-3 animate-fadeIn">
+          <form onSubmit={handleAddNew} className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#D4E2D7] space-y-3 animate-fadeIn">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <span className="text-xs font-black text-[#0F172A]">إضافة التزام أو مصروف شهري جديد:</span>
+              <span className="text-xs font-black text-[#232824]">إضافة التزام أو مصروف شهري جديد:</span>
               {/* Presets quick tags */}
               <div className="flex items-center gap-1.5 overflow-x-auto text-[10px]">
-                <span className="text-[#64748B] hidden sm:inline">أمثلة سريعة:</span>
+                <span className="text-[#767E76] hidden sm:inline">أمثلة سريعة:</span>
                 {presets.slice(0, 3).map((p) => (
                   <button
                     key={p.title}
@@ -276,7 +276,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                       setNewCategory(p.category);
                       setNewDueDate(p.dueDate);
                     }}
-                    className="px-2.5 py-1 rounded-full bg-white hover:bg-[#EEF4FF] border border-[#DCE5F2] text-[#2D6BE0] font-semibold transition cursor-pointer"
+                    className="px-2.5 py-1 rounded-full bg-white hover:bg-[#E7EFE9] border border-[#E5DDD0] text-[#465E4F] font-semibold transition cursor-pointer"
                   >
                     + {p.title}
                   </button>
@@ -286,7 +286,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label className="block text-[11px] font-bold text-[#334155] mb-1">
+                <label className="block text-[11px] font-bold text-[#565E57] mb-1">
                   اسم البند (مثال: الإيجار، الكهرباء، قسط سيارة):
                 </label>
                 <input
@@ -300,7 +300,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#334155] mb-1">
+                <label className="block text-[11px] font-bold text-[#565E57] mb-1">
                   المبلغ الشهري ({currency}):
                 </label>
                 <input
@@ -318,7 +318,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
-                <label className="block text-[11px] font-bold text-[#334155] mb-1">موعد الاستحقاق:</label>
+                <label className="block text-[11px] font-bold text-[#565E57] mb-1">موعد الاستحقاق:</label>
                 <input
                   type="text"
                   value={newDueDate}
@@ -329,11 +329,11 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#334155] mb-1">التصنيف:</label>
+                <label className="block text-[11px] font-bold text-[#565E57] mb-1">التصنيف:</label>
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value)}
-                  className="ui-input w-full px-3 py-2.5 rounded-2xl text-xs font-semibold text-[#2D6BE0] cursor-pointer"
+                  className="ui-input w-full px-3 py-2.5 rounded-2xl text-xs font-semibold text-[#465E4F] cursor-pointer"
                 >
                   <option value="سكن">سكن وإيجار 🏠</option>
                   <option value="فواتير">فواتير وخدمات ⚡</option>
@@ -345,7 +345,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#334155] mb-1">ملاحظات (اختياري):</label>
+                <label className="block text-[11px] font-bold text-[#565E57] mb-1">ملاحظات (اختياري):</label>
                 <input
                   type="text"
                   value={newNotes}
@@ -360,7 +360,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsAddingNew(false)}
-                className="px-4 py-2 rounded-full text-xs font-bold text-[#475569] hover:bg-[#E2E8F0]/70 transition cursor-pointer"
+                className="px-4 py-2 rounded-full text-xs font-bold text-[#565E57] hover:bg-[#E5DDD0]/70 transition cursor-pointer"
               >
                 إلغاء
               </button>
@@ -378,18 +378,18 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
         {/* Expenses List */}
         <div className="space-y-2.5 max-h-[380px] overflow-y-auto pl-1">
           {fixedExpenses.length === 0 ? (
-            <div className="p-8 text-center rounded-2xl bg-[#F4F7FC] border border-[#E2E8F0] space-y-2.5">
-              <div className="w-12 h-12 rounded-2xl bg-white border border-[#E2E8F0] flex items-center justify-center mx-auto shadow-xs">
-                <Receipt className="w-6 h-6 text-[#64748B]" />
+            <div className="p-8 text-center rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] space-y-2.5">
+              <div className="w-12 h-12 rounded-2xl bg-white border border-[#E5DDD0] flex items-center justify-center mx-auto shadow-xs">
+                <Receipt className="w-6 h-6 text-[#767E76]" />
               </div>
-              <p className="text-xs text-[#475569] font-medium">
+              <p className="text-xs text-[#565E57] font-medium">
                 {isHusband ? 'لم تقم بإضافة مصروفات ثابتة بعد.' : 'لم يقم الزوج بإضافة أي مصروفات ثابتة بعد.'}
               </p>
               {isHusband && (
                 <button
                   type="button"
                   onClick={() => setIsAddingNew(true)}
-                  className="px-4 py-2 rounded-full bg-[#EEF4FF] border border-[#CFE0FB] text-[#2D6BE0] text-xs font-bold hover:bg-[#DCE9FE] transition cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-[#E7EFE9] border border-[#CFE0D2] text-[#3E5447] text-xs font-bold hover:bg-[#DAE7DD] transition cursor-pointer"
                 >
                   + إضافة أول مصروف ثابت
                 </button>
@@ -403,11 +403,11 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="p-3.5 rounded-2xl bg-[#F4F7FC] border border-[#CFE0FB] space-y-2.5"
+                    className="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#D4E2D7] space-y-2.5"
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
-                        <label className="text-[10px] font-bold text-[#475569] block mb-0.5">اسم البند:</label>
+                        <label className="text-[10px] font-bold text-[#565E57] block mb-0.5">اسم البند:</label>
                         <input
                           type="text"
                           value={editTitle}
@@ -416,7 +416,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] font-bold text-[#475569] block mb-0.5">المبلغ:</label>
+                        <label className="text-[10px] font-bold text-[#565E57] block mb-0.5">المبلغ:</label>
                         <input
                           type="number"
                           step="any"
@@ -430,7 +430,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
-                        <label className="text-[10px] font-bold text-[#475569] block mb-0.5">موعد الاستحقاق:</label>
+                        <label className="text-[10px] font-bold text-[#565E57] block mb-0.5">موعد الاستحقاق:</label>
                         <input
                           type="text"
                           value={editDueDate}
@@ -439,7 +439,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] font-bold text-[#475569] block mb-0.5">ملاحظات:</label>
+                        <label className="text-[10px] font-bold text-[#565E57] block mb-0.5">ملاحظات:</label>
                         <input
                           type="text"
                           value={editNotes}
@@ -449,11 +449,11 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E8F0]">
+                    <div className="flex justify-end gap-2 pt-2 border-t border-[#E5DDD0]">
                       <button
                         type="button"
                         onClick={cancelEdit}
-                        className="px-3.5 py-1.5 text-xs font-bold text-[#475569] hover:bg-[#E2E8F0]/70 rounded-full cursor-pointer"
+                        className="px-3.5 py-1.5 text-xs font-bold text-[#565E57] hover:bg-[#E5DDD0]/70 rounded-full cursor-pointer"
                       >
                         إلغاء
                       </button>
@@ -475,8 +475,8 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                   key={item.id}
                   className={`p-3 sm:p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
                     item.isPaid
-                      ? 'bg-[#F0FDF4]/85 border-[#BBF7D0]'
-                      : 'bg-white border-[#E2E8F0] shadow-[0_2px_10px_rgba(30,58,108,0.05)]'
+                      ? 'bg-[#E7EFE9]/70 border-[#CFE0D2]'
+                      : 'bg-white border-[#E5DDD0] shadow-[0_2px_10px_rgba(45,52,42,0.05)]'
                   }`}
                 >
                   {/* Right in RTL: Check & Info */}
@@ -491,11 +491,11 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                       }}
                       className={`w-9 h-9 rounded-full flex items-center justify-center transition shrink-0 ${
                         item.isPaid
-                          ? 'bg-[#16A34A] text-white shadow-[0_4px_12px_rgba(22,163,74,0.32)]'
-                          : 'bg-[#F4F7FC] text-[#94A3B8] border border-[#CBD5E1]'
+                          ? 'bg-[#4B7A58] text-white shadow-[0_4px_12px_rgba(75,122,88,0.30)]'
+                          : 'bg-[#FAF7F2] text-[#949C94] border border-[#D7CFC1]'
                       } ${
                         isHusband
-                          ? 'cursor-pointer hover:border-[#16A34A] hover:text-[#16A34A]'
+                          ? 'cursor-pointer hover:border-[#4B7A58] hover:text-[#4B7A58]'
                           : 'cursor-not-allowed opacity-85'
                       }`}
                       title={
@@ -511,16 +511,16 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <div className="w-7 h-7 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0]/80 flex items-center justify-center shrink-0">
+                        <div className="w-7 h-7 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] flex items-center justify-center shrink-0">
                           {getExpenseIcon(item.title, item.category)}
                         </div>
-                        <span className="text-xs sm:text-sm font-black truncate text-[#0F172A]">
+                        <span className="text-xs sm:text-sm font-black truncate text-[#232824]">
                           {item.title}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-1.5 mt-1 text-[11px] text-[#64748B] flex-wrap">
-                        <span className={item.isPaid ? 'text-[#16A34A] font-bold' : 'text-[#D97706] font-bold'}>
+                      <div className="flex items-center gap-1.5 mt-1 text-[11px] text-[#767E76] flex-wrap">
+                        <span className={item.isPaid ? 'text-[#4B7A58] font-bold' : 'text-[#C88A3B] font-bold'}>
                           {item.isPaid ? 'مسدد (مخصوم)' : 'غير مسدد'}
                         </span>
                         {item.dueDate && <span>· موعد الاستحقاق: {item.dueDate}</span>}
@@ -533,10 +533,10 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                   {/* Left in RTL: Amount & Actions */}
                   <div className="flex items-center gap-2.5 shrink-0">
                     <div className="text-left">
-                      <span className="text-sm sm:text-base font-black tabular-nums text-[#0F172A] block leading-tight">
+                      <span className="text-sm sm:text-base font-black tabular-nums text-[#232824] block leading-tight">
                         {Number(item.amount || 0).toLocaleString('ar-SA')}
                       </span>
-                      <span className="text-[10px] font-semibold text-[#64748B] block">{currency}</span>
+                      <span className="text-[10px] font-semibold text-[#767E76] block">{currency}</span>
                     </div>
 
                     {isHusband ? (
@@ -544,7 +544,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                         <button
                           type="button"
                           onClick={() => startEdit(item)}
-                          className="w-8 h-8 rounded-full bg-[#F4F7FC] hover:bg-[#EEF4FF] border border-[#E2E8F0] text-[#475569] hover:text-[#2D6BE0] flex items-center justify-center transition cursor-pointer"
+                          className="w-8 h-8 rounded-full bg-[#FAF7F2] hover:bg-[#E7EFE9] border border-[#E5DDD0] text-[#565E57] hover:text-[#465E4F] flex items-center justify-center transition cursor-pointer"
                           title="تعديل هذا البند"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -558,7 +558,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                                 await onDeleteFixedExpense(item.id);
                                 setConfirmDeleteId(null);
                               }}
-                              className="px-2.5 py-1 rounded-full bg-[#E11D48] hover:bg-[#BE123C] text-white text-[10px] font-bold transition cursor-pointer"
+                              className="px-2.5 py-1 rounded-full bg-[#C2564A] hover:bg-[#A24035] text-white text-[10px] font-bold transition cursor-pointer"
                               title="تأكيد الحذف النهائي"
                             >
                               تأكيد؟
@@ -566,7 +566,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="px-2 py-1 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#475569] text-[10px] font-semibold transition cursor-pointer"
+                              className="px-2 py-1 rounded-full bg-[#EFE9DF] hover:bg-[#E5DDD0] text-[#565E57] text-[10px] font-semibold transition cursor-pointer"
                               title="إلغاء الحذف"
                             >
                               إلغاء
@@ -576,7 +576,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(item.id)}
-                            className="w-8 h-8 rounded-full bg-[#FFF1F2] hover:bg-[#FFE4E6] border border-[#FECDD3] text-[#E11D48] flex items-center justify-center transition cursor-pointer"
+                            className="w-8 h-8 rounded-full bg-[#FBECE9] hover:bg-[#F6DED9] border border-[#EBC6BF] text-[#C2564A] flex items-center justify-center transition cursor-pointer"
                             title="حذف هذا البند"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -584,7 +584,7 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
                         )}
                       </div>
                     ) : (
-                      <div className="w-8 h-8 rounded-full bg-[#F4F7FC] border border-[#E2E8F0] text-[#64748B] flex items-center justify-center" title="عرض فقط - التعديل والإضافة للزوج فقط">
+                      <div className="w-8 h-8 rounded-full bg-[#FAF7F2] border border-[#E5DDD0] text-[#767E76] flex items-center justify-center" title="عرض فقط - التعديل والإضافة للزوج فقط">
                         <Lock className="w-3.5 h-3.5" />
                       </div>
                     )}
@@ -596,14 +596,14 @@ export const FixedExpensesModal: React.FC<FixedExpensesModalProps> = ({
         </div>
 
         {/* Footer info note */}
-        <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
+        <div className="pt-3 border-t border-[#E5DDD0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#767E76]">
           <span>
             تعود المصروفات الثابتة تلقائياً كـ «غير مسددة» بداية كل دورة شهرية (يوم {salaryCycleStartDay}).
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-bold transition cursor-pointer"
+            className="px-5 py-2 rounded-full bg-[#EFE9DF] hover:bg-[#E5DDD0] text-[#232824] text-xs font-bold transition cursor-pointer"
           >
             إغلاق
           </button>

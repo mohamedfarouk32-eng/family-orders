@@ -75,7 +75,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header
-      className="sticky top-0 z-40 bg-[#F4F7FC]/82 backdrop-blur-2xl border-b border-white/80 shadow-[0_6px_24px_-12px_rgba(30,58,108,0.16)] text-[#0F172A]"
+      className="sticky top-0 z-40 bg-[#F6F2EB]/90 backdrop-blur-2xl border-b border-[#E5DDD0]/80 shadow-[0_6px_22px_-12px_rgba(45,52,42,0.12)] text-[#232824]"
       dir={dir}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
@@ -85,14 +85,14 @@ export const Header: React.FC<HeaderProps> = ({
             <AppLogo size="sm" />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-base sm:text-lg font-black tracking-tight text-[#0F172A] truncate">
+                <h1 className="text-base sm:text-lg font-black tracking-tight text-[#232824] truncate">
                   {household?.title || "Family Orders"}
                 </h1>
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${
                     isConnected
-                      ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.55)]'
-                      : 'bg-amber-400 animate-pulse'
+                      ? 'bg-[#5D7A68] shadow-[0_0_8px_rgba(93,122,104,0.55)]'
+                      : 'bg-[#D1835A] animate-pulse'
                   }`}
                   title={isConnected ? t('common.connectedTitle') : t('common.connectingTitle')}
                 />
@@ -107,7 +107,7 @@ export const Header: React.FC<HeaderProps> = ({
                 id="header-whatsapp-share-btn"
                 type="button"
                 onClick={handleWhatsAppShare}
-                className="btn-rim-circle flex items-center justify-center w-9 h-9 rounded-full text-[#16A34A] hover:text-[#15803D] cursor-pointer"
+                className="btn-rim-circle flex items-center justify-center w-9 h-9 rounded-full text-[#5D7A68] hover:text-[#3E5447] cursor-pointer"
                 title={t('header.shareWhatsApp')}
                 aria-label={t('header.shareWhatsApp')}
               >
@@ -121,23 +121,23 @@ export const Header: React.FC<HeaderProps> = ({
                 id="header-user-menu-btn"
                 type="button"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="flex items-center gap-1.5 sm:gap-2 bg-white/88 hover:bg-white px-2.5 sm:px-3 py-1.5 rounded-full border border-white shadow-[0_4px_14px_-4px_rgba(30,58,108,0.14)] text-xs transition text-[#0F172A] cursor-pointer min-h-[36px]"
+                className="flex items-center gap-1.5 sm:gap-2 bg-white/95 hover:bg-white px-2.5 sm:px-3 py-1.5 rounded-full border border-[#E5DDD0] shadow-[0_4px_14px_-4px_rgba(45,52,42,0.10)] text-xs transition text-[#232824] cursor-pointer min-h-[36px]"
                 title={t('header.accountSettings')}
                 aria-expanded={isMenuOpen}
               >
                 <span className="text-sm sm:text-base">{getRoleEmoji(currentUser.role)}</span>
-                <span className="font-bold text-xs text-[#0F172A] max-w-[90px] sm:max-w-[130px] truncate">
+                <span className="font-bold text-xs text-[#232824] max-w-[90px] sm:max-w-[130px] truncate">
                   {currentUser.name}
                 </span>
-                <span className="text-[10px] text-[#64748B] font-medium hidden xs:inline">
+                <span className="text-[10px] text-[#767E76] font-medium hidden xs:inline">
                   {roleLabel(currentUser.role)}
                 </span>
-                <ChevronDown className={`w-3.5 h-3.5 text-[#4B89F5] transition-transform duration-200 ${isMenuOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 text-[#5D7A68] transition-transform duration-200 ${isMenuOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {isMenuOpen && (
                 <div
-                  className={`absolute mt-2 w-64 rounded-3xl bg-white/96 backdrop-blur-2xl border border-white shadow-[0_20px_50px_-12px_rgba(24,46,88,0.24)] p-2 z-50 animate-fadeIn ${
+                  className={`absolute mt-2 w-64 rounded-3xl bg-white/98 backdrop-blur-2xl border border-[#E5DDD0] shadow-[0_20px_48px_-12px_rgba(35,40,36,0.18)] p-2 z-50 animate-fadeIn ${
                     isRTL ? 'left-0 text-right' : 'right-0 text-left'
                   }`}
                 >
@@ -147,26 +147,26 @@ export const Header: React.FC<HeaderProps> = ({
                       onClick={() => {
                         handleCopyCode();
                       }}
-                      className="w-full flex items-center justify-between p-2.5 rounded-2xl bg-[#F4F7FC] hover:bg-[#EAF2FF] border border-slate-200/60 transition text-xs mb-1.5 cursor-pointer"
+                      className="w-full flex items-center justify-between p-2.5 rounded-2xl bg-[#F6F2EB] hover:bg-[#E7EFE9] border border-[#E5DDD0] transition text-xs mb-1.5 cursor-pointer"
                       title={t('common.copy')}
                     >
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[#64748B] text-[11px]">{t('header.inviteCode')}</span>
-                        <span className="font-mono font-black text-[#2D6BE0] tracking-wide">{household.inviteCode}</span>
+                        <span className="text-[#767E76] text-[11px]">{t('header.inviteCode')}</span>
+                        <span className="font-mono font-black text-[#465E4F] tracking-wide">{household.inviteCode}</span>
                       </div>
                       {copied ? (
-                        <span className="text-[10px] text-emerald-600 font-bold flex items-center gap-0.5">
+                        <span className="text-[10px] text-[#4B7A58] font-bold flex items-center gap-0.5">
                           <Check className="w-3 h-3" /> {t('header.done')}
                         </span>
                       ) : (
-                        <Copy className="w-3.5 h-3.5 text-[#64748B]" />
+                        <Copy className="w-3.5 h-3.5 text-[#767E76]" />
                       )}
                     </button>
                   )}
 
                   {/* Quick Language Selector inside Header Menu */}
-                  <div className="p-1.5 mb-1 rounded-2xl bg-[#F4F7FC] border border-slate-200/50 flex items-center gap-1">
-                    <Globe className="w-3.5 h-3.5 text-[#4B89F5] mx-1 shrink-0" />
+                  <div className="p-1.5 mb-1 rounded-2xl bg-[#F6F2EB] border border-[#E5DDD0] flex items-center gap-1">
+                    <Globe className="w-3.5 h-3.5 text-[#5D7A68] mx-1 shrink-0" />
                     {LANGUAGE_OPTIONS.map((opt) => (
                       <button
                         key={opt.code}
@@ -174,8 +174,8 @@ export const Header: React.FC<HeaderProps> = ({
                         onClick={() => setLang(opt.code)}
                         className={`flex-1 py-1 rounded-xl text-[10px] font-black transition cursor-pointer ${
                           lang === opt.code
-                            ? 'bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-xs'
-                            : 'text-[#475569] hover:text-[#0F172A]'
+                            ? 'bg-[#5D7A68] text-white shadow-xs'
+                            : 'text-[#565E57] hover:text-[#232824]'
                         }`}
                       >
                         {opt.shortLabel}
@@ -189,9 +189,9 @@ export const Header: React.FC<HeaderProps> = ({
                       setIsMenuOpen(false);
                       onOpenSettings();
                     }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl hover:bg-[#F4F7FC] text-[#0F172A] transition text-xs font-bold cursor-pointer"
+                    className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl hover:bg-[#F6F2EB] text-[#232824] transition text-xs font-bold cursor-pointer"
                   >
-                    <Settings className="w-4 h-4 text-[#4B89F5]" />
+                    <Settings className="w-4 h-4 text-[#5D7A68]" />
                     <span>{t('header.accountSettings')}</span>
                   </button>
 
@@ -202,14 +202,14 @@ export const Header: React.FC<HeaderProps> = ({
                         setIsMenuOpen(false);
                         onOpenAdmin();
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl hover:bg-[#F4F7FC] text-[#334155] transition text-xs font-bold cursor-pointer"
+                      className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl hover:bg-[#F6F2EB] text-[#565E57] transition text-xs font-bold cursor-pointer"
                     >
-                      <ShieldCheck className="w-4 h-4 text-[#2D6BE0]" />
+                      <ShieldCheck className="w-4 h-4 text-[#D1835A]" />
                       <span>{t('header.adminPanel')}</span>
                     </button>
                   )}
 
-                  <div className="h-px bg-slate-100 my-1.5" />
+                  <div className="h-px bg-[#EFE9DF] my-1.5" />
 
                   <button
                     type="button"
@@ -217,9 +217,9 @@ export const Header: React.FC<HeaderProps> = ({
                       setIsMenuOpen(false);
                       onLogout();
                     }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl hover:bg-rose-50 text-rose-600 transition text-xs font-bold cursor-pointer"
+                    className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl hover:bg-[#FBECE9] text-[#C2564A] transition text-xs font-bold cursor-pointer"
                   >
-                    <LogOut className="w-4 h-4 text-rose-500" />
+                    <LogOut className="w-4 h-4 text-[#C2564A]" />
                     <span>{t('header.logout')}</span>
                   </button>
                 </div>

@@ -218,7 +218,7 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
   return (
     <div
       id="savings-goal-modal-overlay"
-      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0F172A]/35 backdrop-blur-md overflow-y-auto animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#232824]/38 backdrop-blur-md overflow-y-auto animate-fadeIn"
       dir="rtl"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -226,14 +226,14 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
     >
       <div
         id="savings-goal-modal-card"
-        className="w-full max-w-lg bg-white/96 backdrop-blur-2xl rounded-[28px] shadow-[0_24px_64px_rgba(30,58,108,0.22),inset_0_1px_0_rgba(255,255,255,1)] border border-white overflow-hidden my-auto max-h-[92dvh] flex flex-col text-[#0F172A]"
+        className="w-full max-w-lg bg-white/97 backdrop-blur-2xl rounded-[28px] shadow-[0_24px_64px_rgba(45,52,42,0.22),inset_0_1px_0_rgba(255,255,255,1)] border border-[#E5DDD0] overflow-hidden my-auto max-h-[92dvh] flex flex-col text-[#232824]"
       >
         {/* Header */}
-        <div className="bg-gradient-to-b from-[#EEF4FF] via-[#F7FAFF] to-white border-b border-[#E2E8F0] p-4 sm:p-5 relative shrink-0">
+        <div className="bg-gradient-to-b from-[#FAF7F2] via-[#F6F2EB] to-white border-b border-[#E5DDD0] p-4 sm:p-5 relative shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="btn-rim-circle absolute top-4 left-4 w-9 h-9 flex items-center justify-center text-[#475569] hover:text-[#0F172A] cursor-pointer"
+            className="btn-rim-circle absolute top-4 left-4 w-9 h-9 flex items-center justify-center text-[#565E57] hover:text-[#232824] cursor-pointer"
             aria-label="إغلاق"
           >
             <X className="w-4.5 h-4.5" />
@@ -241,13 +241,13 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
           <div className="flex items-center gap-2.5">
             <SavingsIcon
               size="md"
-              className="!w-10 !h-10 rounded-2xl shadow-[0_6px_18px_rgba(45,107,224,0.22)] ring-1 ring-white"
+              className="!w-10 !h-10 rounded-2xl shadow-[0_6px_18px_rgba(93,122,104,0.24)] ring-1 ring-white"
             />
             <div>
-              <h2 className="text-base sm:text-lg font-black text-[#0F172A]">
+              <h2 className="text-base sm:text-lg font-black text-[#232824]">
                 {editingGoal ? 'تعديل خطة الهدف' : 'إنشاء خطة ادخار أو استثمار'}
               </h2>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#767E76]">
                 حدد هدفك والمدة وطريقة الاستقطاع الشهري بوضوح
               </p>
             </div>
@@ -259,8 +259,8 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
           {/* Quick Presets (only when creating) */}
           {!editingGoal && (
             <div className="space-y-1.5">
-              <span className="text-[11px] font-bold text-[#64748B] flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#4B89F5]" />
+              <span className="text-[11px] font-bold text-[#767E76] flex items-center gap-1">
+                <Sparkles className="w-3.5 h-3.5 text-[#D1835A]" />
                 <span>نماذج سريعة للأهداف:</span>
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -269,7 +269,7 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
                     key={preset.title}
                     type="button"
                     onClick={() => handleApplyPreset(preset)}
-                    className="px-3 py-1.5 rounded-full bg-[#F4F7FC] hover:bg-[#EEF4FF] border border-[#DCE5F2] text-[#334155] hover:text-[#2D6BE0] text-[11px] font-bold transition cursor-pointer"
+                    className="px-3 py-1.5 rounded-full bg-[#F6F2EB] hover:bg-[#E7EFE9] border border-[#E5DDD0] hover:border-[#CFE0D2] text-[#565E57] hover:text-[#465E4F] text-[11px] font-bold transition cursor-pointer"
                   >
                     {preset.category}
                   </button>
@@ -279,7 +279,7 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
           )}
 
           {formError && (
-            <div className="p-2.5 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] text-[#BE123C] text-xs font-bold">
+            <div className="p-2.5 rounded-2xl bg-[#FBECE9] border border-[#EBC6BF] text-[#A24035] text-xs font-bold">
               {formError}
             </div>
           )}
@@ -291,8 +291,8 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
               onClick={() => setType('savings')}
               className={`flex-1 py-2 px-3 rounded-full text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 type === 'savings'
-                  ? 'bg-gradient-to-r from-[#2D6BE0] to-[#5B95F7] text-white shadow-[0_6px_16px_rgba(45,107,224,0.3)]'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'bg-gradient-to-r from-[#5D7A68] to-[#465E4F] text-white shadow-[0_6px_16px_rgba(70,94,79,0.28)]'
+                  : 'text-[#565E57] hover:text-[#232824]'
               }`}
             >
               <PiggyBank className="w-4 h-4" />
@@ -303,8 +303,8 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
               onClick={() => setType('investment')}
               className={`flex-1 py-2 px-3 rounded-full text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 type === 'investment'
-                  ? 'bg-gradient-to-r from-[#0284C7] to-[#38BDF8] text-white shadow-[0_6px_16px_rgba(2,132,199,0.28)]'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'bg-gradient-to-r from-[#D1835A] to-[#B96D46] text-white shadow-[0_6px_16px_rgba(185,109,70,0.28)]'
+                  : 'text-[#565E57] hover:text-[#232824]'
               }`}
             >
               <TrendingUp className="w-4 h-4" />
@@ -315,8 +315,8 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
           {/* Goal Title & Category */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-[#334155] mb-1">
-                اسم الهدف <span className="text-[#E11D48]">*</span>
+              <label className="block text-xs font-bold text-[#565E57] mb-1">
+                اسم الهدف <span className="text-[#C2564A]">*</span>
               </label>
               <input
                 type="text"
@@ -329,11 +329,11 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#334155] mb-1">الغرض / التصنيف</label>
+              <label className="block text-xs font-bold text-[#565E57] mb-1">الغرض / التصنيف</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="ui-input w-full px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-[#2D6BE0] cursor-pointer"
+                className="ui-input w-full px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-[#465E4F] cursor-pointer"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -347,8 +347,8 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
           {/* Target Amount & Initial Saved */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-[#334155] mb-1">
-                المبلغ المستهدف ({currency}) <span className="text-[#E11D48]">*</span>
+              <label className="block text-xs font-bold text-[#565E57] mb-1">
+                المبلغ المستهدف ({currency}) <span className="text-[#C2564A]">*</span>
               </label>
               <input
                 type="number"
@@ -366,7 +366,7 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#334155] mb-1">
+              <label className="block text-xs font-bold text-[#565E57] mb-1">
                 رصيد حالي مبدئي ({currency})
               </label>
               <input
@@ -385,13 +385,13 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
           </div>
 
           {/* Duration Months & Start Date */}
-          <div className="p-3.5 rounded-2xl bg-[#F4F7FC] border border-[#E2E8F0] space-y-2.5">
+          <div className="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <label className="text-xs font-bold text-[#334155] flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#2D6BE0]" />
+              <label className="text-xs font-bold text-[#565E57] flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#5D7A68]" />
                 <span>المدة الزمنية لتحقيق الهدف</span>
               </label>
-              <span className="text-xs font-black text-[#2D6BE0] tabular-nums">
+              <span className="text-xs font-black text-[#465E4F] tabular-nums">
                 {durationMonths} {durationMonths === 1 ? 'شهر' : durationMonths === 2 ? 'شهران' : durationMonths <= 10 ? 'أشهر' : 'شهراً'}
               </span>
             </div>
@@ -407,8 +407,8 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
                   }}
                   className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer tabular-nums ${
                     durationMonths === m
-                      ? 'bg-[#2D6BE0] text-white shadow-xs'
-                      : 'bg-white border border-[#DCE5F2] text-[#475569] hover:text-[#2D6BE0]'
+                      ? 'bg-[#5D7A68] text-white shadow-xs'
+                      : 'bg-white border border-[#E5DDD0] text-[#565E57] hover:text-[#465E4F] hover:border-[#CFE0D2]'
                   }`}
                 >
                   {m} شهر
@@ -418,7 +418,7 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
 
             <div className="grid grid-cols-2 gap-2.5 pt-1">
               <div>
-                <label className="block text-[11px] font-bold text-[#64748B] mb-1">عدد أشهر مخصص:</label>
+                <label className="block text-[11px] font-bold text-[#767E76] mb-1">عدد أشهر مخصص:</label>
                 <input
                   type="number"
                   min="1"
@@ -432,7 +432,7 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#64748B] mb-1">تاريخ البداية:</label>
+                <label className="block text-[11px] font-bold text-[#767E76] mb-1">تاريخ البداية:</label>
                 <input
                   type="date"
                   value={startDate}
@@ -443,15 +443,15 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
             </div>
 
             {expectedCompletionDate && (
-              <p className="text-[11px] text-[#475569]">
-                تاريخ تحقيق الهدف المتوقع: <strong className="text-[#0F172A]">{expectedCompletionDate}</strong>
+              <p className="text-[11px] text-[#565E57]">
+                تاريخ تحقيق الهدف المتوقع: <strong className="text-[#232824]">{expectedCompletionDate}</strong>
               </p>
             )}
           </div>
 
           {/* Deduction Mode: Fixed vs Variable */}
           <div className="space-y-2.5">
-            <label className="block text-xs font-bold text-[#334155]">نظام الاستقطاع الشهري:</label>
+            <label className="block text-xs font-bold text-[#565E57]">نظام الاستقطاع الشهري:</label>
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
@@ -461,14 +461,14 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
                 }}
                 className={`p-3 rounded-2xl border text-right transition cursor-pointer ${
                   deductionMode === 'fixed'
-                    ? 'bg-[#EEF4FF] border-[#4B89F5] shadow-[0_4px_14px_-4px_rgba(45,107,224,0.22)]'
-                    : 'bg-[#F8FAFD] border-[#E2E8F0] hover:bg-[#F4F7FC]'
+                    ? 'bg-[#E7EFE9] border-[#5D7A68] shadow-[0_4px_14px_-4px_rgba(93,122,104,0.22)]'
+                    : 'bg-[#FAF7F2] border-[#E5DDD0] hover:bg-[#F6F2EB]'
                 }`}
               >
-                <span className={`text-xs font-black block ${deductionMode === 'fixed' ? 'text-[#2D6BE0]' : 'text-[#0F172A]'}`}>
+                <span className={`text-xs font-black block ${deductionMode === 'fixed' ? 'text-[#465E4F]' : 'text-[#232824]'}`}>
                   مبلغ ثابت شهرياً
                 </span>
-                <span className="text-[10.5px] text-[#64748B] block mt-0.5 leading-snug">
+                <span className="text-[10.5px] text-[#767E76] block mt-0.5 leading-snug">
                   يُستقطع نفس المبلغ كل شهر بانتظام
                 </span>
               </button>
@@ -478,29 +478,29 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
                 onClick={() => setDeductionMode('variable')}
                 className={`p-3 rounded-2xl border text-right transition cursor-pointer ${
                   deductionMode === 'variable'
-                    ? 'bg-[#ECFDF5] border-[#22C55E] shadow-[0_4px_14px_-4px_rgba(22,163,74,0.20)]'
-                    : 'bg-[#F8FAFD] border-[#E2E8F0] hover:bg-[#F4F7FC]'
+                    ? 'bg-[#F7ECE4] border-[#D1835A] shadow-[0_4px_14px_-4px_rgba(209,131,90,0.20)]'
+                    : 'bg-[#FAF7F2] border-[#E5DDD0] hover:bg-[#F6F2EB]'
                 }`}
               >
-                <span className={`text-xs font-black block ${deductionMode === 'variable' ? 'text-[#16A34A]' : 'text-[#0F172A]'}`}>
+                <span className={`text-xs font-black block ${deductionMode === 'variable' ? 'text-[#B96D46]' : 'text-[#232824]'}`}>
                   مبلغ متغير شهرياً
                 </span>
-                <span className="text-[10.5px] text-[#64748B] block mt-0.5 leading-snug">
+                <span className="text-[10.5px] text-[#767E76] block mt-0.5 leading-snug">
                   مرونة لإيداع أي مبلغ حسب المتاح شهرياً
                 </span>
               </button>
             </div>
 
             {/* Calculation Summary Box */}
-            <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#F4F8FF] to-white border border-[#CFE0FB] space-y-2">
+            <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#FAF7F2] to-white border border-[#D4E2D7] space-y-2">
               <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-bold text-[#1E3A6C] flex items-center gap-1.5">
-                  <Calculator className="w-4 h-4 text-[#2D6BE0]" />
+                <span className="font-bold text-[#3E5447] flex items-center gap-1.5">
+                  <Calculator className="w-4 h-4 text-[#5D7A68]" />
                   <span>
                     {deductionMode === 'fixed' ? 'الاستقطاع الشهري الثابت:' : 'المتوسط الشهري المقترح للوصول في الموعد:'}
                   </span>
                 </span>
-                <span className="font-black text-[#2D6BE0] tabular-nums">
+                <span className="font-black text-[#465E4F] tabular-nums">
                   {suggestedMonthly.toLocaleString('ar-SA')} {currency}
                 </span>
               </div>
@@ -520,16 +520,16 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
                     className="ui-input w-full px-3.5 py-2 rounded-xl text-sm font-black tabular-nums"
                   />
                   {customMonthsNeeded !== null && customMonthsNeeded !== durationMonths && (
-                    <p className="text-[11px] text-[#475569] mt-1">
+                    <p className="text-[11px] text-[#565E57] mt-1">
                       بهذا القسط الثابت ستصل للهدف خلال{' '}
-                      <strong className="text-[#2D6BE0] tabular-nums">{customMonthsNeeded} شهر</strong>
+                      <strong className="text-[#465E4F] tabular-nums">{customMonthsNeeded} شهر</strong>
                     </p>
                   )}
                 </div>
               )}
 
               {deductionMode === 'variable' && (
-                <p className="text-[11px] text-[#475569] leading-relaxed">
+                <p className="text-[11px] text-[#565E57] leading-relaxed">
                   يمكنك تسجيل أي مبلغ شهرياً (زيادة أو نقصان)، وسيقوم التطبيق بحساب المتوسط المطلوب تلقائياً للأشهر المتبقية.
                 </p>
               )}
@@ -538,10 +538,10 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
 
           {/* Expected Annual Return (only for Investment goals) */}
           {type === 'investment' && (
-            <div className="p-3.5 rounded-2xl bg-[#F0F9FF] border border-[#BAE6FD] space-y-2">
+            <div className="p-3.5 rounded-2xl bg-[#F7ECE4] border border-[#ECD5C5] space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <label className="text-xs font-bold text-[#0369A1] flex items-center gap-1.5">
-                  <TrendingUp className="w-4 h-4" />
+                <label className="text-xs font-bold text-[#9C5735] flex items-center gap-1.5">
+                  <TrendingUp className="w-4 h-4 text-[#D1835A]" />
                   <span>العائد السنوي المتوقع (اختياري)</span>
                 </label>
                 <div className="flex items-center gap-1">
@@ -554,15 +554,15 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
                     onChange={(e) => setExpectedAnnualReturn(e.target.value)}
                     className="ui-input w-20 px-2.5 py-1.5 rounded-xl text-xs font-black text-center tabular-nums"
                   />
-                  <span className="text-xs font-bold text-[#0369A1]">%</span>
+                  <span className="text-xs font-bold text-[#9C5735]">%</span>
                 </div>
               </div>
               {projectedInvestment && (
-                <p className="text-[11px] text-[#0C4A6E] leading-relaxed">
+                <p className="text-[11px] text-[#6E4430] leading-relaxed">
                   القيمة التقديرية بنهاية المدة:{' '}
                   <strong className="tabular-nums">{projectedInvestment.totalFV.toLocaleString('ar-SA')} {currency}</strong>{' '}
                   (ربح متوقع نحو{' '}
-                  <strong className="text-[#16A34A] tabular-nums">+{projectedInvestment.estimatedGain.toLocaleString('ar-SA')} {currency}</strong>)
+                  <strong className="text-[#4B7A58] tabular-nums">+{projectedInvestment.estimatedGain.toLocaleString('ar-SA')} {currency}</strong>)
                 </p>
               )}
             </div>
@@ -570,7 +570,7 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
 
           {/* Notes */}
           <div>
-            <label className="block text-xs font-bold text-[#334155] mb-1">
+            <label className="block text-xs font-bold text-[#565E57] mb-1">
               ملاحظات أو مكان الحفظ (اختياري)
             </label>
             <input
@@ -587,7 +587,7 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-3 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#475569] text-xs font-bold transition cursor-pointer"
+              className="px-5 py-3 rounded-full bg-[#EFE9DF] hover:bg-[#E5DDD0] text-[#565E57] text-xs font-bold transition cursor-pointer"
             >
               إلغاء
             </button>

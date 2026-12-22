@@ -324,16 +324,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
       </div>
       <div
         id="auth-modal-card"
-        className={`w-full max-w-md bg-white/94 backdrop-blur-2xl rounded-[32px] shadow-[0_28px_72px_-16px_rgba(24,48,92,0.28),inset_0_1px_0_rgba(255,255,255,1)] border border-white overflow-hidden my-auto max-h-[94dvh] flex flex-col text-[#0F172A] relative z-10 animate-fadeIn ${
+        className={`w-full max-w-md bg-white/97 backdrop-blur-2xl rounded-[32px] shadow-[0_28px_72px_-16px_rgba(45,52,42,0.22),inset_0_1px_0_rgba(255,255,255,1)] border border-[#E5DDD0] overflow-hidden my-auto max-h-[94dvh] flex flex-col text-[#232824] relative z-10 animate-fadeIn ${
           isRTL ? 'text-right' : 'text-left'
         }`}
       >
-        {/* Top Banner inspired by Center Reference Screen (Airy Mist + Glossy Sapphire Orb) */}
-        <div className="bg-gradient-to-b from-[#FFFFFF] via-[#F2F6FC] to-[#DCE7F7]/85 border-b border-slate-100 p-5 sm:p-6 text-center relative overflow-hidden shrink-0">
+        {/* Top Banner inspired by Reference Warm Cream & Sand */}
+        <div className="bg-gradient-to-b from-[#FFFFFF] via-[#FAF7F2] to-[#EFE9DF]/90 border-b border-[#E5DDD0] p-5 sm:p-6 text-center relative overflow-hidden shrink-0">
           {/* Quick Language Switcher at Registration Start */}
           <div className="relative z-20 flex items-center justify-center mb-3.5">
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/85 backdrop-blur-md border border-[#DCE5F2] shadow-xs">
-              <Globe className="w-3.5 h-3.5 text-[#2D6BE0] mx-1.5 shrink-0" />
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/90 backdrop-blur-md border border-[#E5DDD0] shadow-xs">
+              <Globe className="w-3.5 h-3.5 text-[#5D7A68] mx-1.5 shrink-0" />
               {LANGUAGE_OPTIONS.map((opt) => (
                 <button
                   key={opt.code}
@@ -342,8 +342,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                   onClick={() => setLang(opt.code)}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-black transition cursor-pointer flex items-center gap-1 ${
                     lang === opt.code
-                      ? 'bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-xs'
-                      : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#F4F7FC]'
+                      ? 'bg-gradient-to-r from-[#5D7A68] to-[#465E4F] text-white shadow-xs'
+                      : 'text-[#565E57] hover:text-[#232824] hover:bg-[#F6F2EB]'
                   }`}
                 >
                   <span>{opt.code === 'ar' ? opt.nativeLabel : opt.shortLabel}</span>
@@ -368,8 +368,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
               }}
               className={`py-2 px-1 text-[11px] font-black rounded-full transition flex flex-col items-center justify-center gap-1 cursor-pointer ${
                 tab === 'login'
-                  ? 'bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-[0_6px_16px_-4px_rgba(59,120,240,0.5)]'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+                  ? 'bg-gradient-to-r from-[#5D7A68] to-[#465E4F] text-white shadow-[0_6px_16px_-4px_rgba(70,94,79,0.42)]'
+                  : 'text-[#767E76] hover:text-[#232824]'
               }`}
             >
               <LogIn className="w-3.5 h-3.5" />
@@ -385,8 +385,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
               }}
               className={`py-2 px-1 text-[11px] font-black rounded-full transition flex flex-col items-center justify-center gap-1 cursor-pointer ${
                 tab === 'join'
-                  ? 'bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-[0_6px_16px_-4px_rgba(59,120,240,0.5)]'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+                  ? 'bg-gradient-to-r from-[#5D7A68] to-[#465E4F] text-white shadow-[0_6px_16px_-4px_rgba(70,94,79,0.42)]'
+                  : 'text-[#767E76] hover:text-[#232824]'
               }`}
             >
               <KeyRound className="w-3.5 h-3.5" />
@@ -402,8 +402,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
               }}
               className={`py-2 px-1 text-[11px] font-black rounded-full transition flex flex-col items-center justify-center gap-1 cursor-pointer ${
                 tab === 'create'
-                  ? 'bg-gradient-to-r from-[#6EA4FC] to-[#3B78F0] text-white shadow-[0_6px_16px_-4px_rgba(59,120,240,0.5)]'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+                  ? 'bg-gradient-to-r from-[#5D7A68] to-[#465E4F] text-white shadow-[0_6px_16px_-4px_rgba(70,94,79,0.42)]'
+                  : 'text-[#767E76] hover:text-[#232824]'
               }`}
             >
               <PlusCircle className="w-3.5 h-3.5" />
@@ -417,57 +417,57 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
           {/* FORGOT PASSWORD VIEW */}
           {tab === 'forgot' ? (
             <div className="space-y-4">
-              <div className="p-3.5 rounded-2xl bg-[#F4F7FC] border border-slate-200/70 text-xs text-[#334155] space-y-1">
-                <div className="flex items-center gap-2 font-black text-[#0F172A]">
-                  <Key className="w-4 h-4 text-[#4B89F5]" />
+              <div className="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] text-xs text-[#565E57] space-y-1">
+                <div className="flex items-center gap-2 font-black text-[#232824]">
+                  <Key className="w-4 h-4 text-[#D1835A]" />
                   <span>{t('auth.forgotTitle')}</span>
                 </div>
-                <p className="text-[11px] text-[#64748B] leading-relaxed font-medium">
+                <p className="text-[11px] text-[#767E76] leading-relaxed font-medium">
                   {t('auth.forgotDesc')}
                 </p>
               </div>
 
               {errorMessage && (
-                <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                <div className="p-3 rounded-2xl bg-[#FBECE9] border border-[#EBC6BF] text-[#A24035] text-xs font-bold flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-[#C2564A] shrink-0 mt-0.5" />
                   <span>{errorMessage}</span>
                 </div>
               )}
 
               {forgotSuccess ? (
-                <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 space-y-3">
+                <div className="p-4 rounded-2xl bg-[#E7EFE9] border border-[#CFE0D2] text-[#3E5447] space-y-3">
                   <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[#4B7A58] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-black text-emerald-800">{forgotSuccess.message}</h4>
-                      <p className="text-[11px] text-emerald-700 mt-0.5">
+                      <h4 className="text-xs font-black text-[#3E5447]">{forgotSuccess.message}</h4>
+                      <p className="text-[11px] text-[#4B7A58] mt-0.5">
                         تم تحديث كلمة المرور لحسابك المسجل بهذا الإيميل.
                       </p>
                     </div>
                   </div>
 
                   {forgotSuccess.newPassword && (
-                    <div className="p-3 bg-white rounded-2xl border border-emerald-200 text-center space-y-2">
-                      <span className="text-[11px] font-bold text-[#64748B] block">
+                    <div className="p-3 bg-white rounded-2xl border border-[#CFE0D2] text-center space-y-2">
+                      <span className="text-[11px] font-bold text-[#767E76] block">
                         {t('auth.forgotNewPasswordLabel')}
                       </span>
-                      <div className="text-lg font-black font-mono tracking-wider text-emerald-700 select-all bg-emerald-50 py-1.5 px-3 rounded-xl border border-emerald-200 inline-block">
+                      <div className="text-lg font-black font-mono tracking-wider text-[#3E5447] select-all bg-[#E7EFE9] py-1.5 px-3 rounded-xl border border-[#CFE0D2] inline-block">
                         {forgotSuccess.newPassword}
                       </div>
                       <div className="flex items-center justify-center gap-2 pt-1">
                         <button
                           type="button"
                           onClick={handleCopyNewPassword}
-                          className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#EAF2FF] hover:bg-[#DBEAFE] text-[#1D4ED8] transition flex items-center gap-1 cursor-pointer"
+                          className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#F7ECE4] hover:bg-[#EFE0D4] text-[#9C5735] transition flex items-center gap-1 cursor-pointer"
                         >
                           {copiedNewPassword ? (
                             <>
-                              <Check className="w-3.5 h-3.5 text-emerald-600" />
+                              <Check className="w-3.5 h-3.5 text-[#4B7A58]" />
                               <span>{t('common.copied')}</span>
                             </>
                           ) : (
                             <>
-                              <Copy className="w-3.5 h-3.5 text-[#2D6BE0]" />
+                              <Copy className="w-3.5 h-3.5 text-[#D1835A]" />
                               <span>{t('common.copy')}</span>
                             </>
                           )}
@@ -492,7 +492,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                         setTab('login');
                         setForgotSuccess(null);
                       }}
-                      className="text-xs font-black text-[#2D6BE0] hover:underline cursor-pointer"
+                      className="text-xs font-black text-[#465E4F] hover:underline cursor-pointer"
                     >
                       {t('auth.forgotBack')}
                     </button>
@@ -501,10 +501,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
               ) : (
                 <form onSubmit={handleForgotPassword} className="space-y-3.5">
                   <div>
-                    <label htmlFor="forgot-email-input" className="text-xs font-black text-[#0F172A] mb-1.5 flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-[#4B89F5]" />
+                    <label htmlFor="forgot-email-input" className="text-xs font-black text-[#232824] mb-1.5 flex items-center gap-1.5">
+                      <Mail className="w-3.5 h-3.5 text-[#5D7A68]" />
                       <span>{t('auth.forgotEmailLabel')}</span>
-                      <span className="text-rose-500">*</span>
+                      <span className="text-[#C2564A]">*</span>
                     </label>
                     <input
                       id="forgot-email-input"
@@ -538,7 +538,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                         setTab('login');
                         setErrorMessage(null);
                       }}
-                      className="text-xs font-bold text-[#64748B] hover:text-[#2D6BE0] transition inline-flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-bold text-[#767E76] hover:text-[#465E4F] transition inline-flex items-center gap-1 cursor-pointer"
                     >
                       <ArrowRight className="w-3.5 h-3.5" />
                       <span>{t('auth.forgotBack')}</span>
@@ -549,8 +549,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
             </div>
           ) : (
             <>
-              <div className="mb-3.5 p-3 rounded-2xl bg-[#F4F7FC] border border-slate-200/60 text-[11px] text-[#475569] flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#4B89F5] shrink-0" />
+              <div className="mb-3.5 p-3 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] text-[11px] text-[#565E57] flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#D1835A] shrink-0" />
                 <span className="font-medium leading-relaxed">
                   {tab === 'create' && t('auth.descCreate')}
                   {tab === 'join' && t('auth.descJoin')}
@@ -559,8 +559,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
               </div>
 
               {errorMessage && (
-                <div className="mb-4 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                <div className="mb-4 p-3 rounded-2xl bg-[#FBECE9] border border-[#EBC6BF] text-[#A24035] text-xs font-bold flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-[#C2564A] shrink-0 mt-0.5" />
                   <span>{errorMessage}</span>
                 </div>
               )}
@@ -574,17 +574,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                 {tab === 'join' && (
                   <div>
                     {invitedFromUrl && inviteCode && (
-                      <div className="mb-2.5 p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <div className="mb-2.5 p-2.5 rounded-2xl bg-[#E7EFE9] border border-[#CFE0D2] text-[#3E5447] text-xs font-bold flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#4B7A58] shrink-0" />
                         <span>تم تفعيل رمز دعوة البيت تلقائياً من الرابط!</span>
                       </div>
                     )}
-                    <label htmlFor="join-invite-code" className="text-xs font-black text-[#0F172A] mb-1.5 flex items-center justify-between">
+                    <label htmlFor="join-invite-code" className="text-xs font-black text-[#232824] mb-1.5 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <KeyRound className="w-3.5 h-3.5 text-[#4B89F5]" />
+                        <KeyRound className="w-3.5 h-3.5 text-[#D1835A]" />
                         <span>{t('auth.inviteCode')}</span>
                       </span>
-                      <span className="text-[#4B89F5] text-[11px] font-bold">{t('common.required')}</span>
+                      <span className="text-[#D1835A] text-[11px] font-bold">{t('common.required')}</span>
                     </label>
                     <input
                       id="join-invite-code"
@@ -593,16 +593,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                       value={inviteCode}
                       onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
                       placeholder="BAYT-1001"
-                      className="ui-input w-full text-center font-mono font-bold tracking-widest text-lg px-4 py-2.5 rounded-2xl text-[#1D4ED8] uppercase"
+                      className="ui-input w-full text-center font-mono font-bold tracking-widest text-lg px-4 py-2.5 rounded-2xl text-[#465E4F] uppercase"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label htmlFor="auth-email-input" className="text-xs font-black text-[#0F172A] mb-1.5 flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-[#4B89F5]" />
+                  <label htmlFor="auth-email-input" className="text-xs font-black text-[#232824] mb-1.5 flex items-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5 text-[#5D7A68]" />
                     <span>{t('auth.email')}</span>
-                    <span className="text-rose-500">*</span>
+                    <span className="text-[#C2564A]">*</span>
                   </label>
                   <input
                     id="auth-email-input"
@@ -617,14 +617,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                 </div>
 
                 <div>
-                  <label htmlFor="auth-password-input" className="text-xs font-black text-[#0F172A] mb-1.5 flex items-center justify-between">
+                  <label htmlFor="auth-password-input" className="text-xs font-black text-[#232824] mb-1.5 flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <Lock className="w-3.5 h-3.5 text-[#4B89F5]" />
+                      <Lock className="w-3.5 h-3.5 text-[#5D7A68]" />
                       <span>{t('auth.password')}</span>
-                      <span className="text-rose-500">*</span>
+                      <span className="text-[#C2564A]">*</span>
                     </span>
                     {tab !== 'login' && (
-                      <span className="text-[10px] text-[#64748B]">{t('auth.passwordMin')}</span>
+                      <span className="text-[10px] text-[#767E76]">{t('auth.passwordMin')}</span>
                     )}
                   </label>
                   <div className="relative">
@@ -642,7 +642,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#2D6BE0] transition p-1 cursor-pointer"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-[#767E76] hover:text-[#465E4F] transition p-1 cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -658,7 +658,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                         setForgotSuccess(null);
                         if (email) setForgotEmail(email);
                       }}
-                      className="text-xs font-bold text-[#2D6BE0] hover:text-[#1D4ED8] transition inline-flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-bold text-[#B96D46] hover:text-[#8E4F30] transition inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Key className="w-3.5 h-3.5" />
                       <span>{t('auth.forgotPassword')}</span>
@@ -669,8 +669,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                 {tab !== 'login' && (
                   <>
                     <div>
-                      <label className="block text-xs font-black text-[#0F172A] mb-1.5">
-                        {t('auth.roleLabel')} <span className="text-rose-500">*</span>
+                      <label className="block text-xs font-black text-[#232824] mb-1.5">
+                        {t('auth.roleLabel')} <span className="text-[#C2564A]">*</span>
                       </label>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {(
@@ -688,8 +688,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                             onClick={() => setRole(item.id)}
                             className={`py-2 px-2 rounded-2xl border text-xs font-black flex items-center justify-center gap-1.5 transition cursor-pointer ${
                               role === item.id
-                                ? 'border-[#4B89F5] bg-[#EAF2FF] text-[#1D4ED8] shadow-xs'
-                                : 'border-slate-200/70 bg-[#F4F7FC] text-[#475569] hover:bg-[#EAF2FF]/60'
+                                ? 'border-[#5D7A68] bg-[#E7EFE9] text-[#3E5447] shadow-xs'
+                                : 'border-[#E5DDD0] bg-[#FAF7F2] text-[#565E57] hover:bg-[#E7EFE9]/60'
                             }`}
                           >
                             <span className="text-lg">{item.emoji}</span>
@@ -701,7 +701,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
 
                     {tab === 'join' && (
                       <div>
-                        <label htmlFor="auth-name-input" className="block text-xs font-black text-[#0F172A] mb-1.5">
+                        <label htmlFor="auth-name-input" className="block text-xs font-black text-[#232824] mb-1.5">
                           الاسم أو الكنية
                         </label>
                         <input
@@ -728,18 +728,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                 {tab === 'create' && (
                   <>
                     {/* Language & Currency prominently at start of registration */}
-                    <div className="p-3 rounded-2xl bg-[#EEF4FF] border border-[#CFE0FB]">
+                    <div className="p-3 rounded-2xl bg-[#E7EFE9]/70 border border-[#CFE0D2]">
                       <div className="grid grid-cols-2 gap-2.5">
                         <div>
-                          <label htmlFor="create-language-select" className="block text-xs font-black text-[#0F172A] mb-1 flex items-center gap-1">
-                            <Globe className="w-3.5 h-3.5 text-[#2D6BE0]" />
+                          <label htmlFor="create-language-select" className="block text-xs font-black text-[#232824] mb-1 flex items-center gap-1">
+                            <Globe className="w-3.5 h-3.5 text-[#5D7A68]" />
                             <span>{t('auth.languageLabel')}</span>
                           </label>
                           <select
                             id="create-language-select"
                             value={lang}
                             onChange={(e) => setLang(e.target.value as typeof lang)}
-                            className="w-full px-3 py-2 rounded-xl border border-[#DCE5F2] bg-white text-[#2D6BE0] text-xs font-black outline-none cursor-pointer"
+                            className="w-full px-3 py-2 rounded-xl border border-[#CFE0D2] bg-white text-[#465E4F] text-xs font-black outline-none cursor-pointer"
                           >
                             {LANGUAGE_OPTIONS.map((opt) => (
                               <option key={opt.code} value={opt.code}>
@@ -750,15 +750,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                         </div>
 
                         <div>
-                          <label htmlFor="create-currency-select" className="block text-xs font-black text-[#0F172A] mb-1 flex items-center gap-1">
-                            <Coins className="w-3.5 h-3.5 text-[#2D6BE0]" />
+                          <label htmlFor="create-currency-select" className="block text-xs font-black text-[#232824] mb-1 flex items-center gap-1">
+                            <Coins className="w-3.5 h-3.5 text-[#D1835A]" />
                             <span>{t('auth.currencyLabel')}</span>
                           </label>
                           <select
                             id="create-currency-select"
                             value={currency}
                             onChange={(e) => setCurrency(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl border border-[#DCE5F2] bg-white text-[#2D6BE0] text-xs font-black outline-none cursor-pointer"
+                            className="w-full px-3 py-2 rounded-xl border border-[#CFE0D2] bg-white text-[#465E4F] text-xs font-black outline-none cursor-pointer"
                           >
                             {CURRENCY_OPTIONS.map((opt) => (
                               <option key={opt.code} value={opt.code}>
@@ -771,12 +771,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                     </div>
 
                     <div>
-                      <label htmlFor="create-salary-input" className="block text-xs font-black text-[#0F172A] mb-1.5 flex items-center justify-between">
+                      <label htmlFor="create-salary-input" className="block text-xs font-black text-[#232824] mb-1.5 flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
-                          <DollarSign className="w-4 h-4 text-emerald-600" />
+                          <DollarSign className="w-4 h-4 text-[#4B7A58]" />
                           <span>{t('auth.salaryLabel')}</span>
                         </span>
-                        <span className="text-[11px] text-emerald-600 font-bold">{t('auth.budgetBadge')}</span>
+                        <span className="text-[11px] text-[#4B7A58] font-bold">{t('auth.budgetBadge')}</span>
                       </label>
                       <div className="relative">
                         <input
@@ -792,7 +792,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                           }`}
                         />
                         <span
-                          className={`absolute top-1/2 -translate-y-1/2 text-xs font-black text-emerald-600 ${
+                          className={`absolute top-1/2 -translate-y-1/2 text-xs font-black text-[#4B7A58] ${
                             isRTL ? 'left-3.5' : 'right-3.5'
                           }`}
                         >
@@ -801,17 +801,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-[#F4F7FC] border border-slate-200/70">
+                    <div className="p-3 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0]">
                       <div className="grid grid-cols-2 gap-2.5">
                         <div>
-                          <label htmlFor="create-cycle-start-select" className="block text-xs font-bold text-[#0F172A] mb-1">
+                          <label htmlFor="create-cycle-start-select" className="block text-xs font-bold text-[#232824] mb-1">
                             {t('auth.cycleStart')}
                           </label>
                           <select
                             id="create-cycle-start-select"
                             value={cycleStartDay}
                             onChange={(e) => setCycleStartDay(Number(e.target.value) || 25)}
-                            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[#2D6BE0] text-xs sm:text-sm font-black outline-none cursor-pointer"
+                            className="w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-white text-[#465E4F] text-xs sm:text-sm font-black outline-none cursor-pointer"
                           >
                             {Array.from({ length: 28 }, (_, i) => i + 1).map((d) => (
                               <option key={d} value={d}>
@@ -822,10 +822,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                         </div>
 
                         <div>
-                          <label className="block text-xs font-bold text-[#0F172A] mb-1">
+                          <label className="block text-xs font-bold text-[#232824] mb-1">
                             {t('auth.cycleEnd')}
                           </label>
-                          <div className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-emerald-600 text-xs sm:text-sm font-black flex items-center h-[38px] truncate">
+                          <div className="w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-white text-[#4B7A58] text-xs sm:text-sm font-black flex items-center h-[38px] truncate">
                             {cycleStartDay === 1 ? t('auth.endOfMonth') : `${t('auth.dayPrefix')} ${cycleStartDay - 1}`}
                           </div>
                         </div>
@@ -833,7 +833,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                     </div>
 
                     <div>
-                      <label htmlFor="create-household-title" className="block text-xs font-black text-[#0F172A] mb-1.5">
+                      <label htmlFor="create-household-title" className="block text-xs font-black text-[#232824] mb-1.5">
                         {t('auth.householdTitle')}
                       </label>
                       <input
@@ -878,13 +878,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
           )}
 
           {onOpenAdmin && (
-            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span className="text-[#64748B] font-medium">{t('auth.adminEntryLabel')}</span>
+            <div className="mt-5 pt-3 border-t border-[#E5DDD0] flex items-center justify-between text-xs">
+              <span className="text-[#767E76] font-medium">{t('auth.adminEntryLabel')}</span>
               <button
                 type="button"
                 id="auth-open-admin-btn"
                 onClick={onOpenAdmin}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F7FC] hover:bg-[#EAF2FF] border border-slate-200/70 text-[#2D6BE0] font-bold transition cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF7F2] hover:bg-[#E7EFE9] border border-[#E5DDD0] text-[#465E4F] font-bold transition cursor-pointer"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>{t('auth.adminEntryBtn')}</span>

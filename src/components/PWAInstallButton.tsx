@@ -31,8 +31,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'c
 
   if (justInstalled) {
     return (
-      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-black shadow-xs">
-        <Check className="w-3.5 h-3.5 text-emerald-600" />
+      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-[#E7EFE9] border border-[#CFE0D2] text-[#3E5447] text-xs font-black shadow-xs">
+        <Check className="w-3.5 h-3.5 text-[#4B7A58]" />
         <span>تم تثبيت التطبيق بنجاح!</span>
       </div>
     );
@@ -41,74 +41,74 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'c
   const renderGuideModal = (id: string) => (
     <div
       id={id}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/40 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#232824]/40 backdrop-blur-md"
       dir="rtl"
     >
-      <div className="w-full max-w-sm rounded-3xl bg-white/95 border border-white p-5 shadow-[0_24px_60px_-12px_rgba(15,23,42,0.28)] text-right text-[#0F172A]">
-        <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+      <div className="w-full max-w-sm rounded-3xl bg-white/97 border border-[#E5DDD0] p-5 shadow-[0_24px_60px_-12px_rgba(45,52,42,0.26)] text-right text-[#232824]">
+        <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#E5DDD0]">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#4B89F5]" />
-            <h3 className="text-sm font-black text-[#0F172A]">تثبيت التطبيق على جهازك</h3>
+            <Sparkles className="w-4 h-4 text-[#D1835A]" />
+            <h3 className="text-sm font-black text-[#232824]">تثبيت التطبيق على جهازك</h3>
           </div>
           <button
             onClick={() => setShowIOSGuide(false)}
-            className="p-1.5 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition cursor-pointer"
+            className="p-1.5 rounded-full hover:bg-[#EFE9DF] text-[#767E76] hover:text-[#232824] transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="flex items-center gap-3 p-3 rounded-2xl bg-[#F4F7FC] border border-slate-200/70 my-2">
+        <div className="flex items-center gap-3 p-3 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] my-2">
           <AppLogo size="lg" />
           <div>
-            <span className="text-xs font-black text-[#1D4ED8] block">Family Orders</span>
-            <span className="text-[11px] text-[#64748B]">أيقونة الشاشة الرئيسية لجهازك</span>
+            <span className="text-xs font-black text-[#465E4F] block">Family Orders</span>
+            <span className="text-[11px] text-[#767E76]">أيقونة الشاشة الرئيسية لجهازك</span>
           </div>
         </div>
 
         {isIOS ? (
-          <div className="space-y-2.5 text-xs text-[#475569] py-1">
-            <p className="text-[#1D4ED8] font-black text-[13px]">
+          <div className="space-y-2.5 text-xs text-[#565E57] py-1">
+            <p className="text-[#465E4F] font-black text-[13px]">
               لتثبيت التطبيق على آيفون أو آيباد (Safari):
             </p>
-            <div className="flex items-start gap-2.5 p-2.5 rounded-2xl bg-[#F4F7FC] border border-slate-200/70">
-              <div className="p-1.5 rounded-xl bg-white text-[#4B89F5] shrink-0 mt-0.5 shadow-xs">
+            <div className="flex items-start gap-2.5 p-2.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0]">
+              <div className="p-1.5 rounded-xl bg-white text-[#5D7A68] shrink-0 mt-0.5 shadow-xs">
                 <Share className="w-4 h-4" />
               </div>
               <div>
-                <strong className="text-[#0F172A] block font-black">1. اضغط زر المشاركة (Share)</strong>
-                <span className="text-[#64748B]">في شريط أدوات سفاري أسفل الشاشة.</span>
+                <strong className="text-[#232824] block font-black">1. اضغط زر المشاركة (Share)</strong>
+                <span className="text-[#767E76]">في شريط أدوات سفاري أسفل الشاشة.</span>
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5 p-2.5 rounded-2xl bg-[#F4F7FC] border border-slate-200/70">
-              <div className="p-1.5 rounded-xl bg-white text-[#4B89F5] shrink-0 mt-0.5 shadow-xs">
+            <div className="flex items-start gap-2.5 p-2.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0]">
+              <div className="p-1.5 rounded-xl bg-white text-[#D1835A] shrink-0 mt-0.5 shadow-xs">
                 <PlusSquare className="w-4 h-4" />
               </div>
               <div>
-                <strong className="text-[#0F172A] block font-black">2. اختر &quot;إضافة إلى الشاشة الرئيسية&quot;</strong>
-                <span className="text-[#64748B]">(Add to Home Screen) من القائمة.</span>
+                <strong className="text-[#232824] block font-black">2. اختر &quot;إضافة إلى الشاشة الرئيسية&quot;</strong>
+                <span className="text-[#767E76]">(Add to Home Screen) من القائمة.</span>
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5 p-2.5 rounded-2xl bg-[#EAF2FF] border border-[#4B89F5]/25">
-              <div className="p-1.5 rounded-xl bg-white text-[#2D6BE0] shrink-0 mt-0.5 shadow-xs">
+            <div className="flex items-start gap-2.5 p-2.5 rounded-2xl bg-[#E7EFE9] border border-[#CFE0D2]">
+              <div className="p-1.5 rounded-xl bg-white text-[#4B7A58] shrink-0 mt-0.5 shadow-xs">
                 <Check className="w-4 h-4" />
               </div>
               <div>
-                <strong className="text-[#1D4ED8] block font-black">3. اضغط &quot;إضافة&quot; (Add)</strong>
-                <span className="text-[#475569]">سيظهر التطبيق كأيقونة مستقلة على شاشتك الرئيسية!</span>
+                <strong className="text-[#3E5447] block font-black">3. اضغط &quot;إضافة&quot; (Add)</strong>
+                <span className="text-[#565E57]">سيظهر التطبيق كأيقونة مستقلة على شاشتك الرئيسية!</span>
               </div>
             </div>
           </div>
         ) : (
-          <div className="space-y-2 text-xs text-[#475569] py-1">
-            <p className="text-[#1D4ED8] font-black">
+          <div className="space-y-2 text-xs text-[#565E57] py-1">
+            <p className="text-[#465E4F] font-black">
               لتثبيت التطبيق في متصفحك أو جهاز الأندرويد:
             </p>
             <p>1. اضغط على قائمة المتصفح (⋮).</p>
             <p>
-              2. اختر <strong className="text-[#0F172A]">&quot;تثبيت التطبيق&quot; (Install App)</strong> أو <strong>&quot;إضافة إلى الشاشة الرئيسية&quot;</strong>.
+              2. اختر <strong className="text-[#232824]">&quot;تثبيت التطبيق&quot; (Install App)</strong> أو <strong>&quot;إضافة إلى الشاشة الرئيسية&quot;</strong>.
             </p>
           </div>
         )}
@@ -134,10 +134,10 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'c
             <AppLogo size="md" />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="text-xs font-black text-[#0F172A] truncate">تثبيت التطبيق على الجوال</span>
-                <span className="text-[10px] text-[#4B89F5] font-bold">· PWA</span>
+                <span className="text-xs font-black text-[#232824] truncate">تثبيت التطبيق على الجوال</span>
+                <span className="text-[10px] text-[#D1835A] font-bold">· PWA</span>
               </div>
-              <p className="text-[11px] text-[#64748B] mt-0.5 truncate">
+              <p className="text-[11px] text-[#767E76] mt-0.5 truncate">
                 تصفح أسرع وتجربة تطبيق أصلي على شاشتك
               </p>
             </div>
@@ -163,11 +163,11 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'c
       <button
         id="pwa-header-install-btn"
         onClick={handleInstallClick}
-        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#1E293B] font-black text-xs shadow-xs active:scale-95 transition border border-white cursor-pointer ${className}`}
+        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white text-[#232824] font-black text-xs shadow-xs active:scale-95 transition border border-[#E5DDD0] cursor-pointer ${className}`}
         title="تثبيت التطبيق على الجوال"
         aria-label="تثبيت التطبيق"
       >
-        <Download className="w-3.5 h-3.5 text-[#4B89F5]" />
+        <Download className="w-3.5 h-3.5 text-[#5D7A68]" />
         <span className="hidden sm:inline">تثبيت التطبيق</span>
         <span className="sm:hidden">تثبيت</span>
       </button>
