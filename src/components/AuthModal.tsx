@@ -351,24 +351,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
               ))}
             </div>
           </div>
-
-          <div className="relative z-10 flex justify-center mb-3">
-            <div className="relative flex items-center justify-center">
-              <div
-                aria-hidden="true"
-                className="crystal-orb w-20 h-20 sm:w-22 sm:h-22"
-              />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <AppLogo size="md" showGlow={false} className="ring-2 ring-white/55" />
-              </div>
-            </div>
+          <div className="relative z-10 flex justify-center">
+            <AppLogo size="md" showGlow={false} />
           </div>
-          <h2 className="relative z-10 text-xl sm:text-2xl font-black tracking-tight text-[#0F172A]">
-            Family Orders
-          </h2>
-          <p className="relative z-10 text-[11px] sm:text-xs text-[#475569] font-medium mt-1.5 max-w-xs mx-auto leading-relaxed">
-            {t('auth.tagline')}
-          </p>
         </div>
 
         {/* 3 Segmented Pill Switchers */}
