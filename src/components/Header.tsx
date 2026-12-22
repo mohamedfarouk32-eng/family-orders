@@ -89,24 +89,19 @@ export const Header: React.FC<HeaderProps> = ({
               id="header-user-profile-btn"
               type="button"
               onClick={onOpenSettings}
-              className="flex items-center gap-1.5 sm:gap-2 bg-white/95 hover:bg-white px-2.5 sm:px-3 py-1.5 rounded-full border border-[#E5DDD0] shadow-[0_4px_14px_-4px_rgba(45,52,42,0.10)] text-xs transition text-[#232824] cursor-pointer min-h-[36px]"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-white hover:bg-[#FAF7F2] border-2 border-[#E5DDD0] shadow-[0_4px_14px_-4px_rgba(45,52,42,0.12)] flex items-center justify-center transition cursor-pointer shrink-0"
               title={t('header.accountSettings')}
+              aria-label={t('header.accountSettings')}
             >
               {currentUser.avatar ? (
                 <img
                   src={currentUser.avatar}
                   alt={currentUser.name}
-                  className="w-6 h-6 sm:w-7 sm:h-7 rounded-full object-cover shrink-0 border border-[#E5DDD0]"
+                  className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="text-sm sm:text-base">{getRoleEmoji(currentUser.role)}</span>
+                <span className="text-base sm:text-lg">{getRoleEmoji(currentUser.role)}</span>
               )}
-              <span className="font-bold text-xs text-[#232824] max-w-[90px] sm:max-w-[130px] truncate">
-                {currentUser.name}
-              </span>
-              <span className="text-[10px] text-[#767E76] font-medium hidden xs:inline">
-                {roleLabel(currentUser.role)}
-              </span>
             </button>
           </div>
         </div>
