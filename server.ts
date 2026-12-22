@@ -500,8 +500,8 @@ async function sendBackgroundPush(
   const notificationPayload = JSON.stringify({
     title: payload.title,
     body: payload.body,
-    icon: payload.icon || '/pwa-192x192.png',
-    badge: payload.badge || '/pwa-192x192.png',
+    icon: payload.icon || '/app-icon-192.png',
+    badge: payload.badge || '/app-icon-192.png',
     tag: payload.tag || 'bayt-' + Date.now(),
     data: payload.data || { url: '/' },
   });
@@ -679,8 +679,8 @@ async function startServer() {
         JSON.stringify({
           title: title || "🔔 إشعار تجريبي من تطبيق Family Order's",
           body: body || 'إشعارات الجوال بالخلفية تعمل بنجاح تام حتى والتطبيق مغلق!',
-          icon: '/pwa-192x192.png',
-          badge: '/pwa-192x192.png',
+          icon: '/app-icon-192.png',
+          badge: '/app-icon-192.png',
           tag: 'test-push-' + Date.now(),
           data: { url: '/' },
         }),
@@ -2088,8 +2088,8 @@ async function startServer() {
       {
         title: pushTitle,
         body: pushBody,
-        icon: '/pwa-192x192.png',
-        badge: '/pwa-192x192.png',
+        icon: '/app-icon-192.png',
+        badge: '/app-icon-192.png',
         tag: 'req-' + newRequest.id,
         data: {
           url: '/',
@@ -2154,8 +2154,8 @@ async function startServer() {
       {
         title: `✅ تم شراء طلب للبيت!`,
         body: `${purchaserName} قام بشراء: ${reqItem.title}${priceText}`,
-        icon: '/pwa-192x192.png',
-        badge: '/pwa-192x192.png',
+        icon: '/app-icon-192.png',
+        badge: '/app-icon-192.png',
         tag: 'purchased-' + reqItem.id,
         data: {
           url: '/',

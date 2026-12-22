@@ -18,6 +18,9 @@ export default defineConfig(() => {
           'apple-touch-icon.png',
           'icon.svg',
           'app-logo.png',
+          'app-icon-192.png',
+          'app-icon-512.png',
+          'app-icon-maskable-512.png',
           'push-sw.js',
           'sw.js',
         ],
@@ -35,19 +38,19 @@ export default defineConfig(() => {
           scope: '/',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/app-icon-192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/app-icon-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: '/app-icon-maskable-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

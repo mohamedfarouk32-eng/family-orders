@@ -175,8 +175,8 @@ export function sendPushNotification(title: string, options?: NotificationOption
   if (Notification.permission !== 'granted') return;
 
   const fullOptions: NotificationOptions & { renotify?: boolean; vibrate?: number[] } = {
-    icon: '/pwa-192x192.png',
-    badge: '/pwa-192x192.png',
+    icon: '/app-icon-192.png',
+    badge: '/app-icon-192.png',
     lang: 'ar',
     dir: 'rtl',
     renotify: true,

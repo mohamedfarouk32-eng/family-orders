@@ -14,8 +14,8 @@ self.addEventListener('push', (event) => {
   let data = {
     title: "Family Orders 🛒",
     body: 'وصلك تحديث جديد من شريكك!',
-    icon: '/pwa-192x192.png',
-    badge: '/pwa-192x192.png',
+    icon: '/app-icon-192.png',
+    badge: '/app-icon-192.png',
     data: { url: '/' },
   };
 
@@ -30,8 +30,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || "Family Orders 🛒";
   const options = {
     body: data.body || 'تنبيه جديد لقائمة مشتريات البيت',
-    icon: data.icon || '/pwa-192x192.png',
-    badge: data.badge || '/pwa-192x192.png',
+    icon: data.icon || '/app-icon-192.png',
+    badge: data.badge || '/app-icon-192.png',
     vibrate: [300, 100, 300, 100, 300],
     tag: data.tag || 'household-push-' + (data.data?.requestId || Date.now()),
     renotify: true,

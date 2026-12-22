@@ -1,11 +1,14 @@
 // Household PWA Service Worker with Push Support
 importScripts('/push-sw.js');
 
-const CACHE_NAME = 'bayt-app-cache-v4';
+const CACHE_NAME = 'bayt-app-cache-v5';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
   '/app-logo.png',
+  '/app-icon-192.png',
+  '/app-icon-512.png',
+  '/app-icon-maskable-512.png',
   '/favicon.png',
   '/favicon.ico',
   '/icon.svg',
