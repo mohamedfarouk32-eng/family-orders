@@ -375,20 +375,19 @@ export default function App() {
         )}
       </main>
 
-      {/* Warm White Floating Pill Dock + Copper Circular Add FAB */}
+      {/* Warm White Floating Pill Dock with Center Add Button */}
       <nav
         id="bottom-navigation-bar"
         className="fixed bottom-3 sm:bottom-5 left-0 right-0 z-40 px-2 sm:px-6 pb-[env(safe-area-inset-bottom,0px)] pointer-events-none"
       >
-        <div className="max-w-lg sm:max-w-2xl mx-auto flex items-center justify-center gap-2 sm:gap-3 pointer-events-auto">
-          {/* Warm White Pill Dock */}
-          <div className="floating-nav-dock flex-1 flex items-center justify-between gap-0.5 sm:gap-1 rounded-full p-1 sm:p-1.5 min-w-0">
-            {/* Tab 1: الرئيسية */}
+        <div className="max-w-lg sm:max-w-2xl mx-auto flex items-center justify-center pointer-events-auto">
+          <div className="floating-nav-dock w-full flex items-center justify-between gap-0.5 sm:gap-1 rounded-full p-1 sm:p-1.5 shadow-[0_12px_32px_rgba(45,52,42,0.16)] bg-white/95 backdrop-blur-xl border border-[#E5DDD0]">
+            {/* 1. الرئيسية */}
             <button
               id="bottom-nav-home"
               type="button"
               onClick={() => setActiveTab('pending')}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
                 !isSettingsOpen && activeTab === 'pending'
                   ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
                   : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
@@ -399,28 +398,22 @@ export default function App() {
               <div className="relative flex items-center justify-center">
                 <Home className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${!isSettingsOpen && activeTab === 'pending' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
                 {pendingCount > 0 && (
-                  <span
-                    className={`absolute -top-2 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-black flex items-center justify-center tabular-nums shadow-xs ${
-                      !isSettingsOpen && activeTab === 'pending'
-                        ? 'bg-[#D1835A] text-white'
-                        : 'bg-[#D1835A] text-white'
-                    }`}
-                  >
+                  <span className="absolute -top-2 -right-2 min-w-[14px] h-[14px] px-0.5 rounded-full text-[9px] font-black bg-[#D1835A] text-white flex items-center justify-center tabular-nums">
                     {pendingCount}
                   </span>
                 )}
               </div>
-              <span className={`text-[9.5px] sm:text-[11px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'pending' ? 'font-black' : 'font-bold'}`}>
+              <span className={`text-[9px] sm:text-[10.5px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'pending' ? 'font-black' : 'font-bold'}`}>
                 {t('nav.home')}
               </span>
             </button>
 
-            {/* Tab 2: المصروفات */}
+            {/* 2. المصروفات */}
             <button
               id="bottom-nav-purchased"
               type="button"
               onClick={() => setActiveTab('purchased')}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
                 !isSettingsOpen && activeTab === 'purchased'
                   ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
                   : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
@@ -431,22 +424,36 @@ export default function App() {
               <div className="relative flex items-center justify-center">
                 <ShoppingBag className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${!isSettingsOpen && activeTab === 'purchased' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
                 {purchasedCount > 0 && (
-                  <span className="absolute -top-2 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-black flex items-center justify-center tabular-nums bg-[#5D7A68] text-white shadow-xs">
+                  <span className="absolute -top-2 -right-2 min-w-[14px] h-[14px] px-0.5 rounded-full text-[9px] font-black bg-[#5D7A68] text-white flex items-center justify-center tabular-nums">
                     {purchasedCount}
                   </span>
                 )}
               </div>
-              <span className={`text-[9.5px] sm:text-[11px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'purchased' ? 'font-black' : 'font-bold'}`}>
+              <span className={`text-[9px] sm:text-[10.5px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'purchased' ? 'font-black' : 'font-bold'}`}>
                 {t('nav.expenses')}
               </span>
             </button>
 
-            {/* Tab 3: التقارير */}
+            {/* 3. زر الإضافة (+) في منتصف القائمة السفلية */}
+            <div className="flex-1 flex items-center justify-center">
+              <button
+                id="bottom-nav-add-btn"
+                type="button"
+                onClick={() => setIsAddModalOpen(true)}
+                className="w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-gradient-to-tr from-[#D1835A] to-[#B96D46] text-white flex items-center justify-center shadow-[0_6px_20px_rgba(209,131,90,0.40)] hover:scale-105 active:scale-95 transition-transform cursor-pointer border-2 border-white"
+                title={t('nav.addRequest')}
+                aria-label={t('nav.addRequest')}
+              >
+                <Plus className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.8px]" />
+              </button>
+            </div>
+
+            {/* 4. التقارير */}
             <button
               id="bottom-nav-reports"
               type="button"
               onClick={() => setActiveTab('reports')}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
                 !isSettingsOpen && activeTab === 'reports'
                   ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
                   : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
@@ -455,18 +462,18 @@ export default function App() {
               aria-label={t('nav.reports')}
             >
               <BarChart3 className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${!isSettingsOpen && activeTab === 'reports' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
-              <span className={`text-[9.5px] sm:text-[11px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'reports' ? 'font-black' : 'font-bold'}`}>
+              <span className={`text-[9px] sm:text-[10.5px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'reports' ? 'font-black' : 'font-bold'}`}>
                 {t('nav.reports')}
               </span>
             </button>
 
-            {/* Tab 4: الادخار والاستثمار (للزوج فقط، وللزوجة عند التفعيل) */}
+            {/* 5. الادخار (إن وجد) */}
             {canSeeSavings && (
               <button
                 id="bottom-nav-savings"
                 type="button"
                 onClick={() => setActiveTab('savings')}
-                className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+                className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
                   !isSettingsOpen && activeTab === 'savings'
                     ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
                     : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
@@ -478,22 +485,20 @@ export default function App() {
                   size="sm"
                   variant="lucide"
                   alt={t('nav.savingsFull')}
-                  className={
-                    !isSettingsOpen && activeTab === 'savings' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'
-                  }
+                  className={!isSettingsOpen && activeTab === 'savings' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}
                 />
-                <span className={`text-[9.5px] sm:text-[11px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'savings' ? 'font-black' : 'font-bold'}`}>
+                <span className={`text-[9px] sm:text-[10.5px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'savings' ? 'font-black' : 'font-bold'}`}>
                   {t('nav.savings')}
                 </span>
               </button>
             )}
 
-            {/* Tab 5: حسابي (يفتح نافذة الحساب والإعدادات) */}
+            {/* 6. حسابي */}
             <button
               id="bottom-nav-account"
               type="button"
               onClick={() => setIsSettingsOpen(true)}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-3 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
                 isSettingsOpen
                   ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
                   : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
@@ -502,23 +507,11 @@ export default function App() {
               aria-label={t('nav.account')}
             >
               <User className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${isSettingsOpen ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
-              <span className={`text-[9.5px] sm:text-[11px] whitespace-nowrap leading-none ${isSettingsOpen ? 'font-black' : 'font-bold'}`}>
+              <span className={`text-[9px] sm:text-[10.5px] whitespace-nowrap leading-none ${isSettingsOpen ? 'font-black' : 'font-bold'}`}>
                 {t('nav.account')}
               </span>
             </button>
           </div>
-
-          {/* Detached Circular Copper Floating Action Button (+) */}
-          <button
-            id="bottom-nav-add-btn"
-            type="button"
-            onClick={() => setIsAddModalOpen(true)}
-            className="floating-nav-fab w-12 h-12 sm:w-14 sm:h-14 rounded-full text-white flex items-center justify-center shrink-0 cursor-pointer"
-            title={t('nav.addRequest')}
-            aria-label={t('nav.addRequest')}
-          >
-            <Plus className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.6px]" />
-          </button>
         </div>
       </nav>
 
@@ -550,6 +543,7 @@ export default function App() {
           localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(updated));
         }}
         onLeaveHousehold={handleLeaveHousehold}
+        onOpenAdmin={() => setIsAdminView(true)}
         onClose={() => setIsSettingsOpen(false)}
       />
     </div>

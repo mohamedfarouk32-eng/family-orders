@@ -15,6 +15,7 @@ export interface UserProfile {
   name: string;
   email: string;
   role: SpouseRole;
+  avatar?: string;
 }
 
 export interface HouseholdMember {
@@ -26,6 +27,7 @@ export interface HouseholdMember {
   joinedAt: string;
   lastActive: string;
   status?: 'active' | 'suspended';
+  avatar?: string;
 }
 
 export interface AdminUserView {

@@ -20,6 +20,7 @@ import {
   DollarSign,
   Lock,
   Globe,
+  ShieldCheck,
 } from 'lucide-react';
 import { useI18n } from '../i18n/LanguageContext';
 import { AppLanguage, LANGUAGE_OPTIONS, CURRENCY_OPTIONS } from '../i18n/config';
@@ -44,12 +45,14 @@ interface HouseholdSettingsModalProps {
     title?: string;
     memberId?: string;
     memberName?: string;
+    memberAvatar?: string;
     monthlySalary?: number;
     salaryCycleStartDay?: number;
     shareSalaryWithHousehold?: boolean;
   }) => Promise<boolean>;
   onUpdateUser?: (updatedUser: UserProfile) => void;
   onLeaveHousehold: () => void;
+  onOpenAdmin?: () => void;
   onClose: () => void;
 }
 
@@ -60,6 +63,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
   onUpdateSettings,
   onUpdateUser,
   onLeaveHousehold,
+  onOpenAdmin,
   onClose,
 }) => {
   const { lang, setLang, dir, isRTL, t, roleLabel } = useI18n();
@@ -536,8 +540,57 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
               <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#465E4F] to-[#6E8D79] text-white flex items-center justify-center text-xl shadow-[0_6px_16px_rgba(70,94,79,0.26)] shrink-0">
-                      {getRoleEmoji(currentUser.role)}
+                    <div className="relative group shrink-0">
+                      <div className="w-12 h-12 rounded-full overflow-hidden bg-gradient-to-tr from-[#465E4F] to-[#6E8D79] text-white flex items-center justify-center text-xl shadow-[0_6px_16px_rgba(70,94,79,0.26)]">
+                        {currentUser.avatar ? (
+                          <img src={currentUser.avatar} alt={currentUser.name} className="w-full h-full object-cover" />
+                        ) : (
+                          getRoleEmoji(currentUser.role)
+                        )}
+                      </div>
+                      <label
+                        htmlFor="avatar-upload-input"
+                        className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#D1835A] text-white flex items-center justify-center text-[10px] shadow-md cursor-pointer hover:scale-110 transition-transform z-10"
+                        title="تغيير الصورة الشخصية"
+                      >
+                        📷
+                      </label>
+                      <input
+                        id="avatar-upload-input"
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          if (file.size > 3 * 1024 * 1024) {
+                            setNotificationMsg({ type: 'error', text: 'حجم الصورة كبير جداً (الحد الأقصى 3 ميجابايت)' });
+                            return;
+                          }
+                          const reader = new FileReader();
+                          reader.onload = async (event) => {
+                            const base64 = event.target?.result as string;
+                            if (base64) {
+                              const updatedUser: UserProfile = {
+                                ...currentUser,
+                                avatar: base64,
+                              };
+                              if (onUpdateUser) {
+                                onUpdateUser(updatedUser);
+                              }
+                              if (household) {
+                                await onUpdateSettings({
+                                  memberId: currentUser.id,
+                                  memberAvatar: base64,
+                                });
+                              }
+                              setNotificationMsg({ type: 'success', text: 'تم تحديث الصورة الشخصية بنجاح! 📸' });
+                              setTimeout(() => setNotificationMsg(null), 3000);
+                            }
+                          };
+                          reader.readAsDataURL(file);
+                        }}
+                      />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -837,7 +890,11 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                           className="p-2.5 rounded-xl bg-white border border-[#E5DDD0] flex items-center justify-between text-xs"
                         >
                           <div className="flex items-center gap-2.5">
-                            <span className="text-lg">{getRoleEmoji(member.role)}</span>
+                            {member.avatar ? (
+                              <img src={member.avatar} alt={member.name} className="w-8 h-8 rounded-full object-cover shrink-0 border border-[#E5DDD0]" />
+                            ) : (
+                              <span className="text-lg">{getRoleEmoji(member.role)}</span>
+                            )}
                             <div>
                               <span className="font-bold text-[#232824]">{member.name}</span>
                               <span className="text-[10.5px] text-[#767E76] block">{getRoleTitle(member.role)}</span>
@@ -856,6 +913,22 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                     </p>
                   )}
                 </div>
+              )}
+
+               {/* Admin Panel button */}
+              {onOpenAdmin && (
+                <button
+                  type="button"
+                  id="settings-admin-panel-btn"
+                  onClick={() => {
+                    onClose();
+                    onOpenAdmin();
+                  }}
+                  className="w-full py-2.5 rounded-full border border-[#D1835A]/40 bg-[#FAF7F2] hover:bg-[#F6F2EB] text-[#D1835A] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>{t('header.adminPanel')}</span>
+                </button>
               )}
 
               {/* 6. تسجيل الخروج */}

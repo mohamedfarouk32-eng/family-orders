@@ -111,6 +111,7 @@ interface HouseholdMember {
   joinedAt: string;
   lastActive: string;
   status?: 'active' | 'suspended';
+  avatar?: string;
 }
 
 interface PushSubscriptionRecord {
@@ -2212,7 +2213,7 @@ async function startServer() {
     const data = households.get(code);
     if (!data) return res.status(404).json({ error: 'البيت غير موجود' });
 
-    const { currency, language, title, memberId, memberName, monthlySalary, fixedExpenses, salaryCycleStartDay, shareSalaryWithHousehold } = req.body;
+    const { currency, language, title, memberId, memberName, memberAvatar, monthlySalary, fixedExpenses, salaryCycleStartDay, shareSalaryWithHousehold } = req.body;
     if (currency) data.currency = currency;
     if (language && ['ar', 'en', 'fr', 'tr'].includes(language)) {
       data.language = language;
@@ -2249,10 +2250,15 @@ async function startServer() {
         return copy;
       });
     }
-    if (memberId && memberName && typeof memberName === 'string') {
+    if (memberId) {
       const member = data.members.find((m) => m.id === memberId);
       if (member) {
-        member.name = memberName.trim();
+        if (memberName && typeof memberName === 'string') {
+          member.name = memberName.trim();
+        }
+        if (typeof memberAvatar === 'string') {
+          member.avatar = memberAvatar;
+        }
       }
     }
 
