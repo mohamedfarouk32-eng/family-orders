@@ -2,7 +2,6 @@ import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
-import { testFirestoreConnection } from './lib/firebase';
 import { LanguageProvider } from './i18n/LanguageContext';
 
 const originalFetch = window.fetch.bind(window);
@@ -35,8 +34,6 @@ window.fetch = (input: RequestInfo | URL, init: RequestInit = {}) => {
 
   return originalFetch(input, { ...init, headers });
 };
-
-testFirestoreConnection();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
