@@ -103,6 +103,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
   const [selectedMonth, setSelectedMonth] = useState<string>('current');
   const [chartView, setChartView] = useState<'pie' | 'bar'>('pie');
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [copiedSummary, setCopiedSummary] = useState(false);
 
   const activeFixedExpenses = Array.isArray(fixedExpenses) ? fixedExpenses : [];
@@ -338,33 +339,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
     }
   };
 
-  const CustomPieTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
-      const data = payload[0];
-      const percent = totalExpensesMonth > 0 ? ((data.value / totalExpensesMonth) * 100).toFixed(1) : 0;
-      return (
-        <div className="bg-white/98 backdrop-blur-xl border border-[#E5DDD0] p-3 rounded-2xl shadow-lg text-right text-xs">
-          <div className="flex items-center gap-2 mb-1">
-            <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: data.payload.color }} />
-            <span className="font-black text-[#232824]">{data.name}</span>
-          </div>
-          <p className="font-mono text-sm font-black text-[#465E4F] tabular-nums">
-            {Number(data.value).toLocaleString('ar-SA')} {currency}
-          </p>
-          <p className="text-[10px] text-[#767E76] mt-0.5 tabular-nums">
-            يمثل {percent}% من إجمالي مصروفات هذه الدورة
-          </p>
-        </div>
-      );
-    }
-    return null;
-  };
 
   const CustomBarTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0]?.payload;
       return (
-        <div className="bg-white/98 backdrop-blur-xl border border-[#E5DDD0] p-3 rounded-2xl shadow-lg text-right text-xs space-y-1">
+        <div className="bg-white border border-[#E5DDD0] p-3 rounded-2xl shadow-lg text-right text-xs space-y-1">
           <span className="font-black text-[#232824] block pb-1 border-b border-[#EFE9DF]">{label}</span>
           <div className="flex justify-between gap-3 text-[#465E4F]">
             <span>مشتريات البيت:</span>
@@ -414,7 +394,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
             <Calendar className="w-3.5 h-3.5 text-[#565E57] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <select
               value={selectedMonth}
-              onChange={(e) => setSelectedMonth(e.target.value)}
+              onChange={(e) => {
+                setSelectedMonth(e.target.value);
+                setSelectedCategory(null);
+              }}
               className="bg-white border border-[#E5DDD0] text-[#232824] text-xs font-bold rounded-full py-2 pr-9 pl-8 appearance-none cursor-pointer outline-none shadow-[0_6px_16px_-6px_rgba(45,52,42,0.10)] max-w-[230px]"
             >
               <option value="current">
@@ -583,76 +566,139 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               {t('reports.noData')}
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-              <div className="lg:col-span-7 h-72 sm:h-80 w-full relative">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={pieChartData}
-                      dataKey="value"
-                      nameKey="name"
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={62}
-                      outerRadius={105}
-                      paddingAngle={3}
-                      stroke="#FFFFFF"
-                      strokeWidth={3}
-                      isAnimationActive={true}
-                    >
-                      {pieChartData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip content={<CustomPieTooltip />} />
-                  </PieChart>
-                </ResponsiveContainer>
+            (() => {
+              const activeSlice = selectedCategory
+                ? pieChartData.find((c) => c.name === selectedCategory) || null
+                : null;
+              const activePercent =
+                activeSlice && totalExpensesMonth > 0
+                  ? ((activeSlice.value / totalExpensesMonth) * 100).toFixed(1)
+                  : null;
 
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
-                  <span className="text-[10px] text-[#767E76] font-bold block">
-                    {savingsBreakdown.total > 0 ? t('reports.totalDeducted') : t('reports.totalExpenses')}
-                  </span>
-                  <span className="text-base sm:text-lg font-black font-mono text-[#232824] block tabular-nums">
-                    {totalExpensesMonth.toLocaleString(locale, { maximumFractionDigits: 0 })}
-                  </span>
-                  <span className="text-[10px] text-[#5D7A68] font-bold block">{currency}</span>
+              return (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                  <div className="lg:col-span-7 h-72 sm:h-80 w-full relative select-none [&_svg]:outline-none [&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none [&_path]:outline-none [&_g]:outline-none">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={pieChartData}
+                          dataKey="value"
+                          nameKey="name"
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={68}
+                          outerRadius={106}
+                          paddingAngle={3}
+                          stroke="#FFFFFF"
+                          strokeWidth={3}
+                          isAnimationActive={true}
+                          onClick={(entry: any) => {
+                            if (!entry?.name) return;
+                            setSelectedCategory((prev) => (prev === entry.name ? null : entry.name));
+                          }}
+                          className="cursor-pointer outline-none"
+                        >
+                          {pieChartData.map((entry, index) => {
+                            const isSelected = activeSlice?.name === entry.name;
+                            const isDimmed = activeSlice !== null && !isSelected;
+                            return (
+                              <Cell
+                                key={`cell-${index}`}
+                                fill={entry.color}
+                                fillOpacity={isDimmed ? 0.35 : 1}
+                                stroke={isSelected ? '#232824' : '#FFFFFF'}
+                                strokeWidth={isSelected ? 2.5 : 3}
+                                style={{ outline: 'none', transition: 'fill-opacity 0.2s ease' }}
+                              />
+                            );
+                          })}
+                        </Pie>
+                      </PieChart>
+                    </ResponsiveContainer>
+
+                    {/* Clean center summary — switches seamlessly to selected category */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (activeSlice) setSelectedCategory(null);
+                      }}
+                      className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[124px] text-center flex flex-col items-center justify-center rounded-full px-2 py-1 focus:outline-none ${
+                        activeSlice ? 'cursor-pointer' : 'pointer-events-none'
+                      }`}
+                    >
+                      {activeSlice ? (
+                        <>
+                          <span
+                            className="w-2.5 h-2.5 rounded-full mb-1 shrink-0"
+                            style={{ backgroundColor: activeSlice.color }}
+                          />
+                          <span className="text-[11px] text-[#565E57] font-bold leading-tight max-w-[114px] truncate">
+                            {categoryLabel(activeSlice.name)}
+                          </span>
+                          <span className="text-base sm:text-lg font-black font-mono text-[#232824] leading-tight mt-0.5 tabular-nums">
+                            {activeSlice.value.toLocaleString(locale, { maximumFractionDigits: 1 })}
+                          </span>
+                          <span className="text-[10px] text-[#5D7A68] font-bold leading-tight tabular-nums">
+                            {currency} · {activePercent}%
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="text-[10px] text-[#767E76] font-bold block leading-tight">
+                            {savingsBreakdown.total > 0 ? t('reports.totalDeducted') : t('reports.totalExpenses')}
+                          </span>
+                          <span className="text-base sm:text-lg font-black font-mono text-[#232824] block mt-0.5 tabular-nums">
+                            {totalExpensesMonth.toLocaleString(locale, { maximumFractionDigits: 0 })}
+                          </span>
+                          <span className="text-[10px] text-[#5D7A68] font-bold block">{currency}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="lg:col-span-5 space-y-2 max-h-72 overflow-y-auto pr-1">
+                    {pieChartData.map((cat) => {
+                      const percent = totalExpensesMonth > 0 ? ((cat.value / totalExpensesMonth) * 100).toFixed(1) : 0;
+                      const isSelected = activeSlice?.name === cat.name;
+                      return (
+                        <button
+                          key={cat.name}
+                          type="button"
+                          onClick={() => setSelectedCategory((prev) => (prev === cat.name ? null : cat.name))}
+                          className={`w-full p-3 rounded-2xl border flex items-center justify-between text-xs transition cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#E7EFE9] border-[#5D7A68] shadow-[0_4px_12px_-4px_rgba(70,94,79,0.20)]'
+                              : 'bg-[#FAF7F2] border-[#EFE9DF] hover:bg-[#F3EDE3]'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
+                            <span className="font-bold text-[#232824] truncate">{categoryLabel(cat.name)}</span>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0 tabular-nums">
+                            <span className="font-mono font-bold text-[#232824]">
+                              {cat.value.toLocaleString(locale)} {currency}
+                            </span>
+                            <span className={`text-[11px] font-bold ${isSelected ? 'text-[#465E4F]' : 'text-[#767E76]'}`}>
+                              · {percent}%
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-
-              <div className="lg:col-span-5 space-y-2 max-h-72 overflow-y-auto pr-1">
-                {pieChartData.map((cat) => {
-                  const percent = totalExpensesMonth > 0 ? ((cat.value / totalExpensesMonth) * 100).toFixed(1) : 0;
-                  return (
-                    <div
-                      key={cat.name}
-                      className="p-3 rounded-2xl bg-[#FAF7F2] border border-[#EFE9DF] flex items-center justify-between text-xs"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
-                        <span className="font-bold text-[#232824] truncate">{categoryLabel(cat.name)}</span>
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0 tabular-nums">
-                        <span className="font-mono font-bold text-[#232824]">
-                          {cat.value.toLocaleString(locale)} {currency}
-                        </span>
-                        <span className="text-[11px] font-bold text-[#767E76]">
-                          · {percent}%
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+              );
+            })()
           )
         ) : (
-          <div className="h-72 sm:h-80 w-full pt-2">
+          <div className="h-72 sm:h-80 w-full pt-2 [&_svg]:outline-none [&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthlyBarData} margin={{ top: 10, right: 10, left: 0, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(93,122,104,0.16)" vertical={false} />
                 <XAxis dataKey="month" stroke="#767E76" fontSize={11} tickLine={false} axisLine={false} />
                 <YAxis stroke="#767E76" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(val) => `${val}`} />
-                <Tooltip content={<CustomBarTooltip />} />
+                <Tooltip content={<CustomBarTooltip />} wrapperStyle={{ zIndex: 40, outline: 'none' }} />
                 <Bar dataKey="purchases" name={t('reports.purchases')} fill="#5D7A68" radius={[4, 4, 0, 0]} stackId="a" />
                 <Bar dataKey="fixed" name={t('reports.fixed')} fill="#A3B9AA" radius={[4, 4, 0, 0]} stackId="a" />
                 {canSeeSavings && (
