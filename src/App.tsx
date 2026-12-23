@@ -17,6 +17,7 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { ToastNotification } from './components/ToastNotification';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { SavingsIcon } from './components/SavingsIcon';
+import AmbientBackground from './components/AmbientBackground';
 import {
   Home,
   ShoppingBag,
@@ -262,12 +263,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen text-[#232824] flex flex-col relative selection:bg-[#5D7A68]/20 selection:text-[#3E5447]" dir={dir}>
-      {/* Ambient Floating Sage & Copper Aura Layer */}
-      <div className="ambient-aura-layer" aria-hidden="true">
-        <div className="ambient-aura ambient-aura-1" />
-        <div className="ambient-aura ambient-aura-2" />
-        <div className="ambient-aura ambient-aura-3" />
-      </div>
+      <AmbientBackground />
 
       {/* Real-time floating toast notifications */}
       <ToastNotification toasts={toasts} onDismiss={dismissToast} />
