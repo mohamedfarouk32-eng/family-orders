@@ -198,20 +198,33 @@ if (!fs.existsSync(DATA_DIR)) {
 
 // Initialize Firestore Database connection
 let firestoreDb: Firestore | null = null;
+let firestoreDatabaseId: string | null = null;
 try {
   if (fs.existsSync(FIREBASE_CONFIG_FILE)) {
     const rawFb = fs.readFileSync(FIREBASE_CONFIG_FILE, 'utf-8');
     const fbConfig = JSON.parse(rawFb);
     const fbApp = getApps().length === 0 ? initializeApp(fbConfig) : getApps()[0];
+    firestoreDatabaseId = fbConfig.firestoreDatabaseId || '(default)';
     firestoreDb = fbConfig.firestoreDatabaseId
       ? getFirestore(fbApp, fbConfig.firestoreDatabaseId)
       : getFirestore(fbApp);
-    console.log(`🔥 [Firestore] Successfully connected to database: ${fbConfig.firestoreDatabaseId} (Project: ${fbConfig.projectId})`);
+    console.log(`🔥 [Firestore] Successfully connected to database: ${firestoreDatabaseId} (Project: ${fbConfig.projectId})`);
   } else {
     console.warn('⚠️ [Firestore] firebase-applet-config.json not found, using local disk storage.');
   }
 } catch (fbErr) {
   console.error('⚠️ [Firestore] Error initializing Firebase Firestore:', fbErr);
+}
+
+// Helper so startup Firestore calls never block server.listen() forever
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  let timer: NodeJS.Timeout;
+  return Promise.race([
+    promise.finally(() => clearTimeout(timer)),
+    new Promise<T>((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms);
+    }),
+  ]);
 }
 
 // Initialize VAPID Keys for Web Push Notifications (Even when closed on mobile)
@@ -250,7 +263,8 @@ async function saveHouseholdToFirestore(code: string, data: HouseholdData) {
   try {
     const cleanCode = code.toUpperCase();
     const docRef = doc(firestoreDb, 'households', cleanCode);
-    await setDoc(docRef, JSON.parse(JSON.stringify(data)), { merge: true });
+    const payload = JSON.parse(JSON.stringify(data));
+    await withTimeout(setDoc(docRef, payload, { merge: true }), 10000, `Firestore setDoc(${cleanCode})`);
   } catch (err) {
     console.error(`⚠️ [Firestore] Error saving household ${code} to cloud:`, err);
   }
@@ -399,19 +413,27 @@ async function loadPersistedData() {
   if (firestoreDb) {
     try {
       console.log('☁️ [Firestore] Loading households from Cloud Firestore...');
-      const snapshot = await getDocs(collection(firestoreDb, 'households'));
+      const snapshot = await withTimeout(
+        getDocs(collection(firestoreDb, 'households')),
+        10000,
+        'Firestore getDocs(households)'
+      );
+      const firestoreCodes = new Set<string>();
       let firestoreCount = 0;
       snapshot.forEach((d) => {
         const data = d.data() as HouseholdData;
         const code = d.id.toUpperCase();
+        firestoreCodes.add(code);
         households.set(code, data);
         firestoreCount++;
       });
       console.log(`☁️ [Firestore] Successfully loaded ${firestoreCount} households from Cloud Firestore!`);
 
-      // If local cache had any households not yet in Firestore, sync them up to Firestore
+      // Only push local-only households that are not yet present in Firestore
       for (const [code, data] of households.entries()) {
-        await saveHouseholdToFirestore(code, data);
+        if (!firestoreCodes.has(code)) {
+          await saveHouseholdToFirestore(code, data);
+        }
       }
     } catch (err) {
       console.error('⚠️ [Firestore] Error fetching from Cloud Firestore:', err);
@@ -591,7 +613,7 @@ async function startServer() {
     res.json({
       status: 'ok',
       database: firestoreDb ? 'connected_firestore' : 'local_cache',
-      firestoreDatabaseId: firestoreDb ? 'ai-studio-f866c82d-ef06-40f8-9958-051e806eb423' : null,
+      firestoreDatabaseId: firestoreDb ? firestoreDatabaseId : null,
       householdsCount: households.size,
       time: new Date().toISOString(),
     });
@@ -2778,4 +2800,7 @@ async function startServer() {
   });
 }
 
-startServer();
+startServer().catch((err) => {
+  console.error('Fatal server startup error:', err);
+  process.exit(1);
+});

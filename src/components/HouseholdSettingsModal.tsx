@@ -34,6 +34,7 @@ import {
   requestBrowserNotificationPermission,
 } from '../utils/soundAndNotification';
 import { usePushNotifications } from '../hooks/usePushNotifications';
+import { AvatarCropModal } from './AvatarCropModal';
 
 interface HouseholdSettingsModalProps {
   isOpen: boolean;
@@ -92,6 +93,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
   const [isEditingName, setIsEditingName] = useState(false);
   const [savingUser, setSavingUser] = useState(false);
   const [userSavedMsg, setUserSavedMsg] = useState<string | null>(null);
+  const [cropSource, setCropSource] = useState<string | null>(null);
 
   // Browser Permission status
   const [browserPerm, setBrowserPerm] = useState<string>('default');
@@ -560,33 +562,27 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                         type="file"
                         accept="image/*"
                         className="hidden"
-                        onChange={async (e) => {
+                        onChange={(e) => {
                           const file = e.target.files?.[0];
+                          e.target.value = '';
                           if (!file) return;
-                          if (file.size > 3 * 1024 * 1024) {
-                            setNotificationMsg({ type: 'error', text: 'حجم الصورة كبير جداً (الحد الأقصى 3 ميجابايت)' });
+                          if (!file.type.startsWith('image/')) {
+                            setNotificationMsg({ type: 'error', text: 'يرجى اختيار ملف صورة صالح' });
+                            return;
+                          }
+                          if (file.size > 15 * 1024 * 1024) {
+                            setNotificationMsg({ type: 'error', text: 'حجم الصورة كبير جداً (الحد الأقصى 15 ميجابايت)' });
                             return;
                           }
                           const reader = new FileReader();
-                          reader.onload = async (event) => {
-                            const base64 = event.target?.result as string;
-                            if (base64) {
-                              const updatedUser: UserProfile = {
-                                ...currentUser,
-                                avatar: base64,
-                              };
-                              if (onUpdateUser) {
-                                onUpdateUser(updatedUser);
-                              }
-                              if (household) {
-                                await onUpdateSettings({
-                                  memberId: currentUser.id,
-                                  memberAvatar: base64,
-                                });
-                              }
-                              setNotificationMsg({ type: 'success', text: 'تم تحديث الصورة الشخصية بنجاح! 📸' });
-                              setTimeout(() => setNotificationMsg(null), 3000);
+                          reader.onload = (event) => {
+                            const rawDataUrl = event.target?.result as string;
+                            if (rawDataUrl) {
+                              setCropSource(rawDataUrl);
                             }
+                          };
+                          reader.onerror = () => {
+                            setNotificationMsg({ type: 'error', text: 'تعذر قراءة الصورة المختارة' });
                           };
                           reader.readAsDataURL(file);
                         }}
@@ -950,6 +946,30 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
           )}
         </div>
       </div>
+
+      {/* Interactive Image Cropper Modal */}
+      <AvatarCropModal
+        imageSrc={cropSource}
+        onCancel={() => setCropSource(null)}
+        onConfirm={async (croppedDataUrl) => {
+          const updatedUser: UserProfile = {
+            ...currentUser,
+            avatar: croppedDataUrl,
+          };
+          if (onUpdateUser) {
+            onUpdateUser(updatedUser);
+          }
+          if (household) {
+            await onUpdateSettings({
+              memberId: currentUser.id,
+              memberAvatar: croppedDataUrl,
+            });
+          }
+          setCropSource(null);
+          setNotificationMsg({ type: 'success', text: 'تم قص وتحديث الصورة الشخصية بنجاح! 📸' });
+          setTimeout(() => setNotificationMsg(null), 3000);
+        }}
+      />
     </div>
   );
 };
