@@ -724,42 +724,55 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
           <span>{t('reports.familyDistribution')}</span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#E7EFE9] border border-[#D4E2D7] space-y-1">
-            <span className="text-xs font-bold text-[#465E4F] block">{roleLabel('husband')} 👨</span>
-            <div className="flex items-baseline gap-1">
-              <span className="text-base sm:text-xl font-black font-mono text-[#232824] tabular-nums">
-                {husbandSpent.toLocaleString(locale, { maximumFractionDigits: 1 })}
-              </span>
-              <span className="text-[10px] text-[#565E57]">{currency}</span>
-            </div>
-            <span className="text-[11px] text-[#565E57] block tabular-nums">
+        {/* Segmented share bar */}
+        <div className="flex h-3.5 rounded-full overflow-hidden bg-[#EFE9DF]" dir="ltr">
+          {husbandSpent > 0 && (
+            <div className="h-full bg-[#5D7A68] transition-all duration-500" style={{ flex: `${husbandSpent} 1 0%` }} />
+          )}
+          {wifeSpent > 0 && (
+            <div className="h-full bg-[#D1835A] transition-all duration-500" style={{ flex: `${wifeSpent} 1 0%` }} />
+          )}
+          {childrenSpent > 0 && (
+            <div className="h-full bg-[#C9A86A] transition-all duration-500" style={{ flex: `${childrenSpent} 1 0%` }} />
+          )}
+        </div>
+
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <div className="space-y-0.5">
+            <span className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#465E4F]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#5D7A68] shrink-0" />
+              {roleLabel('husband')} 👨
+            </span>
+            <span className="block text-sm sm:text-base font-black font-mono text-[#232824] tabular-nums">
+              {husbandSpent.toLocaleString(locale, { maximumFractionDigits: 1 })} <span className="text-[10px] font-bold text-[#565E57]">{currency}</span>
+            </span>
+            <span className="block text-[11px] text-[#767E76] tabular-nums">
               {totalPurchasesMonth > 0 ? ((husbandSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
             </span>
           </div>
 
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F7ECE4] border border-[#ECD5C5] space-y-1">
-            <span className="text-xs font-bold text-[#B96D46] block">{roleLabel('wife')} 👩</span>
-            <div className="flex items-baseline gap-1">
-              <span className="text-base sm:text-xl font-black font-mono text-[#232824] tabular-nums">
-                {wifeSpent.toLocaleString(locale, { maximumFractionDigits: 1 })}
-              </span>
-              <span className="text-[10px] text-[#565E57]">{currency}</span>
-            </div>
-            <span className="text-[11px] text-[#565E57] block tabular-nums">
+          <div className="space-y-0.5">
+            <span className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#B96D46]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#D1835A] shrink-0" />
+              {roleLabel('wife')} 👩
+            </span>
+            <span className="block text-sm sm:text-base font-black font-mono text-[#232824] tabular-nums">
+              {wifeSpent.toLocaleString(locale, { maximumFractionDigits: 1 })} <span className="text-[10px] font-bold text-[#565E57]">{currency}</span>
+            </span>
+            <span className="block text-[11px] text-[#767E76] tabular-nums">
               {totalPurchasesMonth > 0 ? ((wifeSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
             </span>
           </div>
 
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F3ECE0] border border-[#E6DAC6] space-y-1 col-span-2 sm:col-span-1">
-            <span className="text-xs font-bold text-[#6E5C46] block">{t('reports.children')} 👦👧</span>
-            <div className="flex items-baseline gap-1">
-              <span className="text-base sm:text-xl font-black font-mono text-[#232824] tabular-nums">
-                {childrenSpent.toLocaleString(locale, { maximumFractionDigits: 1 })}
-              </span>
-              <span className="text-[10px] text-[#565E57]">{currency}</span>
-            </div>
-            <span className="text-[11px] text-[#565E57] block tabular-nums">
+          <div className="space-y-0.5">
+            <span className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#6E5C46]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#C9A86A] shrink-0" />
+              {t('reports.children')} 👦👧
+            </span>
+            <span className="block text-sm sm:text-base font-black font-mono text-[#232824] tabular-nums">
+              {childrenSpent.toLocaleString(locale, { maximumFractionDigits: 1 })} <span className="text-[10px] font-bold text-[#565E57]">{currency}</span>
+            </span>
+            <span className="block text-[11px] text-[#767E76] tabular-nums">
               {totalPurchasesMonth > 0 ? ((childrenSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
             </span>
           </div>
