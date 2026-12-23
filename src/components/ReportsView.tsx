@@ -96,6 +96,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
   shareSavingsWithWife = false,
 }) => {
   const { dir, locale, t, roleLabel, categoryLabel } = useI18n();
+  const fmtPct = (value: number, digits = 1) =>
+    `${value.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits })}%`;
   const isHusband = currentUser?.role === 'husband';
   const canSeeSalary = isHusband || Boolean(shareSalaryWithHousehold);
   const canSeeSavings = isHusband || (currentUser?.role === 'wife' && Boolean(shareSavingsWithWife));
@@ -327,7 +329,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
     text += `- إجمالي المستقطع من الراتب: ${totalExpensesMonth.toFixed(2)} ${currency}\n`;
     if (canSeeSalary) {
       text += `- المتبقي الصافي من الراتب: ${(monthlySalary - totalExpensesMonth).toFixed(2)} ${currency}\n`;
-      text += `- نسبة الاستهلاك: ${budgetSpentRatio.toFixed(1)}%\n`;
+      text += `- نسبة الاستهلاك: ${fmtPct(budgetSpentRatio)}\n`;
     }
     text += `- إنفاق الزوج: ${husbandSpent.toFixed(2)} ${currency}\n`;
     text += `- إنفاق الزوجة: ${wifeSpent.toFixed(2)} ${currency}\n`;
@@ -570,7 +572,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                 : null;
               const activePercent =
                 activeSlice && totalExpensesMonth > 0
-                  ? ((activeSlice.value / totalExpensesMonth) * 100).toFixed(1)
+                  ? (activeSlice.value / totalExpensesMonth) * 100
                   : null;
 
               return (
@@ -637,7 +639,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                             {activeSlice.value.toLocaleString(locale, { maximumFractionDigits: 1 })}
                           </span>
                           <span className="text-[10px] text-[#5D7A68] font-bold leading-tight tabular-nums">
-                            {currency} · {activePercent}%
+                            {currency} · {fmtPct(activePercent)}
                           </span>
                         </>
                       ) : (
@@ -656,7 +658,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
                   <div className="lg:col-span-5 space-y-2 lg:max-h-72 lg:overflow-y-auto lg:pr-1">
                     {pieChartData.map((cat) => {
-                      const percent = totalExpensesMonth > 0 ? ((cat.value / totalExpensesMonth) * 100).toFixed(1) : 0;
+                      const percent = totalExpensesMonth > 0 ? (cat.value / totalExpensesMonth) * 100 : 0;
                       const isSelected = activeSlice?.name === cat.name;
                       return (
                         <button
@@ -678,7 +680,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                               {cat.value.toLocaleString(locale)} {currency}
                             </span>
                             <span className={`text-[11px] font-bold ${isSelected ? 'text-[#465E4F]' : 'text-[#767E76]'}`}>
-                              · {percent}%
+                              · {fmtPct(percent)}
                             </span>
                           </div>
                           <span className="block w-full h-1.5 rounded-full bg-[#EFE9DF] overflow-hidden">
@@ -747,7 +749,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               {husbandSpent.toLocaleString(locale, { maximumFractionDigits: 1 })} <span className="text-[10px] font-bold text-[#565E57]">{currency}</span>
             </span>
             <span className="block text-[11px] text-[#767E76] tabular-nums">
-              {totalPurchasesMonth > 0 ? ((husbandSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
+              {fmtPct(totalPurchasesMonth > 0 ? (husbandSpent / totalPurchasesMonth) * 100 : 0, 0)} {t('reports.ofPurchases')}
             </span>
           </div>
 
@@ -760,7 +762,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               {wifeSpent.toLocaleString(locale, { maximumFractionDigits: 1 })} <span className="text-[10px] font-bold text-[#565E57]">{currency}</span>
             </span>
             <span className="block text-[11px] text-[#767E76] tabular-nums">
-              {totalPurchasesMonth > 0 ? ((wifeSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
+              {fmtPct(totalPurchasesMonth > 0 ? (wifeSpent / totalPurchasesMonth) * 100 : 0, 0)} {t('reports.ofPurchases')}
             </span>
           </div>
 
@@ -773,7 +775,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               {childrenSpent.toLocaleString(locale, { maximumFractionDigits: 1 })} <span className="text-[10px] font-bold text-[#565E57]">{currency}</span>
             </span>
             <span className="block text-[11px] text-[#767E76] tabular-nums">
-              {totalPurchasesMonth > 0 ? ((childrenSpent / totalPurchasesMonth) * 100).toFixed(0) : 0}% {t('reports.ofPurchases')}
+              {fmtPct(totalPurchasesMonth > 0 ? (childrenSpent / totalPurchasesMonth) * 100 : 0, 0)} {t('reports.ofPurchases')}
             </span>
           </div>
         </div>
