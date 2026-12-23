@@ -11,7 +11,6 @@ import {
   ChevronDown,
   CheckCircle2,
   Calendar,
-  PiggyBank,
 } from 'lucide-react';
 import {
   PieChart,
@@ -781,70 +780,6 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
         </div>
       </div>
 
-      {/* 5. Savings & Investment Deductions Breakdown in Selected Cycle */}
-      {canSeeSavings && savingsBreakdown.entries.length > 0 && (
-        <div className="glass-ui-card p-4 sm:p-5 rounded-[28px] sm:rounded-3xl space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-[#232824] font-black text-sm">
-              <span>{t('reports.savingsDeductionsTitle')}</span>
-            </div>
-            <div className="flex items-center gap-2 text-[11px] font-bold tabular-nums">
-              {savingsBreakdown.savingsTotal > 0 && (
-                <span className="px-2.5 py-1 rounded-full bg-[#E7EFE9] text-[#465E4F]">
-                  {t('reports.savings')}: {savingsBreakdown.savingsTotal.toLocaleString(locale)} {currency}
-                </span>
-              )}
-              {savingsBreakdown.investmentTotal > 0 && (
-                <span className="px-2.5 py-1 rounded-full bg-[#F7ECE4] text-[#B96D46]">
-                  {t('reports.investment')}: {savingsBreakdown.investmentTotal.toLocaleString(locale)} {currency}
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div className="divide-y divide-[#F2ECE2]">
-            {savingsBreakdown.entries.map((entry) => {
-              const isInv = entry.type === 'investment';
-              return (
-                <div
-                  key={entry.id}
-                  className="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span
-                      className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center ${
-                        isInv ? 'bg-[#F7ECE4] text-[#D1835A]' : 'bg-[#E7EFE9] text-[#5D7A68]'
-                      }`}
-                    >
-                      {isInv ? <TrendingUp className="w-4 h-4" /> : <PiggyBank className="w-4 h-4" />}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-bold text-[#232824] truncate">{entry.goalTitle}</span>
-                        <span
-                          className={`text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ${
-                            isInv ? 'bg-[#F7ECE4] text-[#B96D46]' : 'bg-[#E7EFE9] text-[#465E4F]'
-                          }`}
-                        >
-                          {isInv ? t('reports.investment') : t('reports.savings')}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-[#767E76] truncate">
-                        {entry.monthLabel || entry.date}
-                        {entry.note ? ` · ${entry.note}` : ''}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="font-mono font-black text-[#232824] shrink-0 tabular-nums" dir="ltr">
-                    - {entry.amount.toLocaleString(locale, { maximumFractionDigits: 2 })}{' '}
-                    <span className="text-[10px] font-sans font-bold text-[#767E76]">{currency}</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
     </div>
   );
 };
