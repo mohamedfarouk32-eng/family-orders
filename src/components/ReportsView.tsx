@@ -575,7 +575,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
               return (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                  <div className="lg:col-span-7 h-72 sm:h-80 w-full relative select-none [&_svg]:outline-none [&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none [&_path]:outline-none [&_g]:outline-none">
+                  <div className="lg:col-span-7 h-56 sm:h-80 w-full relative select-none [&_svg]:outline-none [&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none [&_path]:outline-none [&_g]:outline-none">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
@@ -654,7 +654,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                     </button>
                   </div>
 
-                  <div className="lg:col-span-5 space-y-2 max-h-72 overflow-y-auto pr-1">
+                  <div className="lg:col-span-5 space-y-2 lg:max-h-72 lg:overflow-y-auto lg:pr-1">
                     {pieChartData.map((cat) => {
                       const percent = totalExpensesMonth > 0 ? ((cat.value / totalExpensesMonth) * 100).toFixed(1) : 0;
                       const isSelected = activeSlice?.name === cat.name;
@@ -663,7 +663,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                           key={cat.name}
                           type="button"
                           onClick={() => setSelectedCategory((prev) => (prev === cat.name ? null : cat.name))}
-                          className={`w-full p-3 rounded-2xl border flex items-center justify-between text-xs transition cursor-pointer ${
+                          className={`w-full px-3 py-2.5 rounded-2xl border flex flex-wrap items-center justify-between gap-y-2 text-xs transition cursor-pointer ${
                             isSelected
                               ? 'bg-[#E7EFE9] border-[#5D7A68] shadow-[0_4px_12px_-4px_rgba(70,94,79,0.20)]'
                               : 'bg-[#FAF7F2] border-[#EFE9DF] hover:bg-[#F3EDE3]'
@@ -681,6 +681,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                               · {percent}%
                             </span>
                           </div>
+                          <span className="block w-full h-1.5 rounded-full bg-[#EFE9DF] overflow-hidden">
+                            <span
+                              className="block h-full rounded-full transition-all duration-500"
+                              style={{ width: `${percent}%`, backgroundColor: cat.color }}
+                            />
+                          </span>
                         </button>
                       );
                     })}
