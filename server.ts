@@ -189,6 +189,7 @@ interface HouseholdData {
 // Data persistence with Cloud Firestore + Local Cache
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DATA_FILE = path.join(DATA_DIR, 'households.json');
+const PENDING_SYNC_FILE = path.join(DATA_DIR, 'pending-sync.json');
 const VAPID_FILE = path.join(DATA_DIR, 'vapid.json');
 const FIREBASE_CONFIG_FILE = path.join(process.cwd(), 'firebase-applet-config.json');
 
@@ -256,17 +257,48 @@ webpush.setVapidDetails(
 );
 
 const households: Map<string, HouseholdData> = new Map();
+const pendingSyncCodes: Set<string> = new Set();
+
+function loadPendingSyncCodes() {
+  try {
+    if (fs.existsSync(PENDING_SYNC_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(PENDING_SYNC_FILE, 'utf-8'));
+      if (Array.isArray(parsed)) {
+        parsed.forEach((c) => {
+          if (typeof c === 'string' && c.trim()) pendingSyncCodes.add(c.toUpperCase());
+        });
+      }
+    }
+  } catch {
+    // ignore corrupt pending-sync cache
+  }
+}
+
+function savePendingSyncCodes() {
+  try {
+    fs.writeFileSync(PENDING_SYNC_FILE, JSON.stringify(Array.from(pendingSyncCodes)), 'utf-8');
+  } catch {
+    // ignore
+  }
+}
+
+loadPendingSyncCodes();
 
 // Helper to save a single household document to Firestore in the cloud
 async function saveHouseholdToFirestore(code: string, data: HouseholdData) {
   if (!firestoreDb) return;
+  const cleanCode = code.toUpperCase();
   try {
-    const cleanCode = code.toUpperCase();
     const docRef = doc(firestoreDb, 'households', cleanCode);
     const payload = JSON.parse(JSON.stringify(data));
     await withTimeout(setDoc(docRef, payload, { merge: true }), 10000, `Firestore setDoc(${cleanCode})`);
+    if (pendingSyncCodes.delete(cleanCode)) {
+      savePendingSyncCodes();
+    }
   } catch (err) {
-    console.error(`⚠️ [Firestore] Error saving household ${code} to cloud:`, err);
+    pendingSyncCodes.add(cleanCode);
+    savePendingSyncCodes();
+    console.error(`⚠️ [Firestore] Error saving household ${code} to cloud (queued locally):`, err);
   }
 }
 
@@ -424,15 +456,18 @@ async function loadPersistedData() {
         const data = d.data() as HouseholdData;
         const code = d.id.toUpperCase();
         firestoreCodes.add(code);
-        households.set(code, data);
+        // Preserve newer local disk copy if a previous cloud write is still pending (e.g. quota limit)
+        if (!pendingSyncCodes.has(code) || !households.has(code)) {
+          households.set(code, data);
+        }
         firestoreCount++;
       });
       console.log(`☁️ [Firestore] Successfully loaded ${firestoreCount} households from Cloud Firestore!`);
 
-      // Only push local-only households that are not yet present in Firestore
+      // Push local-only households or ones waiting for a pending retry
       for (const [code, data] of households.entries()) {
-        if (!firestoreCodes.has(code)) {
-          await saveHouseholdToFirestore(code, data);
+        if (!firestoreCodes.has(code) || pendingSyncCodes.has(code)) {
+          void saveHouseholdToFirestore(code, data);
         }
       }
     } catch (err) {
@@ -876,6 +911,7 @@ async function startServer() {
           name: member.name,
           email: member.email,
           role: member.role,
+          avatar: member.avatar,
         },
       });
     }
@@ -1000,6 +1036,7 @@ async function startServer() {
         name: foundMember.name,
         email: foundMember.email,
         role: foundMember.role,
+        avatar: foundMember.avatar,
       },
     });
   });
@@ -1624,6 +1661,7 @@ async function startServer() {
             name: existingMember.name,
             email: existingMember.email,
             role: existingMember.role,
+            avatar: existingMember.avatar,
           },
         });
       }
@@ -1801,7 +1839,7 @@ async function startServer() {
                     authPayload = {
             token: createSessionToken(house.inviteCode, m.id),
             household: sanitizeHousehold(house),
-            user: { id: m.id, name: m.name, email: m.email, role: m.role },
+            user: { id: m.id, name: m.name, email: m.email, role: m.role, avatar: m.avatar },
           };
           break;
         }
@@ -2052,6 +2090,7 @@ async function startServer() {
         name: member.name,
         email: member.email,
         role: member.role,
+        avatar: member.avatar,
       },
     });
   });

@@ -46,6 +46,7 @@ export default function App() {
             name: parsed.name || (parsed.role === 'husband' ? 'الزوج' : 'الزوجة'),
             email: parsed.email || (parsed.role === 'husband' ? 'ahmed.husband@bayt.app' : 'sara.wife@bayt.app'),
             role: parsed.role,
+            avatar: typeof parsed.avatar === 'string' ? parsed.avatar : undefined,
           };
         }
       } catch {
@@ -161,11 +162,35 @@ export default function App() {
     }
   }, [inviteCode]);
 
+  // Keep currentUser's avatar and display name synced with the household member record
   useEffect(() => {
-    if (currentUser) {
-      localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(currentUser));
-    } else {
-      localStorage.removeItem(STORAGE_KEY_USER);
+    if (!household || !currentUser) return;
+    const me = household.members.find((m) => m.id === currentUser.id);
+    if (!me) return;
+    const nextAvatar = me.avatar || undefined;
+    const nextName = me.name || currentUser.name;
+    if (nextAvatar !== currentUser.avatar || nextName !== currentUser.name) {
+      setCurrentUser((prev) =>
+        prev
+          ? {
+              ...prev,
+              name: nextName,
+              avatar: nextAvatar,
+            }
+          : prev
+      );
+    }
+  }, [household, currentUser?.id, currentUser?.avatar, currentUser?.name]);
+
+  useEffect(() => {
+    try {
+      if (currentUser) {
+        localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(currentUser));
+      } else {
+        localStorage.removeItem(STORAGE_KEY_USER);
+      }
+    } catch {
+      // Ignore storage quota errors
     }
   }, [currentUser]);
 
@@ -540,7 +565,11 @@ export default function App() {
         onUpdateSettings={updateHouseholdSettings}
         onUpdateUser={(updated: UserProfile) => {
           setCurrentUser(updated);
-          localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(updated));
+          try {
+            localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(updated));
+          } catch {
+            // Ignore storage quota errors
+          }
         }}
         onLeaveHousehold={handleLeaveHousehold}
         onOpenAdmin={() => setIsAdminView(true)}

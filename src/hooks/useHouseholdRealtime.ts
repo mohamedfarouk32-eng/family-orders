@@ -546,6 +546,7 @@ export function useHouseholdRealtime(inviteCode: string | null, currentUser: Use
     title?: string;
     memberId?: string;
     memberName?: string;
+    memberAvatar?: string;
     monthlySalary?: number;
     salaryCycleStartDay?: number;
     shareSalaryWithHousehold?: boolean;

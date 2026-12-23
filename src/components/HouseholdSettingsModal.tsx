@@ -952,22 +952,29 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
         imageSrc={cropSource}
         onCancel={() => setCropSource(null)}
         onConfirm={async (croppedDataUrl) => {
-          const updatedUser: UserProfile = {
-            ...currentUser,
-            avatar: croppedDataUrl,
-          };
-          if (onUpdateUser) {
-            onUpdateUser(updatedUser);
-          }
+          let savedOk = true;
           if (household) {
-            await onUpdateSettings({
+            savedOk = await onUpdateSettings({
               memberId: currentUser.id,
               memberAvatar: croppedDataUrl,
             });
           }
-          setCropSource(null);
-          setNotificationMsg({ type: 'success', text: 'تم قص وتحديث الصورة الشخصية بنجاح! 📸' });
-          setTimeout(() => setNotificationMsg(null), 3000);
+          if (savedOk) {
+            const updatedUser: UserProfile = {
+              ...currentUser,
+              avatar: croppedDataUrl,
+            };
+            if (onUpdateUser) {
+              onUpdateUser(updatedUser);
+            }
+            setCropSource(null);
+            setNotificationMsg({ type: 'success', text: 'تم قص وحفظ الصورة الشخصية بنجاح! 📸' });
+            setTimeout(() => setNotificationMsg(null), 3000);
+          } else {
+            setCropSource(null);
+            setNotificationMsg({ type: 'error', text: 'تعذر حفظ الصورة على الخادم، يرجى المحاولة مرة أخرى.' });
+            setTimeout(() => setNotificationMsg(null), 4000);
+          }
         }}
       />
     </div>
