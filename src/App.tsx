@@ -421,14 +421,21 @@ export default function App() {
               id="bottom-nav-home"
               type="button"
               onClick={() => setActiveTab('pending')}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+              className={`relative isolate flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
                 !isSettingsOpen && activeTab === 'pending'
-                  ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  ? 'text-[#465E4F]'
                   : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
               }`}
               title={t('nav.home')}
               aria-label={t('nav.home')}
             >
+              {!isSettingsOpen && activeTab === 'pending' && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 -z-10 rounded-full bg-[#E7EFE9] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                />
+              )}
               <div className="relative flex items-center justify-center">
                 <Home className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${!isSettingsOpen && activeTab === 'pending' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
                 {pendingCount > 0 && (
@@ -447,14 +454,21 @@ export default function App() {
               id="bottom-nav-purchased"
               type="button"
               onClick={() => setActiveTab('purchased')}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+              className={`relative isolate flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
                 !isSettingsOpen && activeTab === 'purchased'
-                  ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  ? 'text-[#465E4F]'
                   : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
               }`}
               title={t('nav.expenses')}
               aria-label={t('nav.expenses')}
             >
+              {!isSettingsOpen && activeTab === 'purchased' && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 -z-10 rounded-full bg-[#E7EFE9] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                />
+              )}
               <div className="relative flex items-center justify-center">
                 <ShoppingBag className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${!isSettingsOpen && activeTab === 'purchased' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
                 {purchasedCount > 0 && (
@@ -487,14 +501,21 @@ export default function App() {
               id="bottom-nav-reports"
               type="button"
               onClick={() => setActiveTab('reports')}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+              className={`relative isolate flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
                 !isSettingsOpen && activeTab === 'reports'
-                  ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  ? 'text-[#465E4F]'
                   : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
               }`}
               title={t('nav.reports')}
               aria-label={t('nav.reports')}
             >
+              {!isSettingsOpen && activeTab === 'reports' && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 -z-10 rounded-full bg-[#E7EFE9] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                />
+              )}
               <BarChart3 className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${!isSettingsOpen && activeTab === 'reports' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
               <span className={`text-[9px] sm:text-[10.5px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'reports' ? 'font-black' : 'font-bold'}`}>
                 {t('nav.reports')}
@@ -507,14 +528,21 @@ export default function App() {
                 id="bottom-nav-savings"
                 type="button"
                 onClick={() => setActiveTab('savings')}
-                className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+                className={`relative isolate flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
                   !isSettingsOpen && activeTab === 'savings'
-                    ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                    ? 'text-[#465E4F]'
                     : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
                 }`}
                 title={t('nav.savingsFull')}
                 aria-label={t('nav.savingsFull')}
               >
+              {!isSettingsOpen && activeTab === 'savings' && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 -z-10 rounded-full bg-[#E7EFE9] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                />
+              )}
                 <SavingsIcon
                   size="sm"
                   variant="lucide"
@@ -532,14 +560,21 @@ export default function App() {
               id="bottom-nav-account"
               type="button"
               onClick={() => setIsSettingsOpen(true)}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
+              className={`relative isolate flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
                 isSettingsOpen
-                  ? 'bg-[#E7EFE9] text-[#465E4F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  ? 'text-[#465E4F]'
                   : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
               }`}
               title={t('header.accountSettings')}
               aria-label={t('nav.account')}
             >
+              {isSettingsOpen && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 -z-10 rounded-full bg-[#E7EFE9] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                />
+              )}
               <User className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${isSettingsOpen ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
               <span className={`text-[9px] sm:text-[10.5px] whitespace-nowrap leading-none ${isSettingsOpen ? 'font-black' : 'font-bold'}`}>
                 {t('nav.account')}
