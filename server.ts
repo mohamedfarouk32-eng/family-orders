@@ -622,7 +622,7 @@ async function sendBackgroundPush(
 async function startServer() {
   await loadPersistedData();
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   app.use(express.json({ limit: '5mb' }));
   app.use(express.urlencoded({ limit: '5mb', extended: true }));
