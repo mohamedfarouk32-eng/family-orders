@@ -18,6 +18,7 @@ import { ToastNotification } from './components/ToastNotification';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { SavingsIcon } from './components/SavingsIcon';
 import AmbientBackground from './components/AmbientBackground';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Home,
   ShoppingBag,
@@ -330,7 +331,16 @@ export default function App() {
               {t('header.changeCode')}
             </button>
           </div>
-        ) : activeTab === 'pending' ? (
+        ) : (
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 18, scale: 0.99, filter: 'blur(4px)' }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -12, scale: 0.995, filter: 'blur(4px)' }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {activeTab === 'pending' ? (
           <PendingRequestsView
             requests={household?.requests || []}
             currentUser={currentUser}
@@ -393,6 +403,9 @@ export default function App() {
             onAddContribution={addSavingsContribution}
             onDeleteContribution={deleteSavingsContribution}
           />
+              )}
+            </motion.div>
+          </AnimatePresence>
         )}
       </main>
 
