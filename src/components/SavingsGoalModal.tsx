@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { SavingsGoal, SavingsGoalType, SavingsDeductionMode } from '../types';
-import { SavingsIcon } from './SavingsIcon';
 import {
   X,
   Target,
@@ -239,10 +238,6 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
             <X className="w-4.5 h-4.5" />
           </button>
           <div className="flex items-center gap-2.5">
-            <SavingsIcon
-              size="md"
-              className="!w-10 !h-10 rounded-2xl shadow-[0_6px_18px_rgba(93,122,104,0.24)] ring-1 ring-white"
-            />
             <div>
               <h2 className="text-base sm:text-lg font-black text-[#232824]">
                 {editingGoal ? 'تعديل خطة الهدف' : 'إنشاء خطة ادخار أو استثمار'}

@@ -13,7 +13,6 @@ import {
   Calendar,
   PiggyBank,
 } from 'lucide-react';
-import { SavingsIcon } from './SavingsIcon';
 import {
   PieChart,
   Pie,
@@ -499,7 +498,6 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
         {canSeeSavings && (
           <div className="glass-ui-card p-3.5 sm:p-4 rounded-3xl space-y-1 col-span-2 sm:col-span-1">
             <div className="flex items-center gap-1.5 text-xs text-[#767E76] font-medium">
-              <SavingsIcon size="xs" alt={t('reports.savingsAndInv')} />
               <span>{t('reports.savingsAndInv')}</span>
             </div>
             <p className="text-lg sm:text-2xl font-black font-mono text-[#4B7A58] tabular-nums">
@@ -767,7 +765,6 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
         <div className="glass-ui-card p-4 sm:p-5 rounded-[28px] sm:rounded-3xl space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-[#232824] font-black text-sm">
-              <SavingsIcon size="sm" alt={t('reports.savingsDeductionsTitle')} className="shadow-sm" />
               <span>{t('reports.savingsDeductionsTitle')}</span>
             </div>
             <div className="flex items-center gap-2 text-[11px] font-bold tabular-nums">

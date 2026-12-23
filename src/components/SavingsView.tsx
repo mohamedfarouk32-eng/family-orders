@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { SavingsGoal, SavingsGoalType, SavingsDeductionMode, UserProfile } from '../types';
 import { SavingsGoalModal } from './SavingsGoalModal';
-import { SavingsIcon } from './SavingsIcon';
 import { useI18n } from '../i18n/LanguageContext';
 import {
   Plus,
@@ -21,6 +20,7 @@ import {
   ShieldCheck,
   GraduationCap,
   Landmark,
+  PiggyBank,
 } from 'lucide-react';
 
 interface SavingsViewProps {
@@ -71,7 +71,7 @@ function getGoalIcon(category: string, type: SavingsGoalType) {
   if (category.includes('تعليم')) {
     return <GraduationCap className="w-5 h-5" />;
   }
-  return <SavingsIcon size="lg" className="!w-11 !h-11 rounded-2xl" />;
+  return <PiggyBank className="w-5 h-5" />;
 }
 
 function getGoalGradient(type: SavingsGoalType, isCompleted: boolean) {
@@ -243,11 +243,6 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
       {/* Screen Header + Share with Wife Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <SavingsIcon
-            size="lg"
-            alt={t('savings.title')}
-            className="shadow-[0_8px_20px_-6px_rgba(45,52,42,0.18)] ring-1 ring-white/90"
-          />
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-[#232824] tracking-tight">
               {t('savings.title')}
@@ -325,7 +320,6 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-xs font-bold text-white/80 flex items-center gap-1.5">
-              <SavingsIcon size="xs" alt={t('savings.totalSaved')} className="shadow-sm ring-1 ring-white/30" />
               <span>{t('savings.totalSaved')}</span>
             </span>
             <div className="flex items-baseline gap-2 mt-1">
@@ -435,11 +429,6 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
       {filteredGoals.length === 0 ? (
         <div className="glass-ui-card rounded-[28px] p-8 sm:p-10 text-center space-y-3">
           <div className="mx-auto flex items-center justify-center">
-            <SavingsIcon
-              size="xl"
-              alt={t('savings.title')}
-              className="shadow-[0_12px_28px_-8px_rgba(45,52,42,0.18)] ring-1 ring-white"
-            />
           </div>
           <h3 className="text-base font-black text-[#232824]">
             {goals.length === 0 ? t('savings.emptyTitle') : t('savings.emptySubFiltered')}

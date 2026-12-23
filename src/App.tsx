@@ -16,7 +16,6 @@ import { AuthModal } from './components/AuthModal';
 import { AdminDashboard } from './components/AdminDashboard';
 import { ToastNotification } from './components/ToastNotification';
 import { PWAInstallButton } from './components/PWAInstallButton';
-import { SavingsIcon } from './components/SavingsIcon';
 import AmbientBackground from './components/AmbientBackground';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -26,6 +25,7 @@ import {
   BarChart3,
   Bell,
   User,
+  TrendingUp,
 } from 'lucide-react';
 
 const STORAGE_KEY_CODE = 'couple_household_code';
@@ -543,12 +543,7 @@ export default function App() {
                   transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                 />
               )}
-                <SavingsIcon
-                  size="sm"
-                  variant="lucide"
-                  alt={t('nav.savingsFull')}
-                  className={!isSettingsOpen && activeTab === 'savings' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}
-                />
+                <TrendingUp className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${!isSettingsOpen && activeTab === 'savings' ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
                 <span className={`text-[9px] sm:text-[10.5px] whitespace-nowrap leading-none ${!isSettingsOpen && activeTab === 'savings' ? 'font-black' : 'font-bold'}`}>
                   {t('nav.savings')}
                 </span>
