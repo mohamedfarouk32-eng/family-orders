@@ -24,7 +24,6 @@ import {
   Plus,
   BarChart3,
   Bell,
-  User,
   TrendingUp,
 } from 'lucide-react';
 
@@ -550,31 +549,6 @@ export default function App() {
               </button>
             )}
 
-            {/* 6. حسابي */}
-            <button
-              id="bottom-nav-account"
-              type="button"
-              onClick={() => setIsSettingsOpen(true)}
-              className={`relative isolate flex-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2 px-0.5 sm:px-2 rounded-full transition-all duration-200 cursor-pointer min-h-[44px] min-w-0 ${
-                isSettingsOpen
-                  ? 'text-[#465E4F]'
-                  : 'text-[#767E76] hover:text-[#232824] hover:bg-[#F6F2EB]/90'
-              }`}
-              title={t('header.accountSettings')}
-              aria-label={t('nav.account')}
-            >
-              {isSettingsOpen && (
-                <motion.span
-                  layoutId="nav-pill"
-                  className="absolute inset-0 -z-10 rounded-full bg-[#E7EFE9] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                />
-              )}
-              <User className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${isSettingsOpen ? 'stroke-[2.4px]' : 'stroke-[1.9px]'}`} />
-              <span className={`text-[9px] sm:text-[10.5px] whitespace-nowrap leading-none ${isSettingsOpen ? 'font-black' : 'font-bold'}`}>
-                {t('nav.account')}
-              </span>
-            </button>
           </div>
         </div>
       </nav>
