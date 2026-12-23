@@ -148,6 +148,8 @@ export interface HouseholdData {
   inviteCode: string;
   title?: string;
   createdAt: string;
+    trialStartedAt?: string;
+  subscriptionStatus?: 'trial' | 'active';
   currency: string;
   language?: 'ar' | 'en' | 'fr' | 'tr';
   monthlySalary?: number;

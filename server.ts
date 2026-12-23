@@ -172,6 +172,8 @@ interface HouseholdData {
   inviteCode: string;
   title?: string;
   createdAt: string;
+    trialStartedAt?: string;
+  subscriptionStatus?: 'trial' | 'active';
   currency: string;
   language?: 'ar' | 'en' | 'fr' | 'tr';
   monthlySalary?: number;
@@ -823,6 +825,8 @@ async function startServer() {
       inviteCode: code,
       title: title?.trim() || 'بيت الأسرة',
       createdAt: new Date().toISOString(),
+      trialStartedAt: new Date().toISOString(),
+      subscriptionStatus: 'trial',
       currency: currency || 'ر.س',
       language: householdLang,
       monthlySalary: Number(monthlySalary) > 0 ? Number(monthlySalary) : 12000,
@@ -1019,6 +1023,17 @@ async function startServer() {
 
     if (foundMember.password && !verifyPassword(String(password), foundMember.password)) {
       return res.status(401).json({ error: 'كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى' });
+    }
+    const trialStart = foundHouse.trialStartedAt || foundHouse.createdAt;
+    if (foundHouse.subscriptionStatus !== 'active' && trialStart) {
+      const elapsedDays = (Date.now() - new Date(trialStart).getTime()) / 86400000;
+      if (elapsedDays > 14) {
+        return res.status(403).json({
+          error: 'انتهت فترتك التجريبية (14 يوم). للاشتراك وتفعيل حسابك، تواصل معنا عبر واتساب.',
+          code: 'TRIAL_EXPIRED',
+          whatsapp: 'https://wa.me/966557844901',
+        });
+      }
     }
 
     // If legacy account without password, set it now

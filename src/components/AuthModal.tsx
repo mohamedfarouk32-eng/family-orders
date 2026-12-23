@@ -84,7 +84,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
   const [currency, setCurrency] = useState('ر.س');
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
+  const [trialWhatsapp, setTrialWhatsapp] = useState<string | null>(null);
   // Forgot Password state
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotLoading, setForgotLoading] = useState(false);
@@ -232,7 +232,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'تعذر تسجيل الدخول');
+               if (data.code === 'TRIAL_EXPIRED' && data.whatsapp) {
+          setTrialWhatsapp(data.whatsapp);
+        } throw new Error(data.error || 'تعذر تسجيل الدخول');
       }
       if (data.token) {
   localStorage.setItem('sessionToken', data.token);
@@ -564,7 +566,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthenticate, onOpenAdmi
                   <span>{errorMessage}</span>
                 </div>
               )}
-
+ {trialWhatsapp && (
+                  <a href={trialWhatsapp} target="_blank" rel="noreferrer" className="block mb-4 p-3 rounded-2xl bg-[#25D366] text-white text-center text-sm font-black">
+                    تواصل عبر واتساب لتفعيل اشتراكك
+                  </a>
+                )}
               <form
                 onSubmit={
                   tab === 'create' ? handleCreate : tab === 'join' ? handleJoin : handleLogin
