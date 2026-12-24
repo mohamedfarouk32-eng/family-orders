@@ -317,21 +317,29 @@ async function deleteHouseholdFromFirestore(code: string) {
   }
 }
 
-// Persistent save function: saves immediately to Cloud Firestore and debounces local disk cache
+// Persistent save function: coalesces Firestore writes (debounced) and local disk cache
 let saveTimeout: NodeJS.Timeout | null = null;
+const dirtyHouseholdCodes = new Set<string>();
+let firestoreFlushTimer: NodeJS.Timeout | null = null;
+function scheduleFirestoreFlush() {
+  if (firestoreFlushTimer) return;
+  firestoreFlushTimer = setTimeout(() => {
+    firestoreFlushTimer = null;
+    const codes = Array.from(dirtyHouseholdCodes);
+    dirtyHouseholdCodes.clear();
+    for (const code of codes) {
+      const house = households.get(code);
+      if (house) void saveHouseholdToFirestore(code, house);
+    }
+  }, 4000);
+}
 function persistData(specificCode?: string) {
-  // 1. Immediately persist to Cloud Firestore
   if (specificCode) {
-    const house = households.get(specificCode.toUpperCase());
-    if (house) {
-      saveHouseholdToFirestore(specificCode, house);
-    }
+    dirtyHouseholdCodes.add(specificCode.toUpperCase());
   } else {
-    for (const [code, house] of households.entries()) {
-      saveHouseholdToFirestore(code, house);
-    }
+    for (const code of households.keys()) dirtyHouseholdCodes.add(code.toUpperCase());
   }
-
+  scheduleFirestoreFlush();
   // 2. Debounced local file backup
   if (saveTimeout) clearTimeout(saveTimeout);
   saveTimeout = setTimeout(async () => {
