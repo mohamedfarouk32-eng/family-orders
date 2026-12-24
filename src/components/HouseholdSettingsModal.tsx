@@ -751,7 +751,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                       className="w-full py-2.5 px-3 rounded-full bg-[#E7EFE9] border border-[#CFE0D2] hover:bg-[#DAE7DD] text-[#3E5447] text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                     >
                       <Bell className="w-3.5 h-3.5" />
-                      <span>{testingPush ? 'جارٍ إرسال الإشعار...' : 'تجربة إرسال إشعار فوري على هذا الجوال 🔔'}</span>
+                      <span>{testingPush ? 'جارٍ إرسال الإشعار...' : 'تجربة إشعار 🔔'}</span>
                     </button>
 
                     {testPushResult && (
