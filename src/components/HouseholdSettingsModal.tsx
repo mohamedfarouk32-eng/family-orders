@@ -788,7 +788,8 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                   <span>{t('settings.householdSettings')}</span>
                 </div>
 
-                <div>
+                <div className="flex items-end gap-2">
+                  <div className="flex-1 min-w-0">
                   <label htmlFor="settings-title-input" className="block text-xs font-bold text-[#565E57] mb-1">
                     {t('settings.householdName')}
                   </label>
@@ -799,6 +800,16 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                     onChange={(e) => setTitle(e.target.value)}
                     className="ui-input w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold"
                   />
+                  </div>
+
+                <button
+                  id="save-settings-btn"
+                  type="submit"
+                  disabled={savingHousehold}
+                  className="btn-primary-blue px-4 h-[42px] shrink-0 whitespace-nowrap rounded-full text-xs font-black transition cursor-pointer flex items-center justify-center gap-1"
+                >
+                  {savingHousehold ? t('common.saving') : 'حفظ'}
+                </button>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
@@ -847,15 +858,6 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                     <span>{t('settings.savedOk')}</span>
                   </div>
                 )}
-
-                <button
-                  id="save-settings-btn"
-                  type="submit"
-                  disabled={savingHousehold}
-                  className="btn-primary-blue w-full py-2.5 rounded-full text-xs font-black transition cursor-pointer flex items-center justify-center gap-1"
-                >
-                  {savingHousehold ? t('common.saving') : t('settings.saveSettings')}
-                </button>
               </form>
 
               {/* 5. أفراد الأسرة المتصلين */}
@@ -872,11 +874,11 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                   </div>
 
                   {otherMembers.length > 0 ? (
-                    <div className="space-y-1.5">
+                    <div className="grid grid-cols-2 gap-2">
                       {otherMembers.map((member) => (
                         <div
                           key={member.id}
-                          className="p-2.5 rounded-xl bg-white border border-[#E5DDD0] flex items-center justify-between text-xs"
+                          className="p-2 rounded-xl bg-white border border-[#E5DDD0] flex flex-col items-start gap-1.5 text-xs"
                         >
                           <div className="flex items-center gap-2.5">
                             {member.avatar ? (
