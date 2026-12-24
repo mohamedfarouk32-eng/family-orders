@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.family_orders.twa",
+        "sha256_cert_fingerprints": ["FA:23:52:0C:59:0E:9A:7A:17:2B:8B:0A:C6:0C:19:F8:7F:A7:EA:51:3B:E1:2B:28:0A:1C:A8:48:7F:B7:E6:41"]
+      }
+    }]
