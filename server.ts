@@ -327,6 +327,7 @@ function scheduleFirestoreFlush() {
     firestoreFlushTimer = null;
     const codes = Array.from(dirtyHouseholdCodes);
     dirtyHouseholdCodes.clear();
+    console.log(`🔥 [Firestore] Flushing ${codes.length} household(s): ${codes.join(',')}`);
     for (const code of codes) {
       const house = households.get(code);
       if (house) void saveHouseholdToFirestore(code, house);
@@ -685,6 +686,18 @@ async function startServer() {
 
     if (!house.pushSubscriptions) {
       house.pushSubscriptions = [];
+    }
+
+    const existing = house.pushSubscriptions.find(
+      (s) => s.endpoint === subscription.endpoint
+    );
+    if (
+      existing &&
+      existing.keys?.p256dh === subscription.keys.p256dh &&
+      existing.keys?.auth === subscription.keys.auth &&
+      existing.userId === (userId || 'unknown')
+    ) {
+      return res.json({ success: true, count: house.pushSubscriptions.length, unchanged: true });
     }
 
     // Replace if same endpoint exists
