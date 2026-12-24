@@ -539,7 +539,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
           {activeTab === 'account' && (
             <div className="space-y-3.5">
               {/* 1. كارت الحساب الشخصي */}
-              <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-3">
+              <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3 space-y-2.5">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="relative group shrink-0">
@@ -665,11 +665,12 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                 )}
               </div>
 
+              <div className="grid grid-cols-2 gap-2 items-stretch">
               {/* 2. رمز الدعوة */}
               {household && (
-                <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#565E57]">رمز دعوة البيت:</span>
+                <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3 space-y-2">
+                  <div className="flex flex-col items-start gap-1">
+                    <span className="text-[11px] font-bold text-[#565E57]">رمز دعوة البيت:</span>
                     <div className="flex items-center gap-1.5 font-mono text-base font-black text-[#465E4F]">
                       <span>{household.inviteCode}</span>
                       <button
@@ -697,15 +698,15 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                     className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#4B7A58] hover:bg-[#3E684A] active:scale-[0.98] text-white font-bold text-xs shadow-[0_6px_16px_rgba(75,122,88,0.26)] transition cursor-pointer"
                   >
                     <Share2 className="w-4 h-4 text-white" />
-                    <span>مشاركة رمز البيت عبر واتساب</span>
+                    <span>مشاركة واتساب</span>
                   </a>
                 </div>
               )}
 
               {/* 3. تفعيل وإدارة إشعارات الطلبات والمشتريات */}
-              <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
+              <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3 space-y-2.5">
+                <div className="flex flex-col items-start gap-2">
+                  <div className="flex items-center gap-2">
                     <div className="w-9 h-9 rounded-full bg-[#F7ECE4] border border-[#ECD5C5] flex items-center justify-center shrink-0 text-[#D1835A]">
                       <Bell className="w-4 h-4" />
                     </div>
@@ -734,16 +735,6 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                       }`}
                     />
                   </button>
-                </div>
-
-                {/* شرح وصول الإشعارات لكلا الطرفين */}
-                <div className="p-3 rounded-xl bg-white border border-[#E5DDD0] text-[11px] text-[#565E57] space-y-1">
-                  <p className="font-bold text-[#232824]">نظام الإشعارات المشترك للزوجين:</p>
-                  <ul className="space-y-0.5 text-[10.5px] text-[#767E76] list-disc list-inside">
-                    <li>عند قيام أحد الزوجين بإضافة طلب جديد ➔ يصل إشعار فوري للشريك على جواله.</li>
-                    <li>عند قيام أحدهما بإتمام شراء الطلب ➔ يصل إشعار للطرف الآخر باكتمال الشراء مع السعر.</li>
-                    <li>الأجهزة المشتركة حالياً في البيت: <strong className="text-[#4B7A58] font-bold">{household?.pushSubscriptions?.length || (isNotificationsActive ? 1 : 0)} جهاز</strong>.</li>
-                  </ul>
                 </div>
 
                 {/* زر تجربة إرسال إشعار فوري */}
@@ -788,8 +779,10 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                 )}
               </div>
 
+              </div>
+
               {/* 4. إعدادات البيت: الاسم واللغة والعملة */}
-              <form onSubmit={handleSaveHouseholdSettings} className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-3">
+              <form onSubmit={handleSaveHouseholdSettings} className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3 space-y-2.5">
                 <div className="flex items-center gap-1.5 pb-2 border-b border-[#E5DDD0] text-xs font-black text-[#232824]">
                   <Home className="w-4 h-4 text-[#5D7A68]" />
                   <span>{t('settings.householdSettings')}</span>
@@ -808,7 +801,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label htmlFor="settings-language-select" className="block text-xs font-bold text-[#565E57] mb-1 flex items-center gap-1">
                       <Globe className="w-3.5 h-3.5 text-[#5D7A68]" />
@@ -867,7 +860,7 @@ export const HouseholdSettingsModal: React.FC<HouseholdSettingsModalProps> = ({
 
               {/* 5. أفراد الأسرة المتصلين */}
               {household && (
-                <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3.5 space-y-2.5">
+                <div className="bg-[#FAF7F2] border border-[#E5DDD0] rounded-2xl p-3 space-y-2">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-black text-[#232824] flex items-center gap-1.5">
                       <Users className="w-4 h-4 text-[#5D7A68]" />
