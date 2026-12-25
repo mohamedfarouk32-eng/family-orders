@@ -74,7 +74,7 @@ const verifySessionToken = (token: string): SessionPayload | null => {
 };
 
 const getSession = (req: any): SessionPayload | null => {
-  const header = req.headers['authorization'] as string | undefined;
+  const header = (req.headers['authorization'] as string | undefined) || (req.query?.token ? `Bearer ${req.query.token}` : undefined);
   if (!header || !header.startsWith('Bearer ')) return null;
   return verifySessionToken(header.slice(7));
 };
@@ -633,7 +633,13 @@ async function startServer() {
   app.use(express.json({ limit: '5mb' }));
   app.use(express.urlencoded({ limit: '5mb', extended: true }));
   app.use(express.static(path.join(process.cwd(), 'public')));
-
+app.use('/api/households/:code', (req, res, next) => {
+  const session = getSession(req);
+  if (!session || session.code !== req.params.code.toUpperCase()) {
+    return res.status(401).json({ error: 'جلسة غير صالحة، سجل الدخول من جديد' });
+  }
+  next();
+});
   // Security: never send passwords or push subscriptions to the client
   app.use((_req, res, next) => {
     const originalJson = res.json.bind(res);
