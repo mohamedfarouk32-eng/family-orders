@@ -501,16 +501,13 @@ async function loadPersistedData() {
 }
 
 function generateInviteCode(): string {
-  const prefixes = ['BAYT', 'DAR', 'USRA', 'MAWADA', 'HAYAT'];
-  const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-  const num = Math.floor(1000 + Math.random() * 9000);
-  const code = `${prefix}-${num}`;
-  if (households.has(code)) {
-    return generateInviteCode();
-  }
+  const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const bytes = crypto.randomBytes(8);
+  let code = '';
+  for (let i = 0; i < 8; i++) code += alphabet[bytes[i] % alphabet.length];
+  if (households.has(code)) return generateInviteCode();
   return code;
 }
-
 const rooms: Map<string, Set<WebSocket>> = new Map();
 const sseClients: Map<string, Set<express.Response>> = new Map();
 
@@ -2063,7 +2060,7 @@ async function startServer() {
     if (ensureFixedExpensesResetForCurrentCycle(data)) {
       persistData(code);
     }
-    res.json(data);
+    res.json(sanitizeHousehold(data));
   });
 
   app.post('/api/households/:code/join', (req, res) => {
@@ -2362,7 +2359,7 @@ async function startServer() {
     persistData(code);
 
     broadcastToHousehold(code, { type: 'INIT', payload: data });
-    res.json(data);
+    res.json(sanitizeHousehold(data));
   });
 
   // Dedicated endpoint to update monthly salary

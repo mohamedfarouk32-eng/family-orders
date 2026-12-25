@@ -1,4 +1,4 @@
-[{
+grep -n "fixed inset\|max-w\|max-h\|rounded" src/components/HouseholdSettingsModal.tsx | head -20[{
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
