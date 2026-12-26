@@ -286,14 +286,25 @@ function savePendingSyncCodes() {
 
 loadPendingSyncCodes();
 
+const lastSavedFingerprint = new Map<string, string>();
+function getHouseholdFingerprint(data: HouseholdData): string {
+  return crypto.createHash('sha1').update(JSON.stringify(data)).digest('hex');
+}
+
 // Helper to save a single household document to Firestore in the cloud
 async function saveHouseholdToFirestore(code: string, data: HouseholdData) {
   if (!firestoreDb) return;
   const cleanCode = code.toUpperCase();
   try {
+    const serialized = JSON.stringify(data);
+    const hash = crypto.createHash('sha1').update(serialized).digest('hex');
+    if (lastSavedFingerprint.get(cleanCode) === hash && !pendingSyncCodes.has(cleanCode)) {
+      return;
+    }
     const docRef = doc(firestoreDb, 'households', cleanCode);
-    const payload = JSON.parse(JSON.stringify(data));
-    await withTimeout(setDoc(docRef, payload, { merge: true }), 10000, `Firestore setDoc(${cleanCode})`);
+    const payload = JSON.parse(serialized);
+    await withTimeout(setDoc(docRef, payload, { merge: true }), 20000, `Firestore setDoc(${cleanCode})`);
+    lastSavedFingerprint.set(cleanCode, hash);
     if (pendingSyncCodes.delete(cleanCode)) {
       savePendingSyncCodes();
     }
@@ -463,19 +474,44 @@ async function loadPersistedData() {
       );
       const firestoreCodes = new Set<string>();
       let firestoreCount = 0;
+      const getLatestHouseholdTs = (h?: HouseholdData): number => {
+        if (!h) return 0;
+        let maxTs = Date.parse(h.createdAt || '') || 0;
+        for (const r of h.requests || []) {
+          maxTs = Math.max(maxTs, Date.parse(r.purchasedAt || '') || 0, Date.parse(r.createdAt || '') || 0);
+        }
+        for (const m of h.members || []) {
+          maxTs = Math.max(maxTs, Date.parse(m.lastActive || '') || 0, Date.parse(m.joinedAt || '') || 0);
+        }
+        for (const f of h.fixedExpenses || []) {
+          maxTs = Math.max(maxTs, Date.parse(f.updatedAt || '') || 0);
+        }
+        for (const g of h.savingsGoals || []) {
+          maxTs = Math.max(maxTs, Date.parse(g.updatedAt || '') || 0, Date.parse(g.createdAt || '') || 0);
+        }
+        return maxTs;
+      };
       snapshot.forEach((d) => {
         const data = d.data() as HouseholdData;
         const code = d.id.toUpperCase();
         firestoreCodes.add(code);
-        // Preserve newer local disk copy if a previous cloud write is still pending (e.g. quota limit)
-        if (!pendingSyncCodes.has(code) || !households.has(code)) {
+        const localCopy = households.get(code);
+        const keepLocal =
+          pendingSyncCodes.has(code) &&
+          !!localCopy &&
+          getLatestHouseholdTs(localCopy) > getLatestHouseholdTs(data);
+        if (!keepLocal) {
           households.set(code, data);
+          lastSavedFingerprint.set(code, getHouseholdFingerprint(data));
+          if (pendingSyncCodes.delete(code)) {
+            savePendingSyncCodes();
+          }
         }
         firestoreCount++;
       });
       console.log(`☁️ [Firestore] Successfully loaded ${firestoreCount} households from Cloud Firestore!`);
 
-      // Push local-only households or ones waiting for a pending retry
+      // Push local-only households or ones whose local copy is strictly newer than Firestore
       for (const [code, data] of households.entries()) {
         if (!firestoreCodes.has(code) || pendingSyncCodes.has(code)) {
           void saveHouseholdToFirestore(code, data);
@@ -1080,12 +1116,18 @@ app.use('/api/households/:code', (req, res, next) => {
     }
 
     // If legacy account without password, set it now
+    let shouldPersist = false;
     if (!foundMember.password) {
       foundMember.password = hashPassword(String(password));
+      shouldPersist = true;
     }
 
-    foundMember.lastActive = new Date().toISOString();
-    persistData();
+    const prevLastActiveMs = Date.parse(foundMember.lastActive || '') || 0;
+    const nowMs = Date.now();
+    foundMember.lastActive = new Date(nowMs).toISOString();
+    if (shouldPersist || nowMs - prevLastActiveMs > 15 * 60 * 1000) {
+      persistData(foundHouse.inviteCode);
+    }
     res.json({
       token: createSessionToken(foundHouse.inviteCode, foundMember.id),
       household: sanitizeHousehold(foundHouse),

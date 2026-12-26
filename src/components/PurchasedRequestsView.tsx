@@ -463,7 +463,11 @@ export const PurchasedRequestsView: React.FC<PurchasedRequestsViewProps> = ({
               </div>
               <div className="flex items-center justify-between text-[11px] text-white/80 tabular-nums">
                 <span>{t('purchased.spentRatio', { ratio: budgetSpentRatio.toFixed(1) })}</span>
-                <span>{t('purchased.currentCycle')}: {currentSalaryCycle.shortLabel}</span>
+                <span>
+                  {selectedMonth === 'all'
+                    ? 'كل الفترات'
+                    : `${t('purchased.currentCycle')}: ${activeCycle.shortLabel}`}
+                </span>
               </div>
             </div>
 
@@ -553,23 +557,75 @@ export const PurchasedRequestsView: React.FC<PurchasedRequestsViewProps> = ({
           ))}
         </div>
 
-        <div className="relative flex-1 max-w-md">
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t('purchased.searchPlaceholder')}
-            className="w-full pl-4 pr-10 py-2.5 rounded-full bg-white border border-[#E5DDD0] text-[#232824] placeholder-[#949C94] text-xs sm:text-sm outline-none shadow-[0_6px_18px_-8px_rgba(45,52,42,0.10)] focus:ring-2 focus:ring-[#5D7A68]/25 focus:border-[#5D7A68] transition"
-          />
-          <Search className="w-4 h-4 text-[#767E76] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="flex items-center gap-2 flex-wrap md:flex-nowrap">
+          <div className="relative shrink-0">
+            <Calendar className="w-3.5 h-3.5 text-[#565E57] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <select
+              value={selectedMonth}
+              onChange={(e) => {
+                setSelectedMonth(e.target.value);
+                setSelectedCategory('all');
+              }}
+              aria-label="اختيار دورة المصروفات"
+              className="bg-white border border-[#E5DDD0] text-[#232824] text-xs font-bold rounded-full py-2.5 pr-9 pl-8 appearance-none cursor-pointer outline-none shadow-[0_6px_16px_-6px_rgba(45,52,42,0.10)] max-w-[220px]"
+            >
+              <option value="current">
+                {canSeeSalary
+                  ? `${t('purchased.currentCycle')} (${currentSalaryCycle.shortLabel})`
+                  : currentSalaryCycle.monthName}
+              </option>
+              {availableMonths
+                .filter((m) => m.key !== currentSalaryCycle.key)
+                .map((m) => (
+                  <option key={m.key} value={m.key}>
+                    {canSeeSalary ? m.label : m.monthName}
+                  </option>
+                ))}
+              <option value="all">{t('reports.allPeriods')}</option>
+            </select>
+            <ChevronDown className="w-3.5 h-3.5 text-[#565E57] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          </div>
+
+          <div className="relative flex-1 min-w-[180px] max-w-md">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t('purchased.searchPlaceholder')}
+              className="w-full pl-4 pr-10 py-2.5 rounded-full bg-white border border-[#E5DDD0] text-[#232824] placeholder-[#949C94] text-xs sm:text-sm outline-none shadow-[0_6px_18px_-8px_rgba(45,52,42,0.10)] focus:ring-2 focus:ring-[#5D7A68]/25 focus:border-[#5D7A68] transition"
+            />
+            <Search className="w-4 h-4 text-[#767E76] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          </div>
         </div>
       </div>
 
       {/* 3. Completed Purchases List */}
       {filteredPurchases.length === 0 ? (
-        <div className="glass-ui-card p-10 rounded-[28px] text-center space-y-2">
-          <p className="text-sm font-black text-[#232824]">{t('purchased.emptyTitle')}</p>
-          <p className="text-xs text-[#767E76]">{t('purchased.emptySub')}</p>
+        <div className="glass-ui-card p-10 rounded-[28px] text-center space-y-3">
+          <p className="text-sm font-black text-[#232824]">
+            {selectedMonth === 'current' && purchasedRequests.length > 0 && !searchQuery.trim() && selectedCategory === 'all'
+              ? 'لا توجد مصروفات مسجلة في الدورة الحالية بعد'
+              : t('purchased.emptyTitle')}
+          </p>
+          <p className="text-xs text-[#767E76]">
+            {selectedMonth === 'current' && purchasedRequests.length > 0 && !searchQuery.trim() && selectedCategory === 'all'
+              ? `بدأت دورة جديدة يوم ${salaryCycleStartDay} من الشهر، ومصروفاتك السابقة محفوظة بالكامل (${purchasedRequests.length}).`
+              : t('purchased.emptySub')}
+          </p>
+          {selectedMonth !== 'all' && purchasedRequests.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedMonth('all');
+                setSelectedCategory('all');
+                setSearchQuery('');
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#5D7A68] hover:bg-[#4B6655] text-white text-xs font-bold transition cursor-pointer shadow-xs"
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>عرض جميع المشتريات ({purchasedRequests.length})</span>
+            </button>
+          )}
         </div>
       ) : (
         <div className="space-y-2.5">
