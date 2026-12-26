@@ -3,6 +3,7 @@ import { UserProfile, GroceryRequest } from './types';
 import { useHouseholdRealtime } from './hooks/useHouseholdRealtime';
 import { usePushNotifications } from './hooks/usePushNotifications';
 import { unlockAudioContext, syncAppBadgeWithPending } from './utils/soundAndNotification';
+import { getSalaryCycle, isDateInSalaryCycle } from './utils/salaryCycle';
 import { useI18n } from './i18n/LanguageContext';
 import { Header } from './components/Header';
 import { PendingRequestsView } from './components/PendingRequestsView';
@@ -257,7 +258,15 @@ export default function App() {
   }
 
   const pendingCount = household?.requests.filter((r) => r.status === 'pending').length || 0;
-  const purchasedCount = household?.requests.filter((r) => r.status === 'purchased').length || 0;
+  const salaryCycleStartDay = household?.salaryCycleStartDay || 25;
+  const currentSalaryCycle = getSalaryCycle(new Date(), salaryCycleStartDay);
+  const purchasedCount =
+    household?.requests.filter((r) => {
+      if (r.status !== 'purchased') return false;
+      const d = r.purchasedAt ? new Date(r.purchasedAt) : new Date(r.createdAt);
+      if (isNaN(d.getTime())) return false;
+      return isDateInSalaryCycle(d, currentSalaryCycle.key, salaryCycleStartDay);
+    }).length || 0;
   const rawCurrency = household?.currency || 'ر.س';
   const currency = currencyDisplay(rawCurrency);
 
