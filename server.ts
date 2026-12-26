@@ -877,7 +877,7 @@ app.use('/api/households/:code', (req, res, next) => {
   });
 
   // 2. JOIN EXISTING HOUSEHOLD WITH INVITE CODE, EMAIL & PASSWORD
-  app.post('/api/auth/join', (req, res) => {
+  app.post('/api/auth/join', async (req, res) => {
     const { inviteCode: rawCode, email: rawEmail, password, name, role } = req.body;
     const code = rawCode ? String(rawCode).trim().toUpperCase() : '';
     const email = rawEmail ? String(rawEmail).trim().toLowerCase() : '';
@@ -885,7 +885,18 @@ app.use('/api/households/:code', (req, res, next) => {
     if (!code) {
       return res.status(400).json({ error: 'يرجى إدخال رمز دعوة الشريك' });
     }
-    const data = households.get(code);
+    let data = households.get(code);
+    if (!data && firestoreDb) {
+      try {
+        const snap = await getDoc(doc(firestoreDb, 'households', code));
+        if (snap.exists()) {
+          data = snap.data() as HouseholdData;
+          households.set(code, data);
+        }
+      } catch (err) {
+        console.error('Firestore join query error:', err);
+      }
+    }
     if (!data) {
       return res.status(404).json({ error: 'رمز الدعوة غير صحيح أو لم يتم العثور على البيت' });
     }
@@ -923,6 +934,11 @@ app.use('/api/households/:code', (req, res, next) => {
     // Check if member with this email already exists in THIS household
     let member = data.members.find(m => m.email && m.email.toLowerCase() === email);
     if (member) {
+      if (member.status === 'suspended') {
+        return res.status(403).json({
+          error: 'تم تجميد هذا الحساب من قِبل إدارة النظام. يرجى التواصل مع المشرف لإعادة تفعيله.'
+        });
+      }
       if (member.password && !verifyPassword(String(password), member.password)) {
         return res.status(401).json({ error: 'كلمة المرور غير صحيحة لهذا الحساب' });
       }
@@ -930,9 +946,10 @@ app.use('/api/households/:code', (req, res, next) => {
         member.password = hashPassword(String(password));
       }
       member.lastActive = new Date().toISOString();
-      persistData();
+      persistData(code);
 
       return res.json({
+        token: createSessionToken(code, member.id),
         household: sanitizeHousehold(data),
         user: {
           id: member.id,
@@ -972,14 +989,16 @@ app.use('/api/households/:code', (req, res, next) => {
       lastActive: new Date().toISOString(),
     };
     data.members.push(newMember);
-    persistData();
+    persistData(code);
 
+    const { password: _removedPassword, ...safeNewMember } = newMember;
     broadcastToHousehold(code, {
       type: 'MEMBER_JOINED',
-      payload: { member: newMember },
+      payload: { member: safeNewMember },
     });
 
     res.json({
+      token: createSessionToken(code, newMember.id),
       household: sanitizeHousehold(data),
       user: {
         id: newMember.id,

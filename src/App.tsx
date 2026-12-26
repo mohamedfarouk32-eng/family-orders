@@ -132,6 +132,7 @@ export default function App() {
       setCurrentUser(null);
       localStorage.removeItem(STORAGE_KEY_CODE);
       localStorage.removeItem(STORAGE_KEY_USER);
+      localStorage.removeItem('sessionToken');
     }
   }, [error]);
 
@@ -209,6 +210,7 @@ export default function App() {
     setCurrentUser(null);
     localStorage.removeItem(STORAGE_KEY_CODE);
     localStorage.removeItem(STORAGE_KEY_USER);
+    localStorage.removeItem('sessionToken');
     setIsAuthOpen(true);
   };
 
